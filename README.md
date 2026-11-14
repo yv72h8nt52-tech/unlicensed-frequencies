@@ -21,15 +21,17 @@ python3 -m http.server 8000
 The page is built around one interaction: **turning a dial and hunting for a signal.**
 
 1. **Hero:** "The signal they never licensed, live on your dial". *Tune in* sweeps to the first
-   frequency; *Catch a random signal* scans to a random one.
+   frequency; *Catch a random signal* scans to a random live one.
 2. **Cityscape:** a night skyline with rooftop masts sending out broadcast arcs.
-3. **Radio (the main feature):** an FM tuner from 87.5 to 108 with three frequencies:
+3. **Radio (the main feature):** an FM tuner from 87.5 to 108 with five frequencies:
 
-   | FM | Playlist | Spotify |
-   |---|---|---|
-   | 90.1 | Vivre Sur Malavita — Unlicensed Frequency 001 | `2VhHM6BMQ7Hhbnh5tTEzTF` |
-   | 100.2 | Vivre Sur Malavita — Unlicensed Frequency 002 | `3tjSJG0DUkEdkia78Sl5fL` |
-   | 106.6 | Unlicensed Frequencies — No Natural Light | `2WsHvEMuZbISN9bPpHrY01` |
+   | FM | Frequency | Playlist | Spotify ID |
+   |---|---|---|---|
+   | 89.3 | 001 | Vivre Sur Malavita | `425jVCLtpHSfen0hCyoqyG` |
+   | 93.7 | 002 | Rokas Unlicensed Frequencies | `6i3ubTjXgCC6wANxg1hu03` |
+   | 98.1 | 003 | On air soon | – |
+   | 102.5 | 004 | On air soon | – |
+   | 106.9 | 005 | On air soon | – |
 
    Static fades as you approach a frequency. When it locks, Spotify's player for that playlist loads
    under the dial with an "Open in Spotify" link. Drift off and the player is removed, like a lost signal.
@@ -41,13 +43,14 @@ tuning are generated in the browser.
 
 ## Adding a frequency
 
-Append to `stations` in `js/data.js`:
+Append to `stations` in `js/data.js`, or put a playlist ID on one of the "on air soon" entries:
 
 ```js
-{ f: 95.5, n: 'Playlist name', code: 'Unlicensed Frequency 003', spotify: '<playlist id>', tone: 130.8 }
+{ f: 98.1, n: 'Playlist name', code: 'Unlicensed Frequency 003', spotify: '<playlist id>', tone: 130.8 }
 ```
 
-The playlist ID is the part after `/playlist/` in the Spotify link. The dial dot, button, embed and
+The playlist ID is the part after `/playlist/` and before `?` in the Spotify link. Set `spotify: null`
+to show a frequency as "on air soon": hollow dial dot, dashed button, no player, skipped by random scan. The dial dot, button, embed and
 counts update automatically. Keep frequencies at least 1.2 MHz apart so their signals don't overlap.
 
 ## Layout

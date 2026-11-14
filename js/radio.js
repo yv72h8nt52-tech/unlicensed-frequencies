@@ -8,7 +8,7 @@
 
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { createRadioAudio } from './audio.js';
-import { spotifyUrl, spotifyEmbed } from './data.js';
+import { spotifyUrl, spotifyEmbed, isLive } from './data.js';
 
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
@@ -20,17 +20,18 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   let strength = 0, locked = null, audio = null, embedded = null;
 
   // Static markup (counts in the hero and About section come from the data)
-  $('stationCount').textContent = stations.length;
+  $('stationCount').textContent = stations.filter(isLive).length;
+  $('soonCount').textContent = stations.filter((s) => !isLive(s)).length;
   $('heroStations').textContent = stations.length;
   $('dialMarks').innerHTML = [88, 92, 96, 100, 104, 108].map((m) => `<span style="left:${pct(m)}%">${m}</span>`).join('');
   stations.forEach((s) => {
     const d = document.createElement('div');
-    d.className = 'dial-station';
+    d.className = isLive(s) ? 'dial-station' : 'dial-station is-soon';
     d.style.left = pct(s.f) + '%';
     $('dial').appendChild(d);
   });
   $('stationList').innerHTML = stations
-    .map((s, i) => `<li><button data-i="${i}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.code}</button></li>`)
+    .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.code}</button></li>`)
     .join('');
 
   const nearest = (f) => stations.reduce((a, s) => (Math.abs(s.f - f) < Math.abs(a.f - f) ? s : a));
@@ -50,7 +51,9 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
 
     if (locked) {
       $('stationName').textContent = locked.n;
-      $('stationMeta').textContent = `${locked.code} · ${locked.f.toFixed(1)} FM`;
+      $('stationMeta').textContent = isLive(locked)
+        ? `${locked.code} · ${locked.f.toFixed(1)} FM`
+        : `${locked.code} · ${locked.f.toFixed(1)} FM · Nothing broadcasting here yet. Check back soon.`;
     } else if (strength > 0) {
       $('stationName').textContent = 'Faint signal…';
       $('stationMeta').textContent = `Something’s out there near ${best.f.toFixed(1)}. Get closer.`;
@@ -72,7 +75,7 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     if (s === embedded) return;
     embedded = s;
     const box = $('embed'), link = $('openLink');
-    if (!s) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
+    if (!s || !isLive(s)) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
     box.innerHTML = `<iframe title="${s.n} — ${s.code} on Spotify" src="${spotifyEmbed(s.spotify)}" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
     box.hidden = false;
     link.href = spotifyUrl(s.spotify);
@@ -140,9 +143,10 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
 
   tune(FM_MIN);
 
-  /** Sweep to a random station other than the one currently locked. Returns it. */
+  /** Sweep to a random live frequency other than the one currently locked. Returns it. */
   function scan() {
-    const pool = stations.filter((s) => s !== locked);
+    const live = stations.filter(isLive);
+    const pool = live.length > 1 ? live.filter((s) => s !== locked) : live;
     const s = pool[Math.floor(Math.random() * pool.length)];
     sweepTo(s.f, 1100);
     return s;

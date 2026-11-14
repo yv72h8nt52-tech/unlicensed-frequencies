@@ -12,14 +12,19 @@ export const tracks = [
   { t: 'Signal Over Peckham', a: 'Deptford Night School', g: 'House', f: '24-bit / 48 kHz FLAC', bpm: 124, d: 289 }
 ];
 
-/** Frequencies on the dial. Each one is an Unlicensed Frequencies playlist on Spotify.
- *  f=FM position, n=playlist name, code=series label, spotify=playlist ID,
+/** Frequencies on the dial. Each live one is an Unlicensed Frequencies playlist on Spotify.
+ *  f=FM position, n=playlist name, code=series label, spotify=playlist ID (null = on air soon),
  *  tone=pitch (Hz) of the synthesised hum heard while tuning in. */
 export const stations = [
-  { f: 90.1, n: 'Vivre Sur Malavita', code: 'Unlicensed Frequency 001', spotify: '2VhHM6BMQ7Hhbnh5tTEzTF', tone: 110 },
-  { f: 100.2, n: 'Vivre Sur Malavita', code: 'Unlicensed Frequency 002', spotify: '3tjSJG0DUkEdkia78Sl5fL', tone: 146.8 },
-  { f: 106.6, n: 'No Natural Light', code: 'Unlicensed Frequencies', spotify: '2WsHvEMuZbISN9bPpHrY01', tone: 55 }
+  { f: 89.3, n: 'Vivre Sur Malavita', code: 'Unlicensed Frequency 001', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
+  { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Unlicensed Frequency 002', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
+  { f: 98.1, n: 'On air soon', code: 'Unlicensed Frequency 003', spotify: null, tone: 130.8 },
+  { f: 102.5, n: 'On air soon', code: 'Unlicensed Frequency 004', spotify: null, tone: 55 },
+  { f: 106.9, n: 'On air soon', code: 'Unlicensed Frequency 005', spotify: null, tone: 98 }
 ];
+
+/** Only frequencies with a playlist are live. */
+export const isLive = (s) => Boolean(s.spotify);
 
 export const spotifyUrl = (id) => `https://open.spotify.com/playlist/${id}`;
 export const spotifyEmbed = (id) => `https://open.spotify.com/embed/playlist/${id}?theme=0`;
