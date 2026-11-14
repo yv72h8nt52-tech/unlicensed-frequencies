@@ -1,6 +1,6 @@
 # Unlicensed Frequencies
 
-Pirate radio, relayed. This is the landing page for **Unlicensed Frequencies**, a service that relays
+Underground radio, relayed. This is the landing page for **Unlicensed Frequencies**, a service that relays
 unlicensed frequencies from rooftops and basements around the world online, and archives the tapes their
 crews play.
 
@@ -27,7 +27,7 @@ The page is built around one interaction: **turning a dial and hunting for a sig
    close, then locks on and shows who's broadcasting, from where, and how many are listening.
 4. **Tapes:** sets and pressings from the crews, each tagged with the station that first aired it,
    and played in the sticky bottom player.
-5. **Apps, About:** keep the signal in range; why pirate radio matters; crews get paid directly.
+5. **Apps, About:** keep the signal in range; why underground radio matters; crews get paid directly.
 
 The fine print stays explicit: every station is rebroadcast with its crew's consent, and the service
 relays online only. It never transmits on air.

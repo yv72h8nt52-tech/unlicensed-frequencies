@@ -1,4 +1,4 @@
-// Pirate-radio tuner: dial, signal meter, station list, static canvas and sound toggle.
+// Radio tuner: dial, signal meter, station list, static canvas and sound toggle.
 //
 // Signal model:
 //   dist     = |nearest station freq - dial freq|
