@@ -29,7 +29,7 @@ The page is built around one interaction: **turning a dial and hunting for a sig
    |---|---|---|
    | 001 | Vivre Sur Malavita | Spotify `425jVCLtpHSfen0hCyoqyG` |
    | 002 | Rokas Unlicensed Frequencies | Spotify `6i3ubTjXgCC6wANxg1hu03` |
-   | 003 | Rokas SoundCloud Likes | SoundCloud: `soundcloud.com/rokaspokas1/likes` |
+   | 003 | Soundclouditious | SoundCloud: `soundcloud.com/rokaspokas1/likes` |
    | 004 | On air soon | – |
    | 005 | On air soon | – |
 

@@ -8,7 +8,7 @@
 export const stations = [
   { f: 89.3, n: 'Vivre Sur Malavita', code: 'Frequency 001', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
   { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Frequency 002', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
-  { f: 98.1, n: 'Rokas SoundCloud Likes', code: 'Frequency 003', soundcloud: 'https://soundcloud.com/rokaspokas1/likes', tone: 130.8 },
+  { f: 98.1, n: 'Soundclouditious', code: 'Frequency 003', soundcloud: 'https://soundcloud.com/rokaspokas1/likes', tone: 130.8 },
   { f: 102.5, n: 'On air soon', code: 'Frequency 004', spotify: null, tone: 55 },
   { f: 106.9, n: 'On air soon', code: 'Frequency 005', spotify: null, tone: 98 }
 ];
