@@ -12,16 +12,15 @@ drawCityscape($('city'));
 const radio = initRadio(stations, FM_MIN, FM_MAX);
 initLibrary(tracks);
 
-// Hero CTAs both lead to the dial: "Tune in" finds the busiest station, "random" scans.
+// Hero CTAs both lead to the dial: "Tune in" goes to the first frequency, "random" scans.
 $('startBtn').onclick = () => {
   $('radio').scrollIntoView();
-  const busiest = stations.reduce((a, s) => (s.l > a.l ? s : a));
-  radio.sweepTo(busiest.f, 1100);
+  radio.sweepTo(stations[0].f, 1100);
 };
 $('scanBtn').onclick = () => {
   $('radio').scrollIntoView();
   const s = radio.scan();
-  toast(`Signal found: ${s.n}, ${s.c}`);
+  toast(`Signal found: ${s.n} · ${s.code}`);
 };
 
 // Hero entrance animation (GSAP is optional; the page works without it).

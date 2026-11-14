@@ -1,12 +1,14 @@
-// Radio tuner: dial, signal meter, station list, static canvas and sound toggle.
+// Radio tuner: dial, signal meter, frequency list, static canvas and sound toggle.
+// Each frequency is a Spotify playlist; locking onto one loads Spotify's embedded player.
 //
 // Signal model:
 //   dist     = |nearest station freq - dial freq|
 //   strength = max(0, 1 - dist / 0.6)     -> audible within ±0.6 MHz
-//   locked   = dist <= 0.15               -> station name shown, waveform drawn
+//   locked   = dist <= 0.15               -> playlist shown and embedded, waveform drawn
 
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { createRadioAudio } from './audio.js';
+import { spotifyUrl, spotifyEmbed } from './data.js';
 
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
@@ -15,12 +17,11 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   const reduce = prefersReducedMotion();
   const pct = (f) => ((f - FM_MIN) / (FM_MAX - FM_MIN)) * 100;
   const tuner = $('tuner');
-  let strength = 0, locked = null, audio = null;
+  let strength = 0, locked = null, audio = null, embedded = null;
 
   // Static markup (counts in the hero and About section come from the data)
   $('stationCount').textContent = stations.length;
   $('heroStations').textContent = stations.length;
-  $('cityCount').textContent = new Set(stations.map((s) => s.c)).size;
   $('dialMarks').innerHTML = [88, 92, 96, 100, 104, 108].map((m) => `<span style="left:${pct(m)}%">${m}</span>`).join('');
   stations.forEach((s) => {
     const d = document.createElement('div');
@@ -29,7 +30,7 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     $('dial').appendChild(d);
   });
   $('stationList').innerHTML = stations
-    .map((s, i) => `<li><button data-i="${i}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.c}</button></li>`)
+    .map((s, i) => `<li><button data-i="${i}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.code}</button></li>`)
     .join('');
 
   const nearest = (f) => stations.reduce((a, s) => (Math.abs(s.f - f) < Math.abs(a.f - f) ? s : a));
@@ -49,7 +50,7 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
 
     if (locked) {
       $('stationName').textContent = locked.n;
-      $('stationMeta').textContent = `Live from ${locked.c} · hosted by ${locked.h} · ${locked.l.toLocaleString()} listening`;
+      $('stationMeta').textContent = `${locked.code} · ${locked.f.toFixed(1)} FM`;
     } else if (strength > 0) {
       $('stationName').textContent = 'Faint signal…';
       $('stationMeta').textContent = `Something’s out there near ${best.f.toFixed(1)}. Get closer.`;
@@ -60,8 +61,22 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     $('stationList').querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-current', locked === stations[+b.dataset.i]));
 
+    showPlaylist(locked);
     if (audio) audio.update(strength, best.tone);
     if (reduce) drawStatic();
+  }
+
+  // Load the Spotify player only when the locked frequency changes (tune() runs every frame of a sweep).
+  // Drifting off the frequency removes the player, so the music cuts out like a lost signal.
+  function showPlaylist(s) {
+    if (s === embedded) return;
+    embedded = s;
+    const box = $('embed'), link = $('openLink');
+    if (!s) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
+    box.innerHTML = `<iframe title="${s.n} — ${s.code} on Spotify" src="${spotifyEmbed(s.spotify)}" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    box.hidden = false;
+    link.href = spotifyUrl(s.spotify);
+    link.hidden = false;
   }
 
   tuner.addEventListener('input', (e) => tune(+e.target.value));
@@ -115,10 +130,10 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     }
     if (audio.ac.state === 'running' && btn.getAttribute('aria-pressed') === 'true') {
       audio.ac.suspend();
-      btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Turn sound on'; btn.classList.remove('solid');
+      btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Tuning sound on'; btn.classList.remove('solid');
     } else {
       audio.ac.resume();
-      btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Turn sound off'; btn.classList.add('solid');
+      btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Tuning sound off'; btn.classList.add('solid');
       audio.update(strength, nearest(+tuner.value).tone);
     }
   };

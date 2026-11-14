@@ -34,6 +34,7 @@
 /* ---------- Base ---------- */
 html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 body {
   background: var(--bg); color: var(--ink); font-family: var(--sans);
   overflow-x: hidden; padding-bottom: 5.5rem; transition: background .25s, color .25s;
@@ -96,7 +97,6 @@ section.block { padding: 5.5rem 0 1rem; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .tracks { list-style: none; border-top: 1px solid var(--line); }
 .tapes-cta { justify-content: flex-start; margin-top: 1.5rem; }
-.t-via { color: var(--coral); font-size: .72rem; font-weight: 600; margin-left: .6rem; }
 .track { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem 1.25rem; align-items: center; padding: 1.1rem .5rem; border-bottom: 1px solid var(--line); }
 .track.is-current { background: var(--violet-soft); }
 .play-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1.25px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
@@ -128,6 +128,9 @@ section.block { padding: 5.5rem 0 1rem; }
 .dial:focus-within { outline: 2px solid var(--coral); outline-offset: 6px; border-radius: 6px; }
 .static { width: 100%; height: 80px; display: block; border-radius: 12px; image-rendering: pixelated; margin: 1.25rem 0; }
 .now-on { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; min-height: 4.5rem; }
+.now-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.embed { margin-top: 1.25rem; border-radius: 12px; overflow: hidden; min-height: 352px; background: color-mix(in srgb, var(--bg) 8%, transparent); }
+.embed iframe { display: block; border: 0; border-radius: 12px; }
 .now-on h3 { font-family: var(--serif); font-size: 1.6rem; }
 .now-on p { font-size: .9rem; color: color-mix(in srgb, var(--bg) 70%, transparent); margin-top: .3rem; }
 .radio .btn-pill { border-color: var(--bg); color: var(--bg); }

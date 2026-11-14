@@ -23,7 +23,7 @@ export function initLibrary(tracks) {
     $('tracks').innerHTML = tracks.map((t, i) => (filter !== 'All' && t.g !== filter) ? '' : `
       <li class="track ${i === cur ? 'is-current' : ''}">
         <button class="play-btn" data-i="${i}" aria-label="${i === cur && playing ? 'Pause' : 'Play'} ${t.t}">${i === cur && playing ? ICON_PAUSE : ICON_PLAY}</button>
-        <div><div class="t-name">${t.t}</div><div class="t-artist">${t.a}</div><span class="t-genre">${t.g}</span>${t.via ? `<span class="t-via">first aired on ${t.via}</span>` : ''}</div>
+        <div><div class="t-name">${t.t}</div><div class="t-artist">${t.a}</div><span class="t-genre">${t.g}</span></div>
         <div class="t-meta">${t.f}<br><strong>${t.bpm} BPM</strong> · ${fmtTime(t.d)}</div>
       </li>`).join('');
     $('tracks').querySelectorAll('.play-btn').forEach((b) => (b.onclick = () => {

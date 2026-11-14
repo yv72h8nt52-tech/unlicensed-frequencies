@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Unlicensed Frequencies — Underground Radio, Relayed</title>
-  <meta name="description" content="Unlicensed frequencies broadcasting from rooftops and basements around the world, relayed live online. Drag the dial and find a signal.">
+  <title>Unlicensed Frequencies — Tune the Dial</title>
+  <meta name="description" content="Hand-curated playlists on an FM dial. Drag the needle, find a frequency, press play.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -43,11 +43,11 @@
     <section class="hero-text">
       <p class="micro-copy reveal-item">
         <span class="micro-coral">• 87.5–108 FM</span>
-        <span class="micro-violet"> • <span id="heroStations">5</span> UNLICENSED FREQUENCIES</span>
-        <span class="micro-coral"> • RELAYED LIVE</span>
+        <span class="micro-violet"> • <span id="heroStations">3</span> UNLICENSED FREQUENCIES</span>
+        <span class="micro-coral"> • CURATED BY HAND</span>
       </p>
       <h1 class="headline reveal-item">The signal they <em>never licensed</em>, live on your dial</h1>
-      <p class="subtext reveal-item">Unlicensed frequencies broadcasting from rooftops and basements around the world, relayed online for anyone out of range. Drag the dial and find out who’s on air tonight.</p>
+      <p class="subtext reveal-item">Every frequency on this dial is a hand-curated Unlicensed Frequencies playlist. Drag the needle until the static breaks, then press play.</p>
       <div class="cta-group reveal-item">
         <button class="btn-pill solid" id="startBtn">Tune in →</button>
         <button class="btn-pill" id="scanBtn">
@@ -77,7 +77,7 @@
         <div class="radio">
           <div class="sec-head">
             <h2 class="sec-title">Drag the dial. <em>Find a signal.</em></h2>
-            <p class="sec-lede">Some stations come in clear. Some you’ll have to hunt for. Turn slowly, watch the meter and listen for the static to break.</p>
+            <p class="sec-lede">Each frequency is a playlist. Turn slowly, watch the meter, and when the signal locks the playlist opens right here.</p>
           </div>
 
           <div class="tuner-top">
@@ -101,11 +101,16 @@
               <h3 id="stationName">Static</h3>
               <p id="stationMeta">No signal on this frequency. Keep turning.</p>
             </div>
-            <button class="btn-pill" id="soundBtn" aria-pressed="false">Turn sound on</button>
+            <div class="now-actions">
+              <a class="btn-pill" id="openLink" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a>
+              <button class="btn-pill" id="soundBtn" aria-pressed="false">Tuning sound on</button>
+            </div>
           </div>
 
+          <div class="embed" id="embed" hidden></div>
+
           <ul class="station-list" id="stationList"></ul>
-          <p class="fineprint">Every station is rebroadcast with its crew’s consent. Unlicensed Frequencies relays streams online only; we don’t transmit on air.</p>
+          <p class="fineprint">Nothing here is broadcast on air. Each frequency plays an Unlicensed Frequencies playlist through Spotify’s player; the hiss and hum while tuning are generated in your browser.</p>
         </div>
       </div>
     </section>
@@ -150,14 +155,13 @@
         </div>
         <div class="about-grid">
           <div class="about-copy">
-            <p>New music has always turned up on underground radio first: on a rooftop aerial, in a basement, on a frequency passed round by word of mouth. Unlicensed Frequencies relays those signals so you don’t have to live within range.</p>
-            <p>Crews keep control of their streams and get paid directly, and every tape comes with the story of the night it went out.</p>
+            <p>New music has always turned up on underground radio first, on a frequency passed round by word of mouth. Unlicensed Frequencies brings that feeling back: playlists you have to tune into, not ones an algorithm pushes at you.</p>
+            <p>Every frequency is picked, checked and sequenced by hand, from the opening track to the last.</p>
           </div>
           <ul class="facts">
-            <li>Live unlicensed frequencies <strong id="stationCount">5</strong></li>
-            <li>Cities on the dial <strong id="cityCount">5</strong></li>
-            <li>Tapes archived up to <strong>192 kHz</strong></li>
-            <li>Paid to crews vs. the industry average <strong>3.2×</strong></li>
+            <li>Frequencies on the dial <strong id="stationCount">3</strong></li>
+            <li>Picked and sequenced by hand <strong>100%</strong></li>
+            <li>Algorithms involved <strong>0</strong></li>
           </ul>
         </div>
       </div>
