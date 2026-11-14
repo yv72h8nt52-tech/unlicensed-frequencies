@@ -13,7 +13,7 @@ export const tracks = [
   { t: 'Signal Over Peckham', a: 'Deptford Night School', g: 'House', f: '24-bit / 48 kHz FLAC', bpm: 124, d: 289, via: 'Hackney Pirate Frequency' }
 ];
 
-/** Pirate stations. f=FM frequency, n=name, c=city, h=host, l=listeners, tone=drone pitch (Hz). */
+/** Unlicensed frequencies (stations). f=FM frequency, n=name, c=city, h=host, l=listeners, tone=drone pitch (Hz). */
 export const stations = [
   { f: 88.4, n: 'Hackney Pirate Frequency', c: 'London', h: 'Opaline Collective', l: 3410, tone: 110 },
   { f: 91.3, n: 'Shibuya Late Night Tape', c: 'Tokyo', h: 'Hiroshi Tanaka', l: 4820, tone: 146.8 },

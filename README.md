@@ -1,7 +1,7 @@
 # Unlicensed Frequencies
 
 Pirate radio, relayed. This is the landing page for **Unlicensed Frequencies**, a service that relays
-pirate stations from rooftops and basements around the world online, and archives the tapes their
+unlicensed frequencies from rooftops and basements around the world online, and archives the tapes their
 crews play.
 
 It's a plain static site with no build step and no dependencies apart from Google Fonts and GSAP from
@@ -38,7 +38,7 @@ relays online only. It never transmits on air.
 index.html        Page markup (hero, cityscape, radio, tapes, apps, about, player)
 css/styles.css    Design tokens (light/dark) and all component styles
 js/main.js        Entry point: wires modules together, hero CTAs, GSAP entrance
-js/data.js        Tapes (with `via` station), pirate stations, FM band limits
+js/data.js        Tapes (with `via` station), unlicensed frequencies (stations), FM band limits
 js/ui.js          $(), toast, theme toggle (stored as localStorage "uf-theme"), icons
 js/cityscape.js   Seeded procedural SVG skyline with a sliced sun and pulsing radio masts
 js/radio.js       FM tuner: dial, signal meter, station list, static canvas; exposes sweepTo/scan
