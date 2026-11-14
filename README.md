@@ -56,10 +56,13 @@ counts update automatically. Keep frequencies at least 1.2 MHz apart so their si
 
 ## Published artifact
 
-A copy is published as a claude.ai artifact. Artifacts block iframes, so that copy sets
-`EMBED_PLAYER = false` in `js/data.js`: locking a frequency shows the Open in Spotify button instead
-of the embedded player. The page file is published without its `<!DOCTYPE>`, `<html>`, `<head>` and
-`<body>` wrapper, which the artifact service adds.
+A copy is published as a claude.ai artifact. Artifacts block embedded players from other sites, so
+that copy sets `EMBED_PLAYER = false` in `js/data.js`, and locking a frequency shows an Open in
+Spotify / Open on SoundCloud button instead. **Listening on the page itself only works where the site is
+hosted normally** (for example GitHub Pages or any static host). There, Spotify frequencies show the
+embedded player plus an Open in Spotify button, and SoundCloud frequencies play only on the page,
+with no link out. The page file is published without its `<!DOCTYPE>`, `<html>`, `<head>` and `<body>`
+wrapper, which the artifact service adds.
 
 ## Layout
 

@@ -25,10 +25,11 @@ export const spotifyEmbed = (id) => `https://open.spotify.com/embed/playlist/${i
 export const soundcloudEmbed = (url) =>
   `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff4d4d&visual=false&show_comments=false`;
 
-/** Where a live frequency plays: link to open, embed URL, button label and embed height. */
+/** Where a live frequency plays: link to open, embed URL, button label, embed height,
+ *  and whether to show the link-out button next to the embedded player. */
 export function sourceOf(s) {
-  if (s.spotify) return { name: 'Spotify', href: spotifyUrl(s.spotify), embed: spotifyEmbed(s.spotify), height: 352, label: 'Open in Spotify ↗' };
-  if (s.soundcloud) return { name: 'SoundCloud', href: s.soundcloud, embed: soundcloudEmbed(s.soundcloud), height: 450, label: 'Open on SoundCloud ↗' };
+  if (s.spotify) return { name: 'Spotify', href: spotifyUrl(s.spotify), embed: spotifyEmbed(s.spotify), height: 352, label: 'Open in Spotify ↗', linkOut: true };
+  if (s.soundcloud) return { name: 'SoundCloud', href: s.soundcloud, embed: soundcloudEmbed(s.soundcloud), height: 450, label: 'Open on SoundCloud ↗', linkOut: false };
   return null;
 }
 

@@ -84,7 +84,9 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     const src = sourceOf(s);
     link.href = src.href;
     link.textContent = src.label;
-    link.hidden = false;
+    // SoundCloud plays only on the page, with no link out. The link is kept as a fallback
+    // where the player can't be embedded (EMBED_PLAYER = false), or nothing could play.
+    link.hidden = EMBED_PLAYER && !src.linkOut;
     if (!EMBED_PLAYER) return;
     box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
     box.hidden = false;
