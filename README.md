@@ -25,11 +25,11 @@ The page is built around one interaction: **turning a dial and hunting for a sig
 2. **Cityscape:** a night skyline with rooftop masts sending out broadcast arcs.
 3. **Radio (the main feature):** a radio dial with five frequencies:
 
-   | Frequency | Playlist | Spotify ID |
+   | Frequency | Playlist | Source |
    |---|---|---|
-   | 001 | Vivre Sur Malavita | `425jVCLtpHSfen0hCyoqyG` |
-   | 002 | Rokas Unlicensed Frequencies | `6i3ubTjXgCC6wANxg1hu03` |
-   | 003 | On air soon | – |
+   | 001 | Vivre Sur Malavita | Spotify `425jVCLtpHSfen0hCyoqyG` |
+   | 002 | Rokas Unlicensed Frequencies | Spotify `6i3ubTjXgCC6wANxg1hu03` |
+   | 003 | Rokas SoundCloud Likes | SoundCloud: `soundcloud.com/rokaspokas1/likes` |
    | 004 | On air soon | – |
    | 005 | On air soon | – |
 
@@ -45,10 +45,12 @@ tuning are generated in the browser.
 Append to `stations` in `js/data.js`, or put a playlist ID on one of the "on air soon" entries:
 
 ```js
-{ f: 98.1, n: 'Playlist name', code: 'Frequency 003', spotify: '<playlist id>', tone: 130.8 }
+{ f: 102.5, n: 'Playlist name', code: 'Frequency 004', spotify: '<playlist id>', tone: 55 }
+// or a SoundCloud page (likes, playlist, set):
+{ f: 102.5, n: 'Mix name', code: 'Frequency 004', soundcloud: 'https://soundcloud.com/<user>/sets/<set>', tone: 55 }
 ```
 
-The playlist ID is the part after `/playlist/` and before `?` in the Spotify link. Set `spotify: null`
+The playlist ID is the part after `/playlist/` and before `?` in the Spotify link. Leave out both `spotify` and `soundcloud`
 to show a frequency as "on air soon": hollow dial dot, dashed button, no player, skipped by random scan. The dial dot, button, embed and
 counts update automatically. Keep frequencies at least 1.2 MHz apart so their signals don't overlap.
 
