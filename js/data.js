@@ -15,6 +15,10 @@ export const stations = [
 /** Only frequencies with a playlist are live. */
 export const isLive = (s) => Boolean(s.spotify);
 
+/** Show Spotify's embedded player under the dial when a frequency locks.
+ *  Set to false where iframes are blocked; the Open in Spotify button still appears. */
+export const EMBED_PLAYER = true;
+
 export const spotifyUrl = (id) => `https://open.spotify.com/playlist/${id}`;
 export const spotifyEmbed = (id) => `https://open.spotify.com/embed/playlist/${id}?theme=0`;
 

@@ -52,6 +52,13 @@ The playlist ID is the part after `/playlist/` and before `?` in the Spotify lin
 to show a frequency as "on air soon": hollow dial dot, dashed button, no player, skipped by random scan. The dial dot, button, embed and
 counts update automatically. Keep frequencies at least 1.2 MHz apart so their signals don't overlap.
 
+## Published artifact
+
+A copy is published as a claude.ai artifact. Artifacts block iframes, so that copy sets
+`EMBED_PLAYER = false` in `js/data.js`: locking a frequency shows the Open in Spotify button instead
+of the embedded player. The page file is published without its `<!DOCTYPE>`, `<html>`, `<head>` and
+`<body>` wrapper, which the artifact service adds.
+
 ## Layout
 
 ```

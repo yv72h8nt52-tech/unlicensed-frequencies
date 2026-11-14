@@ -8,7 +8,7 @@
 
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { createRadioAudio } from './audio.js';
-import { spotifyUrl, spotifyEmbed, isLive } from './data.js';
+import { spotifyUrl, spotifyEmbed, isLive, EMBED_PLAYER } from './data.js';
 
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
@@ -81,10 +81,11 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     embedded = s;
     const box = $('embed'), link = $('openLink');
     if (!s || !isLive(s)) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
-    box.innerHTML = `<iframe title="${s.n} — ${s.code} on Spotify" src="${spotifyEmbed(s.spotify)}" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
-    box.hidden = false;
     link.href = spotifyUrl(s.spotify);
     link.hidden = false;
+    if (!EMBED_PLAYER) return;
+    box.innerHTML = `<iframe title="${s.n} — ${s.code} on Spotify" src="${spotifyEmbed(s.spotify)}" width="100%" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    box.hidden = false;
   }
 
   tuner.addEventListener('input', (e) => tune(+e.target.value));
