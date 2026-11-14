@@ -1,4 +1,4 @@
-// Track library, genre filter chips and the sticky player.
+// Tape archive: genre filter chips, tape list and the sticky player.
 // Playback is simulated: a 1s interval advances `elapsed`; no audio files are loaded.
 
 import { $, fmtTime, toast, ICON_PLAY, ICON_PAUSE } from './ui.js';
@@ -23,7 +23,7 @@ export function initLibrary(tracks) {
     $('tracks').innerHTML = tracks.map((t, i) => (filter !== 'All' && t.g !== filter) ? '' : `
       <li class="track ${i === cur ? 'is-current' : ''}">
         <button class="play-btn" data-i="${i}" aria-label="${i === cur && playing ? 'Pause' : 'Play'} ${t.t}">${i === cur && playing ? ICON_PAUSE : ICON_PLAY}</button>
-        <div><div class="t-name">${t.t}</div><div class="t-artist">${t.a}</div><span class="t-genre">${t.g}</span></div>
+        <div><div class="t-name">${t.t}</div><div class="t-artist">${t.a}</div><span class="t-genre">${t.g}</span>${t.via ? `<span class="t-via">first aired on ${t.via}</span>` : ''}</div>
         <div class="t-meta">${t.f}<br><strong>${t.bpm} BPM</strong> · ${fmtTime(t.d)}</div>
       </li>`).join('');
     $('tracks').querySelectorAll('.play-btn').forEach((b) => (b.onclick = () => {
@@ -59,7 +59,6 @@ export function initLibrary(tracks) {
 
   $('pPlay').onclick = toggle;
   $('pNext').onclick = () => load((state.cur + 1) % tracks.length, true);
-  $('startBtn').onclick = () => { load(0, true); $('library').scrollIntoView(); };
   $('shuffleBtn').onclick = () => {
     let n;
     do { n = Math.floor(Math.random() * tracks.length); } while (n === state.cur);

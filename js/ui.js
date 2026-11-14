@@ -16,7 +16,7 @@ export function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-const THEME_KEY = 'tempo-theme';
+const THEME_KEY = 'uf-theme';
 
 /** Theme: OS preference by default; the toggle writes an explicit data-theme and remembers it. */
 export function initTheme() {
@@ -34,5 +34,5 @@ export function initTheme() {
 /** "Get the app" buttons are placeholders that just show a toast. */
 export function initAppButtons() {
   document.querySelectorAll('.app-btn').forEach((b) =>
-    b.addEventListener('click', () => toast(`The ${b.textContent} app opens to everyone at launch.`)));
+    b.addEventListener('click', () => toast(`The ${b.textContent} app goes on air at launch.`)));
 }

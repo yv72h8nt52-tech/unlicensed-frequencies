@@ -17,8 +17,10 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   const tuner = $('tuner');
   let strength = 0, locked = null, audio = null;
 
-  // Static markup
+  // Static markup (counts in the hero and About section come from the data)
   $('stationCount').textContent = stations.length;
+  $('heroStations').textContent = stations.length;
+  $('cityCount').textContent = new Set(stations.map((s) => s.c)).size;
   $('dialMarks').innerHTML = [88, 92, 96, 100, 104, 108].map((m) => `<span style="left:${pct(m)}%">${m}</span>`).join('');
   stations.forEach((s) => {
     const d = document.createElement('div');
@@ -64,18 +66,19 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
 
   tuner.addEventListener('input', (e) => tune(+e.target.value));
 
-  // Clicking a station sweeps the needle there with an ease-out cubic over 700ms.
-  $('stationList').querySelectorAll('button').forEach((b) => (b.onclick = () => {
-    const target = stations[+b.dataset.i].f, start = +tuner.value;
+  // Sweep the needle to a frequency with an ease-out cubic (default 700ms).
+  function sweepTo(target, dur = 700) {
+    const start = +tuner.value;
     if (reduce) return tune(target);
-    const t0 = performance.now(), dur = 700;
+    const t0 = performance.now();
     const step = (now) => {
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       tune(start + (target - start) * e);
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  }));
+  }
+  $('stationList').querySelectorAll('button').forEach((b) => (b.onclick = () => sweepTo(stations[+b.dataset.i].f)));
 
   // --- Static canvas: 160x20 pixels, scaled up with pixelated rendering ---
   const cv = $('static'), ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height);
@@ -121,4 +124,14 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   };
 
   tune(FM_MIN);
+
+  /** Sweep to a random station other than the one currently locked. Returns it. */
+  function scan() {
+    const pool = stations.filter((s) => s !== locked);
+    const s = pool[Math.floor(Math.random() * pool.length)];
+    sweepTo(s.f, 1100);
+    return s;
+  }
+
+  return { sweepTo, scan };
 }
