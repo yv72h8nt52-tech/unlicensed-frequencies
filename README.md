@@ -35,8 +35,7 @@ The page is built around one interaction: **turning a dial and hunting for a sig
 
    Static fades as you approach a frequency. When it locks, Spotify's player for that playlist loads
    under the dial with an "Open in Spotify" link. Drift off and the player is removed, like a lost signal.
-4. **Tapes:** sample tracks with a simulated player (placeholder content, no real audio).
-5. **Apps, About:** why playlists you tune into beat ones an algorithm pushes at you.
+4. **Apps, About:** why playlists you tune into beat ones an algorithm pushes at you.
 
 Nothing is broadcast on air. Music plays only through Spotify's embed, and the hiss and hum while
 tuning are generated in the browser.
@@ -56,15 +55,14 @@ counts update automatically. Keep frequencies at least 1.2 MHz apart so their si
 ## Layout
 
 ```
-index.html        Page markup (hero, cityscape, radio, tapes, apps, about, player)
+index.html        Page markup (hero, cityscape, radio, apps, about)
 css/styles.css    Design tokens (light/dark) and all component styles
 js/main.js        Entry point: wires modules together, hero CTAs, GSAP entrance
-js/data.js        Frequencies (Spotify playlist IDs), sample tapes, dial range
-js/ui.js          $(), toast, theme toggle (stored as localStorage "uf-theme"), icons
+js/data.js        Frequencies (Spotify playlist IDs), dial range
+js/ui.js          $(), toast, theme toggle (stored as localStorage "uf-theme")
 js/cityscape.js   Seeded procedural SVG skyline with a sliced sun and pulsing radio masts
 js/radio.js       Tuner: dial, signal meter, frequency list, static canvas, Spotify embed; sweepTo/scan
 js/audio.js       Web Audio synth: hiss vs. hum, cross-faded by signal
-js/library.js     Tape archive: genre chips, tape list, sticky player (simulated playback)
 ```
 
 
@@ -98,9 +96,6 @@ Noise fades as `strength` rises. When locked, coral pixels and an amplitude-modu
 White noise goes through a 2.4 kHz band-pass for the hiss. A sawtooth plus a triangle a fifth above
 (`tone × 1.5`) go through a 700 Hz low-pass with a 2 Hz LFO for the hum. The two gains are
 `0.09·(1−s)+0.01` and `0.07·s`.
-
-**Tapes / player.** Nothing is actually streamed. "Playing" starts a `setInterval` that adds to
-`elapsed` once a second and moves on to the next tape when it reaches the tape's duration.
 
 **Accessibility.** `prefers-reduced-motion` turns off the mast animation, the GSAP entrance, the
 needle sweeps and the continuous static loop (static then redraws only when you tune).

@@ -1,16 +1,14 @@
 // Entry point for Unlicensed Frequencies: wires each feature module to the page.
 
-import { tracks, stations, FM_MIN, FM_MAX } from './data.js';
+import { stations, FM_MIN, FM_MAX } from './data.js';
 import { $, toast, initTheme, initAppButtons, prefersReducedMotion } from './ui.js';
 import { drawCityscape } from './cityscape.js';
-import { initLibrary } from './library.js';
 import { initRadio } from './radio.js';
 
 initTheme();
 initAppButtons();
 drawCityscape($('city'));
 const radio = initRadio(stations, FM_MIN, FM_MAX);
-initLibrary(tracks);
 
 // Hero CTAs both lead to the dial: "Tune in" goes to the first frequency, "random" scans.
 $('startBtn').onclick = () => {

@@ -1,11 +1,7 @@
-// Small shared helpers: DOM lookup, toast, theme toggle, time format, icons.
+// Small shared helpers: DOM lookup, toast, theme toggle.
 
 export const $ = (id) => document.getElementById(id);
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-
-export const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
-export const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 
 let toastTimer;
 export function toast(msg) {

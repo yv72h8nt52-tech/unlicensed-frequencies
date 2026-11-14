@@ -25,7 +25,6 @@
     </a>
     <ul class="nav-links">
       <li><a href="#radio">Tune in</a></li>
-      <li><a href="#tapes">Tapes</a></li>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#about">About</a></li>
     </ul>
@@ -115,27 +114,12 @@
       </div>
     </section>
 
-    <!-- Tapes: chips + tracks rendered by js/library.js -->
-    <section class="block" id="tapes">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">Tapes from the <em>night shift</em></h2>
-          <p class="sec-lede">Sets and pressings from the crews behind the stations, archived lossless at the resolution they were recorded in.</p>
-        </div>
-        <div class="chips" role="group" aria-label="Filter by genre" id="chips"></div>
-        <ul class="tracks" id="tracks"></ul>
-        <div class="cta-group tapes-cta">
-          <button class="btn-pill" id="shuffleBtn">Shuffle the tapes</button>
-        </div>
-      </div>
-    </section>
-
     <!-- Apps -->
     <section class="block" id="apps">
       <div class="wrap">
         <div class="sec-head">
           <h2 class="sec-title">Keep the signal <em>in range</em></h2>
-          <p class="sec-lede">Native apps hold the stream when you lock your phone, and play the archived tapes bit-perfect, straight to your DAC.</p>
+          <p class="sec-lede">Native apps hold the stream when you lock your phone, so a frequency keeps playing wherever you take it.</p>
         </div>
         <div class="apps">
           <button class="btn-pill solid app-btn">App Store</button>
@@ -174,26 +158,12 @@
     <div class="wrap foot">
       <a href="#top" class="logo" aria-label="Back to top"><span class="logo-text">Unlicensed <em>Frequencies</em></span></a>
       <nav aria-label="Footer">
-        <a href="#radio">Tune in</a><a href="#tapes">Tapes</a><a href="#apps">Apps</a><a href="#about">About</a>
+        <a href="#radio">Tune in</a><a href="#apps">Apps</a><a href="#about">About</a>
       </nav>
       <span>© 2026 Unlicensed Frequencies</span>
     </div>
   </footer>
 
-  <!-- Sticky player for the tapes: driven by js/library.js -->
-  <div class="player" role="region" aria-label="Tape player">
-    <div class="player-inner">
-      <button class="p-play" id="pPlay" aria-label="Play"></button>
-      <button class="p-next" id="pNext" aria-label="Next tape">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5l10 7-10 7zM17 5h2v14h-2z"/></svg>
-      </button>
-      <div class="p-info">
-        <div class="p-title" id="pTitle"></div>
-        <div class="p-bar"><span id="pBar"></span></div>
-      </div>
-      <span class="p-time" id="pTime">0:00 / 0:00</span>
-    </div>
-  </div>
   <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
