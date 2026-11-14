@@ -1,0 +1,124 @@
+// Pirate-radio tuner: dial, signal meter, station list, static canvas and sound toggle.
+//
+// Signal model:
+//   dist     = |nearest station freq - dial freq|
+//   strength = max(0, 1 - dist / 0.6)     -> audible within ±0.6 MHz
+//   locked   = dist <= 0.15               -> station name shown, waveform drawn
+
+import { $, toast, prefersReducedMotion } from './ui.js';
+import { createRadioAudio } from './audio.js';
+
+const FADE_RANGE = 0.6;
+const LOCK_RANGE = 0.15;
+
+export function initRadio(stations, FM_MIN, FM_MAX) {
+  const reduce = prefersReducedMotion();
+  const pct = (f) => ((f - FM_MIN) / (FM_MAX - FM_MIN)) * 100;
+  const tuner = $('tuner');
+  let strength = 0, locked = null, audio = null;
+
+  // Static markup
+  $('stationCount').textContent = stations.length;
+  $('dialMarks').innerHTML = [88, 92, 96, 100, 104, 108].map((m) => `<span style="left:${pct(m)}%">${m}</span>`).join('');
+  stations.forEach((s) => {
+    const d = document.createElement('div');
+    d.className = 'dial-station';
+    d.style.left = pct(s.f) + '%';
+    $('dial').appendChild(d);
+  });
+  $('stationList').innerHTML = stations
+    .map((s, i) => `<li><button data-i="${i}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.c}</button></li>`)
+    .join('');
+
+  const nearest = (f) => stations.reduce((a, s) => (Math.abs(s.f - f) < Math.abs(a.f - f) ? s : a));
+
+  function tune(f) {
+    f = Math.round(f * 10) / 10;
+    tuner.value = f;
+    $('freqNum').textContent = f.toFixed(1);
+    $('needle').style.left = pct(f) + '%';
+
+    const best = nearest(f), dist = Math.abs(best.f - f);
+    strength = Math.max(0, 1 - dist / FADE_RANGE);
+    locked = dist <= LOCK_RANGE ? best : null;
+
+    const bars = Math.round(strength * 5);
+    $('signal').querySelectorAll('span').forEach((b, i) => b.classList.toggle('on', i < bars));
+
+    if (locked) {
+      $('stationName').textContent = locked.n;
+      $('stationMeta').textContent = `Live from ${locked.c} · hosted by ${locked.h} · ${locked.l.toLocaleString()} listening`;
+    } else if (strength > 0) {
+      $('stationName').textContent = 'Faint signal…';
+      $('stationMeta').textContent = `Something’s out there near ${best.f.toFixed(1)}. Get closer.`;
+    } else {
+      $('stationName').textContent = 'Static';
+      $('stationMeta').textContent = 'No signal on this frequency. Keep turning.';
+    }
+    $('stationList').querySelectorAll('button')
+      .forEach((b) => b.setAttribute('aria-current', locked === stations[+b.dataset.i]));
+
+    if (audio) audio.update(strength, best.tone);
+    if (reduce) drawStatic();
+  }
+
+  tuner.addEventListener('input', (e) => tune(+e.target.value));
+
+  // Clicking a station sweeps the needle there with an ease-out cubic over 700ms.
+  $('stationList').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+    const target = stations[+b.dataset.i].f, start = +tuner.value;
+    if (reduce) return tune(target);
+    const t0 = performance.now(), dur = 700;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      tune(start + (target - start) * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }));
+
+  // --- Static canvas: 160x20 pixels, scaled up with pixelated rendering ---
+  const cv = $('static'), ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height);
+  function drawStatic() {
+    const noise = 1 - strength, d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255 * noise;
+      const hot = !!locked && Math.random() < 0.18; // coral sparkles when locked
+      d[i] = hot ? 255 : v;
+      d[i + 1] = hot ? 77 : v;
+      d[i + 2] = hot ? 77 : v * 1.05;
+      d[i + 3] = 40 + 215 * Math.max(noise, hot ? 1 : 0.15);
+    }
+    ctx.putImageData(img, 0, 0);
+    if (locked) { // amplitude-modulated sine as the "signal"
+      ctx.strokeStyle = '#FF4D4D'; ctx.lineWidth = 1; ctx.beginPath();
+      const t = performance.now() / 300;
+      for (let x = 0; x < cv.width; x++) {
+        const y = 10 + Math.sin(x / 6 + t) * 5 * Math.sin(x / 23 + t / 2);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+  const loop = () => { drawStatic(); requestAnimationFrame(loop); };
+  if (reduce) drawStatic(); else requestAnimationFrame(loop);
+
+  // --- Sound toggle (AudioContext must be created from a user gesture) ---
+  $('soundBtn').onclick = () => {
+    const btn = $('soundBtn');
+    if (!audio) {
+      audio = createRadioAudio();
+      if (!audio) { toast('Sound isn’t supported in this browser.'); return; }
+    }
+    if (audio.ac.state === 'running' && btn.getAttribute('aria-pressed') === 'true') {
+      audio.ac.suspend();
+      btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Turn sound on'; btn.classList.remove('solid');
+    } else {
+      audio.ac.resume();
+      btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Turn sound off'; btn.classList.add('solid');
+      audio.update(strength, nearest(+tuner.value).tone);
+    }
+  };
+
+  tune(FM_MIN);
+}

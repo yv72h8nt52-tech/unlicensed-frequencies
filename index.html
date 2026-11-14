@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tempo — The Whole World, One Beat at a Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="#top" class="logo" aria-label="Tempo home">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="2"/>
+        <path d="M9 16V13M13 21V11M16 24V8M19 21V11M23 16V13" stroke="#FF4D4D" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Tempo</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#top">Discover</a></li>
+      <li><a href="#library">Library</a></li>
+      <li><a href="#radio">Radio</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn-pill" href="#apps">Get the app</a>
+    </div>
+  </header>
+  <div class="dotted-line"></div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero-text">
+      <p class="micro-copy reveal-item">
+        <span class="micro-coral">• GENRE: ALL</span>
+        <span class="micro-violet"> • 50M+ TRACKS</span>
+        <span class="micro-coral"> • LOSSLESS AUDIO</span>
+      </p>
+      <h1 class="headline reveal-item">The whole world, <em>one beat</em> at a time</h1>
+      <p class="subtext reveal-item">Curated playlists, underground artists, and high-fidelity audio. Hit play and we’ll show you what’s worth listening to.</p>
+      <div class="cta-group reveal-item">
+        <button class="btn-pill solid" id="startBtn">Start listening →</button>
+        <button class="btn-pill" id="shuffleBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Shuffle a mix
+        </button>
+      </div>
+    </section>
+
+    <!-- Cityscape: filled in by js/cityscape.js -->
+    <div class="landscape-wrap" aria-hidden="true">
+      <svg class="landscape-svg" id="city" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <pattern id="win" width="10" height="12" patternUnits="userSpaceOnUse">
+            <circle class="dot-lit" cx="5" cy="6" r="1.6" opacity=".55"/>
+          </pattern>
+          <pattern id="winHot" width="10" height="12" patternUnits="userSpaceOnUse">
+            <circle class="dot-hot" cx="5" cy="6" r="1.8"/>
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Library: chips + tracks rendered by js/library.js -->
+    <section class="block" id="library">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Underground pressings, <em>uncompressed</em></h2>
+          <p class="sec-lede">Hand-picked masters from independent labels, delivered at the resolution they were recorded in.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by genre" id="chips"></div>
+        <ul class="tracks" id="tracks"></ul>
+      </div>
+    </section>
+
+    <!-- Radio: tuner logic in js/radio.js, sound in js/audio.js -->
+    <section class="block" id="radio">
+      <div class="wrap">
+        <div class="radio">
+          <div class="sec-head">
+            <h2 class="sec-title">Tune into <em>unlicensed frequencies</em></h2>
+            <p class="sec-lede">Pirate stations from rooftops and basements around the world, relayed live. Drag the dial and listen for a signal.</p>
+          </div>
+
+          <div class="tuner-top">
+            <div class="freq" aria-live="polite"><span id="freqNum">87.5</span><small>FM</small></div>
+            <div class="signal" id="signal" aria-label="Signal strength">
+              <span style="height:20%"></span><span style="height:40%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:100%"></span>
+            </div>
+          </div>
+
+          <div class="dial" id="dial">
+            <div class="dial-scale"></div>
+            <div class="dial-marks" id="dialMarks"></div>
+            <div class="needle" id="needle"></div>
+            <input type="range" id="tuner" min="87.5" max="108" step="0.1" value="87.5" aria-label="Tune frequency (FM)">
+          </div>
+
+          <canvas class="static" id="static" width="160" height="20" aria-hidden="true"></canvas>
+
+          <div class="now-on">
+            <div>
+              <h3 id="stationName">Static</h3>
+              <p id="stationMeta">No signal on this frequency. Keep turning.</p>
+            </div>
+            <button class="btn-pill" id="soundBtn" aria-pressed="false">Turn sound on</button>
+          </div>
+
+          <ul class="station-list" id="stationList"></ul>
+          <p class="fineprint">Every station is rebroadcast with its crew’s consent. Tempo relays streams online only; we don’t transmit on air.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="block" id="apps">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Bit-perfect on <em>every device</em></h2>
+          <p class="sec-lede">Native apps bypass your system mixer, so the file that leaves the studio is the file that reaches your DAC.</p>
+        </div>
+        <div class="apps">
+          <button class="btn-pill solid app-btn">App Store</button>
+          <button class="btn-pill solid app-btn">Google Play</button>
+          <button class="btn-pill app-btn">macOS</button>
+          <button class="btn-pill app-btn">Windows</button>
+          <button class="btn-pill app-btn">Linux</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Built for people who read the <em>liner notes</em></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Algorithms flatten culture into background noise. Tempo puts human curators, record-shop selectors and pirate DJs back between you and the music.</p>
+            <p>Artists get paid directly, and every release ships with its sleeve notes, credits and the story of how it was made.</p>
+          </div>
+          <ul class="facts">
+            <li>Studio masters up to <strong>192 kHz</strong></li>
+            <li>Tracks in the catalogue <strong>50M+</strong></li>
+            <li>Royalty share vs. the industry average <strong>3.2×</strong></li>
+            <li>Live pirate stations <strong id="stationCount">5</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="dotted-line"></div>
+    <div class="wrap foot">
+      <a href="#top" class="logo" aria-label="Back to top">Tempo</a>
+      <nav aria-label="Footer">
+        <a href="#library">Library</a><a href="#radio">Radio</a><a href="#apps">Apps</a><a href="#about">About</a>
+      </nav>
+      <span>© 2026 Tempo Audio</span>
+    </div>
+  </footer>
+
+  <!-- Sticky player: driven by js/library.js -->
+  <div class="player" role="region" aria-label="Player">
+    <div class="player-inner">
+      <button class="p-play" id="pPlay" aria-label="Play"></button>
+      <button class="p-next" id="pNext" aria-label="Next track">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5l10 7-10 7zM17 5h2v14h-2z"/></svg>
+      </button>
+      <div class="p-info">
+        <div class="p-title" id="pTitle"></div>
+        <div class="p-bar"><span id="pBar"></span></div>
+      </div>
+      <span class="p-time" id="pTime">0:00 / 0:00</span>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
