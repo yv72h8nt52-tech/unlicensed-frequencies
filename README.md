@@ -1,6 +1,6 @@
 # Unlicensed Frequencies
 
-Playlists on an FM dial. This is the landing page for **Unlicensed Frequencies**: every frequency on
+Playlists on a radio dial. This is the landing page for **Unlicensed Frequencies**: every frequency on
 the dial is a hand-curated Unlicensed Frequencies playlist on Spotify. Drag the needle until the
 static breaks and the playlist opens in Spotify's embedded player.
 
@@ -23,15 +23,15 @@ The page is built around one interaction: **turning a dial and hunting for a sig
 1. **Hero:** "The signal they never licensed, live on your dial". *Tune in* sweeps to the first
    frequency; *Catch a random signal* scans to a random live one.
 2. **Cityscape:** a night skyline with rooftop masts sending out broadcast arcs.
-3. **Radio (the main feature):** an FM tuner from 87.5 to 108 with five frequencies:
+3. **Radio (the main feature):** a radio dial with five frequencies:
 
-   | FM | Frequency | Playlist | Spotify ID |
-   |---|---|---|---|
-   | 89.3 | 001 | Vivre Sur Malavita | `425jVCLtpHSfen0hCyoqyG` |
-   | 93.7 | 002 | Rokas Unlicensed Frequencies | `6i3ubTjXgCC6wANxg1hu03` |
-   | 98.1 | 003 | On air soon | – |
-   | 102.5 | 004 | On air soon | – |
-   | 106.9 | 005 | On air soon | – |
+   | Frequency | Playlist | Spotify ID |
+   |---|---|---|
+   | 001 | Vivre Sur Malavita | `425jVCLtpHSfen0hCyoqyG` |
+   | 002 | Rokas Unlicensed Frequencies | `6i3ubTjXgCC6wANxg1hu03` |
+   | 003 | On air soon | – |
+   | 004 | On air soon | – |
+   | 005 | On air soon | – |
 
    Static fades as you approach a frequency. When it locks, Spotify's player for that playlist loads
    under the dial with an "Open in Spotify" link. Drift off and the player is removed, like a lost signal.
@@ -46,7 +46,7 @@ tuning are generated in the browser.
 Append to `stations` in `js/data.js`, or put a playlist ID on one of the "on air soon" entries:
 
 ```js
-{ f: 98.1, n: 'Playlist name', code: 'Unlicensed Frequency 003', spotify: '<playlist id>', tone: 130.8 }
+{ f: 98.1, n: 'Playlist name', code: 'Frequency 003', spotify: '<playlist id>', tone: 130.8 }
 ```
 
 The playlist ID is the part after `/playlist/` and before `?` in the Spotify link. Set `spotify: null`
@@ -59,10 +59,10 @@ counts update automatically. Keep frequencies at least 1.2 MHz apart so their si
 index.html        Page markup (hero, cityscape, radio, tapes, apps, about, player)
 css/styles.css    Design tokens (light/dark) and all component styles
 js/main.js        Entry point: wires modules together, hero CTAs, GSAP entrance
-js/data.js        Frequencies (Spotify playlist IDs), sample tapes, FM band limits
+js/data.js        Frequencies (Spotify playlist IDs), sample tapes, dial range
 js/ui.js          $(), toast, theme toggle (stored as localStorage "uf-theme"), icons
 js/cityscape.js   Seeded procedural SVG skyline with a sliced sun and pulsing radio masts
-js/radio.js       FM tuner: dial, signal meter, frequency list, static canvas, Spotify embed; sweepTo/scan
+js/radio.js       Tuner: dial, signal meter, frequency list, static canvas, Spotify embed; sweepTo/scan
 js/audio.js       Web Audio synth: hiss vs. hum, cross-faded by signal
 js/library.js     Tape archive: genre chips, tape list, sticky player (simulated playback)
 ```
@@ -78,7 +78,8 @@ remembers the choice.
 Buildings with height > 150 get a mast about 22% of the time, and each mast gets three arcs whose
 dash offset animates in CSS.
 
-**Radio tuner.** A hidden `<input type="range">` (87.5–108, step 0.1) covers the dial, so mouse, touch
+**Radio tuner.** No FM numbers are shown: the readout and dial labels show only "Frequency 001", "002" and so on.
+Internally each frequency has a position `f` between 87.5 and 108, and a hidden `<input type="range">` (step 0.1) covers the dial, so mouse, touch
 and keyboard all work. For each position:
 
 | quantity | formula |

@@ -23,7 +23,9 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   $('stationCount').textContent = stations.filter(isLive).length;
   $('soonCount').textContent = stations.filter((s) => !isLive(s)).length;
   $('heroStations').textContent = stations.length;
-  $('dialMarks').innerHTML = [88, 92, 96, 100, 104, 108].map((m) => `<span style="left:${pct(m)}%">${m}</span>`).join('');
+  // Dial labels: each frequency's number at its position (no FM scale shown).
+  const num = (s) => s.code.replace('Frequency ', '');
+  $('dialMarks').innerHTML = stations.map((s) => `<span style="left:${pct(s.f)}%">${num(s)}</span>`).join('');
   stations.forEach((s) => {
     const d = document.createElement('div');
     d.className = isLive(s) ? 'dial-station' : 'dial-station is-soon';
@@ -31,7 +33,7 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     $('dial').appendChild(d);
   });
   $('stationList').innerHTML = stations
-    .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.code}</button></li>`)
+    .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.code}</button></li>`)
     .join('');
 
   const nearest = (f) => stations.reduce((a, s) => (Math.abs(s.f - f) < Math.abs(a.f - f) ? s : a));
@@ -39,12 +41,15 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   function tune(f) {
     f = Math.round(f * 10) / 10;
     tuner.value = f;
-    $('freqNum').textContent = f.toFixed(1);
     $('needle').style.left = pct(f) + '%';
 
     const best = nearest(f), dist = Math.abs(best.f - f);
     strength = Math.max(0, 1 - dist / FADE_RANGE);
     locked = dist <= LOCK_RANGE ? best : null;
+
+    // Readout shows the nearest frequency's number once there's any signal; dimmed until locked.
+    $('freqNum').textContent = strength > 0 ? num(best) : '– – –';
+    $('freq').classList.toggle('is-dim', !locked);
 
     const bars = Math.round(strength * 5);
     $('signal').querySelectorAll('span').forEach((b, i) => b.classList.toggle('on', i < bars));
@@ -52,11 +57,11 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     if (locked) {
       $('stationName').textContent = locked.n;
       $('stationMeta').textContent = isLive(locked)
-        ? `${locked.code} · ${locked.f.toFixed(1)} FM`
-        : `${locked.code} · ${locked.f.toFixed(1)} FM · Nothing broadcasting here yet. Check back soon.`;
+        ? `${locked.code} · on air`
+        : `${locked.code} · Nothing broadcasting here yet. Check back soon.`;
     } else if (strength > 0) {
       $('stationName').textContent = 'Faint signal…';
-      $('stationMeta').textContent = `Something’s out there near ${best.f.toFixed(1)}. Get closer.`;
+      $('stationMeta').textContent = `Something’s out there near ${best.code}. Get closer.`;
     } else {
       $('stationName').textContent = 'Static';
       $('stationMeta').textContent = 'No signal on this frequency. Keep turning.';

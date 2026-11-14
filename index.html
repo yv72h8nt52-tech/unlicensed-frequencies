@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Unlicensed Frequencies — Tune the Dial</title>
-  <meta name="description" content="Hand-curated playlists on an FM dial. Drag the needle, find a frequency, press play.">
+  <meta name="description" content="Hand-curated playlists on a radio dial. Drag the needle, find a frequency, press play.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
     <!-- Hero -->
     <section class="hero-text">
       <p class="micro-copy reveal-item">
-        <span class="micro-coral">• 87.5–108 FM</span>
+        <span class="micro-coral">• TUNE THE DIAL</span>
         <span class="micro-violet"> • <span id="heroStations">5</span> UNLICENSED FREQUENCIES</span>
         <span class="micro-coral"> • CURATED BY HAND</span>
       </p>
@@ -81,7 +81,7 @@
           </div>
 
           <div class="tuner-top">
-            <div class="freq" aria-live="polite"><span id="freqNum">87.5</span><small>FM</small></div>
+            <div class="freq is-dim" id="freq" aria-live="polite"><small>FREQUENCY</small><span id="freqNum">– – –</span></div>
             <div class="signal" id="signal" aria-label="Signal strength">
               <span style="height:20%"></span><span style="height:40%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:100%"></span>
             </div>
@@ -91,7 +91,7 @@
             <div class="dial-scale"></div>
             <div class="dial-marks" id="dialMarks"></div>
             <div class="needle" id="needle"></div>
-            <input type="range" id="tuner" min="87.5" max="108" step="0.1" value="87.5" aria-label="Tune frequency (FM)">
+            <input type="range" id="tuner" min="87.5" max="108" step="0.1" value="87.5" aria-label="Tune the dial">
           </div>
 
           <canvas class="static" id="static" width="160" height="20" aria-hidden="true"></canvas>

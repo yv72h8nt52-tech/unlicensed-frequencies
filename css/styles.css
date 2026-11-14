@@ -113,7 +113,9 @@ section.block { padding: 5.5rem 0 1rem; }
 .radio .sec-lede { color: color-mix(in srgb, var(--bg) 72%, transparent); }
 .tuner-top { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: end; margin: 1rem 0 1.5rem; }
 .freq { font-family: var(--serif); font-size: clamp(4rem, 13vw, 9rem); line-height: .9; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.freq small { font-family: var(--sans); font-size: .22em; font-weight: 600; letter-spacing: .1em; margin-left: .4rem; vertical-align: top; }
+.freq small { display: block; font-family: var(--sans); font-size: .16em; font-weight: 600; letter-spacing: .24em; margin-bottom: .6rem; opacity: .7; }
+.freq.is-dim #freqNum { opacity: .35; }
+#freqNum { transition: opacity .2s; }
 .signal { display: flex; gap: 4px; align-items: end; height: 40px; }
 .signal span { width: 8px; background: color-mix(in srgb, var(--bg) 25%, transparent); border-radius: 2px; transition: background .2s; }
 .signal span.on { background: var(--coral); }

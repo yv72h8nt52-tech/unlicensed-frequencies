@@ -13,14 +13,14 @@ export const tracks = [
 ];
 
 /** Frequencies on the dial. Each live one is an Unlicensed Frequencies playlist on Spotify.
- *  f=FM position, n=playlist name, code=series label, spotify=playlist ID (null = on air soon),
+ *  f=position on the dial (internal only, never shown), n=playlist name, code=series label, spotify=playlist ID (null = on air soon),
  *  tone=pitch (Hz) of the synthesised hum heard while tuning in. */
 export const stations = [
-  { f: 89.3, n: 'Vivre Sur Malavita', code: 'Unlicensed Frequency 001', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
-  { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Unlicensed Frequency 002', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
-  { f: 98.1, n: 'On air soon', code: 'Unlicensed Frequency 003', spotify: null, tone: 130.8 },
-  { f: 102.5, n: 'On air soon', code: 'Unlicensed Frequency 004', spotify: null, tone: 55 },
-  { f: 106.9, n: 'On air soon', code: 'Unlicensed Frequency 005', spotify: null, tone: 98 }
+  { f: 89.3, n: 'Vivre Sur Malavita', code: 'Frequency 001', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
+  { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Frequency 002', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
+  { f: 98.1, n: 'On air soon', code: 'Frequency 003', spotify: null, tone: 130.8 },
+  { f: 102.5, n: 'On air soon', code: 'Frequency 004', spotify: null, tone: 55 },
+  { f: 106.9, n: 'On air soon', code: 'Frequency 005', spotify: null, tone: 98 }
 ];
 
 /** Only frequencies with a playlist are live. */
@@ -29,6 +29,6 @@ export const isLive = (s) => Boolean(s.spotify);
 export const spotifyUrl = (id) => `https://open.spotify.com/playlist/${id}`;
 export const spotifyEmbed = (id) => `https://open.spotify.com/embed/playlist/${id}?theme=0`;
 
-/** FM band limits used by the dial. */
+/** Dial range (internal positioning only; not shown on the page). */
 export const FM_MIN = 87.5;
 export const FM_MAX = 108;
