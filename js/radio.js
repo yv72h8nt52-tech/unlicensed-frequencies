@@ -1,12 +1,14 @@
-// Pirate-radio tuner: dial, signal meter, station list, static canvas and sound toggle.
+// Radio tuner: dial, signal meter, frequency list, static canvas and sound toggle.
+// Each frequency is a Spotify playlist; locking onto one loads Spotify's embedded player.
 //
 // Signal model:
 //   dist     = |nearest station freq - dial freq|
 //   strength = max(0, 1 - dist / 0.6)     -> audible within ±0.6 MHz
-//   locked   = dist <= 0.15               -> station name shown, waveform drawn
+//   locked   = dist <= 0.15               -> playlist shown and embedded, waveform drawn
 
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { createRadioAudio } from './audio.js';
+import { isLive, sourceOf, EMBED_PLAYER } from './data.js';
 
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
@@ -15,19 +17,23 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   const reduce = prefersReducedMotion();
   const pct = (f) => ((f - FM_MIN) / (FM_MAX - FM_MIN)) * 100;
   const tuner = $('tuner');
-  let strength = 0, locked = null, audio = null;
+  let strength = 0, locked = null, audio = null, embedded = null;
 
-  // Static markup
-  $('stationCount').textContent = stations.length;
-  $('dialMarks').innerHTML = [88, 92, 96, 100, 104, 108].map((m) => `<span style="left:${pct(m)}%">${m}</span>`).join('');
+  // Static markup (counts in the hero and About section come from the data)
+  $('stationCount').textContent = stations.filter(isLive).length;
+  $('soonCount').textContent = stations.filter((s) => !isLive(s)).length;
+  $('heroStations').textContent = stations.length;
+  // Dial labels: each frequency's number at its position (no FM scale shown).
+  const num = (s) => s.code.replace('Frequency ', '');
+  $('dialMarks').innerHTML = stations.map((s) => `<span style="left:${pct(s.f)}%">${num(s)}</span>`).join('');
   stations.forEach((s) => {
     const d = document.createElement('div');
-    d.className = 'dial-station';
+    d.className = isLive(s) ? 'dial-station' : 'dial-station is-soon';
     d.style.left = pct(s.f) + '%';
     $('dial').appendChild(d);
   });
   $('stationList').innerHTML = stations
-    .map((s, i) => `<li><button data-i="${i}"><b>${s.n}</b>${s.f.toFixed(1)} FM · ${s.c}</button></li>`)
+    .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.code}</button></li>`)
     .join('');
 
   const nearest = (f) => stations.reduce((a, s) => (Math.abs(s.f - f) < Math.abs(a.f - f) ? s : a));
@@ -35,22 +41,27 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   function tune(f) {
     f = Math.round(f * 10) / 10;
     tuner.value = f;
-    $('freqNum').textContent = f.toFixed(1);
     $('needle').style.left = pct(f) + '%';
 
     const best = nearest(f), dist = Math.abs(best.f - f);
     strength = Math.max(0, 1 - dist / FADE_RANGE);
     locked = dist <= LOCK_RANGE ? best : null;
 
+    // Readout shows the nearest frequency's number once there's any signal; dimmed until locked.
+    $('freqNum').textContent = strength > 0 ? num(best) : '– – –';
+    $('freq').classList.toggle('is-dim', !locked);
+
     const bars = Math.round(strength * 5);
     $('signal').querySelectorAll('span').forEach((b, i) => b.classList.toggle('on', i < bars));
 
     if (locked) {
       $('stationName').textContent = locked.n;
-      $('stationMeta').textContent = `Live from ${locked.c} · hosted by ${locked.h} · ${locked.l.toLocaleString()} listening`;
+      $('stationMeta').textContent = isLive(locked)
+        ? `${locked.code} · on air`
+        : `${locked.code} · Nothing broadcasting here yet. Check back soon.`;
     } else if (strength > 0) {
       $('stationName').textContent = 'Faint signal…';
-      $('stationMeta').textContent = `Something’s out there near ${best.f.toFixed(1)}. Get closer.`;
+      $('stationMeta').textContent = `Something’s out there near ${best.code}. Get closer.`;
     } else {
       $('stationName').textContent = 'Static';
       $('stationMeta').textContent = 'No signal on this frequency. Keep turning.';
@@ -58,24 +69,44 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     $('stationList').querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-current', locked === stations[+b.dataset.i]));
 
+    showPlaylist(locked);
     if (audio) audio.update(strength, best.tone);
     if (reduce) drawStatic();
   }
 
+  // Load the Spotify player only when the locked frequency changes (tune() runs every frame of a sweep).
+  // Drifting off the frequency removes the player, so the music cuts out like a lost signal.
+  function showPlaylist(s) {
+    if (s === embedded) return;
+    embedded = s;
+    const box = $('embed'), link = $('openLink');
+    if (!s || !isLive(s)) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
+    const src = sourceOf(s);
+    link.href = src.href;
+    link.textContent = src.label;
+    // SoundCloud plays only on the page, with no link out. The link is kept as a fallback
+    // where the player can't be embedded (EMBED_PLAYER = false), or nothing could play.
+    link.hidden = EMBED_PLAYER && !src.linkOut;
+    if (!EMBED_PLAYER) return;
+    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    box.hidden = false;
+  }
+
   tuner.addEventListener('input', (e) => tune(+e.target.value));
 
-  // Clicking a station sweeps the needle there with an ease-out cubic over 700ms.
-  $('stationList').querySelectorAll('button').forEach((b) => (b.onclick = () => {
-    const target = stations[+b.dataset.i].f, start = +tuner.value;
+  // Sweep the needle to a frequency with an ease-out cubic (default 700ms).
+  function sweepTo(target, dur = 700) {
+    const start = +tuner.value;
     if (reduce) return tune(target);
-    const t0 = performance.now(), dur = 700;
+    const t0 = performance.now();
     const step = (now) => {
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       tune(start + (target - start) * e);
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  }));
+  }
+  $('stationList').querySelectorAll('button').forEach((b) => (b.onclick = () => sweepTo(stations[+b.dataset.i].f)));
 
   // --- Static canvas: 160x20 pixels, scaled up with pixelated rendering ---
   const cv = $('static'), ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height);
@@ -112,13 +143,24 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     }
     if (audio.ac.state === 'running' && btn.getAttribute('aria-pressed') === 'true') {
       audio.ac.suspend();
-      btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Turn sound on'; btn.classList.remove('solid');
+      btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Tuning sound on'; btn.classList.remove('solid');
     } else {
       audio.ac.resume();
-      btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Turn sound off'; btn.classList.add('solid');
+      btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Tuning sound off'; btn.classList.add('solid');
       audio.update(strength, nearest(+tuner.value).tone);
     }
   };
 
   tune(FM_MIN);
+
+  /** Sweep to a random live frequency other than the one currently locked. Returns it. */
+  function scan() {
+    const live = stations.filter(isLive);
+    const pool = live.length > 1 ? live.filter((s) => s !== locked) : live;
+    const s = pool[Math.floor(Math.random() * pool.length)];
+    sweepTo(s.f, 1100);
+    return s;
+  }
+
+  return { sweepTo, scan };
 }

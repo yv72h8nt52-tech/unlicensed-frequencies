@@ -1,26 +1,38 @@
-// Static content. In the original artifact these were inline arrays.
+// Static content for Unlicensed Frequencies.
 // Swap these for an API response to make the page data-driven.
 
-/** Library tracks. t=title, a=artist, g=genre, f=format, bpm, d=duration (seconds). */
-export const tracks = [
-  { t: 'Solar Halftone (24-bit Master)', a: 'Klara Vex & The Modular Ensemble', g: 'Electronica', f: '24-bit / 192 kHz FLAC', bpm: 96, d: 225 },
-  { t: 'Violet Dot-Matrix Dub', a: 'Sub-Surface Tape Unit', g: 'Dub', f: '24-bit / 96 kHz ALAC', bpm: 114, d: 258 },
-  { t: 'Midnight on the Soundwave Bridge', a: 'Hiroshi Tanaka Trio', g: 'Jazz', f: '16-bit / 44.1 kHz FLAC', bpm: 88, d: 212 },
-  { t: 'Magnetic Skyline (Live at Studio B)', a: 'Opaline Frequency', g: 'House', f: '24-bit / 192 kHz FLAC', bpm: 122, d: 274 },
-  { t: 'Warehouse Ghosts', a: 'Kreuz Collective', g: 'Techno', f: '24-bit / 96 kHz FLAC', bpm: 132, d: 301 },
-  { t: 'Rain on Platform Nine', a: 'Mio Aoki Quartet', g: 'Jazz', f: '24-bit / 96 kHz FLAC', bpm: 74, d: 246 },
-  { t: 'Signal Over Peckham', a: 'Deptford Night School', g: 'House', f: '24-bit / 48 kHz FLAC', bpm: 124, d: 289 }
-];
-
-/** Pirate stations. f=FM frequency, n=name, c=city, h=host, l=listeners, tone=drone pitch (Hz). */
+/** Frequencies on the dial. Each live one is an Unlicensed Frequencies playlist on Spotify.
+ *  f=position on the dial (internal only, never shown), n=playlist name, code=series label,
+ *  spotify=Spotify playlist ID, or soundcloud=full SoundCloud URL (neither = on air soon),
+ *  tone=pitch (Hz) of the synthesised hum heard while tuning in. */
 export const stations = [
-  { f: 88.4, n: 'Hackney Pirate Frequency', c: 'London', h: 'Opaline Collective', l: 3410, tone: 110 },
-  { f: 91.3, n: 'Shibuya Late Night Tape', c: 'Tokyo', h: 'Hiroshi Tanaka', l: 4820, tone: 146.8 },
-  { f: 95.8, n: 'Lagos Rooftop Signal', c: 'Lagos', h: 'Ade “Rooftop” Bello', l: 2960, tone: 130.8 },
-  { f: 99.2, n: 'Kreuzberg Sub-Bass Vault', c: 'Berlin', h: 'Klara Vex', l: 6190, tone: 55 },
-  { f: 104.7, n: 'Detroit Basement Relay', c: 'Detroit', h: 'Motor Ward Soundsystem', l: 2275, tone: 98 }
+  { f: 89.3, n: 'Vivre Sur Malavita', code: 'Frequency 001', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
+  { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Frequency 002', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
+  { f: 98.1, n: 'Soundclouditious', code: 'Frequency 003', soundcloud: 'https://soundcloud.com/rokaspokas1/likes', tone: 130.8 },
+  { f: 102.5, n: 'On air soon', code: 'Frequency 004', spotify: null, tone: 55 },
+  { f: 106.9, n: 'On air soon', code: 'Frequency 005', spotify: null, tone: 98 }
 ];
 
-/** FM band limits used by the dial. */
+/** A frequency is live when it has a Spotify playlist or a SoundCloud page. */
+export const isLive = (s) => Boolean(s.spotify || s.soundcloud);
+
+/** Show the embedded Spotify/SoundCloud player under the dial when a frequency locks.
+ *  Set to false where iframes are blocked; the Open in Spotify/SoundCloud button still appears. */
+export const EMBED_PLAYER = true;
+
+export const spotifyUrl = (id) => `https://open.spotify.com/playlist/${id}`;
+export const spotifyEmbed = (id) => `https://open.spotify.com/embed/playlist/${id}?theme=0`;
+export const soundcloudEmbed = (url) =>
+  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff4d4d&visual=false&show_comments=false`;
+
+/** Where a live frequency plays: link to open, embed URL, button label, embed height,
+ *  and whether to show the link-out button next to the embedded player. */
+export function sourceOf(s) {
+  if (s.spotify) return { name: 'Spotify', href: spotifyUrl(s.spotify), embed: spotifyEmbed(s.spotify), height: 352, label: 'Open in Spotify ↗', linkOut: true };
+  if (s.soundcloud) return { name: 'SoundCloud', href: s.soundcloud, embed: soundcloudEmbed(s.soundcloud), height: 450, label: 'Open on SoundCloud ↗', linkOut: false };
+  return null;
+}
+
+/** Dial range (internal positioning only; not shown on the page). */
 export const FM_MIN = 87.5;
 export const FM_MAX = 108;

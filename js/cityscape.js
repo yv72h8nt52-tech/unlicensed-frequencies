@@ -25,7 +25,7 @@ export function drawCityscape(svg) {
     const g = el('g', { opacity: (0.75 + rnd() * 0.25).toFixed(2) });
     el('rect', { class: 'bld', x, y, width: w, height: h }, g);
     el('rect', { x: x + 4, y: y + 6, width: w - 8, height: h - 10, fill: rnd() > 0.82 ? 'url(#winHot)' : 'url(#win)' }, g);
-    if (rnd() > 0.78 && h > 150) masts.push([x + w / 2, y]); // tall buildings sometimes get a pirate mast
+    if (rnd() > 0.78 && h > 150) masts.push([x + w / 2, y]); // tall buildings sometimes get a broadcast mast
     x += w + 2 + rnd() * 6;
   }
 
