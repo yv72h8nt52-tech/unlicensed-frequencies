@@ -80,15 +80,26 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     if (s === embedded) return;
     embedded = s;
     const box = $('embed'), link = $('openLink');
-    if (!s || !isLive(s)) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
+    if (!s || !isLive(s)) {
+      box.innerHTML = '';
+      box.hidden = true;
+      link.hidden = true;
+      return;
+    }
     const src = sourceOf(s);
+    if (!src) {
+      box.innerHTML = '';
+      box.hidden = true;
+      link.hidden = true;
+      return;
+    }
     link.href = src.href;
     link.textContent = src.label;
     // SoundCloud plays only on the page, with no link out. The link is kept as a fallback
     // where the player can't be embedded (EMBED_PLAYER = false), or nothing could play.
     link.hidden = EMBED_PLAYER && !src.linkOut;
     if (!EMBED_PLAYER) return;
-    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     box.hidden = false;
   }
 
@@ -156,7 +167,17 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   /** Sweep to a random live frequency other than the one currently locked. Returns it. */
   function scan() {
     const live = stations.filter(isLive);
+    if (!live.length) {
+      toast('No live frequencies available.');
+      return null;
+    }
+
     const pool = live.length > 1 ? live.filter((s) => s !== locked) : live;
+    if (!pool.length) {
+      toast('No alternate signal found.');
+      return null;
+    }
+
     const s = pool[Math.floor(Math.random() * pool.length)];
     sweepTo(s.f, 1100);
     return s;
