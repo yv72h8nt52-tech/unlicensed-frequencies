@@ -1,4 +1,4 @@
-// Small shared helpers: DOM lookup, toast, theme toggle.
+// Small shared helpers: DOM lookup, toast, placeholder app buttons.
 
 export const $ = (id) => document.getElementById(id);
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,20 +12,6 @@ export function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-const THEME_KEY = 'uf-theme';
-
-/** Theme: OS preference by default; the toggle writes an explicit data-theme and remembers it. */
-export function initTheme() {
-  const root = document.documentElement;
-  try { const t = localStorage.getItem(THEME_KEY); if (t) root.dataset.theme = t; } catch (e) {}
-  $('themeToggle').addEventListener('click', () => {
-    const isDark = root.dataset.theme
-      ? root.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = isDark ? 'light' : 'dark';
-    try { localStorage.setItem(THEME_KEY, root.dataset.theme); } catch (e) {}
-  });
-}
 
 /** "Get the app" buttons are placeholders that just show a toast. */
 export function initAppButtons() {

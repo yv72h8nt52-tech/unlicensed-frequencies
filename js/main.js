@@ -1,13 +1,10 @@
 // Entry point for Unlicensed Frequencies: wires each feature module to the page.
 
 import { stations, FM_MIN, FM_MAX } from './data.js';
-import { $, toast, initTheme, initAppButtons, prefersReducedMotion } from './ui.js';
-import { drawCityscape } from './cityscape.js';
+import { $, toast, initAppButtons, prefersReducedMotion } from './ui.js';
 import { initRadio } from './radio.js';
 
-initTheme();
 initAppButtons();
-drawCityscape($('city'));
 const radio = initRadio(stations, FM_MIN, FM_MAX);
 
 // Hero CTAs both lead to the dial: "Tune in" goes to the first frequency, "random" scans.
@@ -18,7 +15,7 @@ $('startBtn').onclick = () => {
 $('scanBtn').onclick = () => {
   $('radio').scrollIntoView();
   const s = radio.scan();
-  toast(`Signal found: ${s.n} · ${s.code}`);
+  if (s) toast(`Signal found: ${s.n} · ${s.code}`); // scan() returns null and toasts itself when nothing is live
 };
 
 // Hero entrance animation (GSAP is optional; the page works without it).

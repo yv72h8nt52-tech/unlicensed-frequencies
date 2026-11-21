@@ -4,7 +4,7 @@ Playlists on a radio dial. This is the landing page for **Unlicensed Frequencies
 the dial is a hand-curated Unlicensed Frequencies playlist on Spotify. Drag the needle until the
 static breaks and the playlist opens in Spotify's embedded player.
 
-It's a plain static site with no build step and no dependencies apart from Google Fonts and GSAP from
+It's a plain static site with no build step and no dependencies apart from GSAP (an optional entrance animation) from
 a CDN. It started life as the "Tempo" claude.ai artifact and was rebuilt and renamed here.
 
 ## Run it
@@ -20,9 +20,10 @@ python3 -m http.server 8000
 
 The page is built around one interaction: **turning a dial and hunting for a signal.**
 
-1. **Hero:** "The signal they never licensed, live on your dial". *Tune in* sweeps to the first
-   frequency; *Catch a random signal* scans to a random live one.
-2. **Cityscape:** a night skyline with rooftop masts sending out broadcast arcs.
+1. **Header:** the waveform glyph and wordmark.
+2. **Hero:** the approved main banner (brand D-011), then "The signal they never licensed, live on
+   your dial". *Tune in* sweeps to the first frequency; *Catch a random signal* scans to a random
+   live one.
 3. **Radio (the main feature):** a radio dial with five frequencies:
 
    | Frequency | Playlist | Source |
@@ -33,12 +34,13 @@ The page is built around one interaction: **turning a dial and hunting for a sig
    | 004 | On air soon | – |
    | 005 | On air soon | – |
 
-   Static fades as you approach a frequency. When it locks, Spotify's player for that playlist loads
-   under the dial with an "Open in Spotify" link. Drift off and the player is removed, like a lost signal.
-4. **Apps, About:** why playlists you tune into beat ones an algorithm pushes at you.
+   Static fades as you approach a frequency. When it locks, that playlist's player loads under the
+   dial: Spotify's with an "Open in Spotify" link, SoundCloud's on its own with no link out. Drift off
+   and the player is removed, like a lost signal.
+4. **Apps, About:** About uses the approved about-card copy (D-009) and the compact U·F mark.
 
-Nothing is broadcast on air. Music plays only through Spotify's embed, and the hiss and hum while
-tuning are generated in the browser.
+Nothing is broadcast on air. Music plays only through the Spotify and SoundCloud embeds, and the hiss
+and hum while tuning are generated in the browser.
 
 ## Adding a frequency
 
@@ -67,12 +69,13 @@ wrapper, which the artifact service adds.
 ## Layout
 
 ```
-index.html        Page markup (hero, cityscape, radio, apps, about)
-css/styles.css    Design tokens (light/dark) and all component styles
+index.html        Page markup (header, banner hero, radio, apps, about)
+css/styles.css    Brand tokens (single dark theme) and all component styles
+css/fonts.css     DejaVu Sans Mono (brand typeface), subset and embedded as data URIs
+assets/brand/     Approved logos: wordmark, glyph, compact mark, banner, favicon, avatar
 js/main.js        Entry point: wires modules together, hero CTAs, GSAP entrance
 js/data.js        Frequencies (Spotify playlist IDs), dial range
-js/ui.js          $(), toast, theme toggle (stored as localStorage "uf-theme")
-js/cityscape.js   Seeded procedural SVG skyline with a sliced sun and pulsing radio masts
+js/ui.js          $(), toast, placeholder app buttons
 js/radio.js       Tuner: dial, signal meter, frequency list, static canvas, Spotify embed; sweepTo/scan
 js/audio.js       Web Audio synth: hiss vs. hum, cross-faded by signal
 ```
@@ -80,13 +83,14 @@ js/audio.js       Web Audio synth: hiss vs. hum, cross-faded by signal
 
 ## How the pieces work
 
-**Theme.** Colours are CSS custom properties on `:root`. Dark mode comes from
-`prefers-color-scheme` unless `data-theme` is set on `<html>`; the moon button flips it and
-remembers the choice.
-
-**Cityscape.** A linear congruential generator (`seed = 7`) produces the same skyline every load.
-Buildings with height > 150 get a mast about 22% of the time, and each mast gets three arcs whose
-dash offset animates in CSS.
+**Brand.** The look follows the Unlicensed Frequencies identity system (D-008, D-011), with tokens in
+`css/styles.css`: Field `#0A0A0B`, Signal White `#ECE6D8`, Carrier `#FF5A36` (the only accent, used
+sparingly), Noise `#77736B` and Grid `#26252A`, set in DejaVu Sans Mono. The site is dark only. The
+logos in `assets/brand/` are the approved files, used as delivered: the wordmark and glyph in the
+header and footer, the banner as the hero, the compact mark in About, and the glyph as the favicon.
+Brand rules: no purple or magenta gradients, no second accent colour, no planet or space imagery,
+and no wordmark over photographs. To regenerate or add assets, use `UF_asset_generator.py` from the
+brand pack rather than editing the SVGs by hand.
 
 **Radio tuner.** No FM numbers are shown: the readout and dial labels show only "Frequency 001", "002" and so on.
 Internally each frequency has a position `f` between 87.5 and 108, and a hidden `<input type="range">` (step 0.1) covers the dial, so mouse, touch
@@ -109,5 +113,5 @@ White noise goes through a 2.4 kHz band-pass for the hiss. A sawtooth plus a tri
 (`tone × 1.5`) go through a 700 Hz low-pass with a 2 Hz LFO for the hum. The two gains are
 `0.09·(1−s)+0.01` and `0.07·s`.
 
-**Accessibility.** `prefers-reduced-motion` turns off the mast animation, the GSAP entrance, the
+**Accessibility.** `prefers-reduced-motion` turns off the GSAP entrance, the
 needle sweeps and the continuous static loop (static then redraws only when you tune).

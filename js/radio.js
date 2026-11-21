@@ -80,15 +80,26 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     if (s === embedded) return;
     embedded = s;
     const box = $('embed'), link = $('openLink');
-    if (!s || !isLive(s)) { box.innerHTML = ''; box.hidden = true; link.hidden = true; return; }
+    if (!s || !isLive(s)) {
+      box.innerHTML = '';
+      box.hidden = true;
+      link.hidden = true;
+      return;
+    }
     const src = sourceOf(s);
+    if (!src) {
+      box.innerHTML = '';
+      box.hidden = true;
+      link.hidden = true;
+      return;
+    }
     link.href = src.href;
     link.textContent = src.label;
     // SoundCloud plays only on the page, with no link out. The link is kept as a fallback
     // where the player can't be embedded (EMBED_PLAYER = false), or nothing could play.
     link.hidden = EMBED_PLAYER && !src.linkOut;
     if (!EMBED_PLAYER) return;
-    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     box.hidden = false;
   }
 
@@ -114,15 +125,15 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     const noise = 1 - strength, d = img.data;
     for (let i = 0; i < d.length; i += 4) {
       const v = Math.random() * 255 * noise;
-      const hot = !!locked && Math.random() < 0.18; // coral sparkles when locked
-      d[i] = hot ? 255 : v;
-      d[i + 1] = hot ? 77 : v;
-      d[i + 2] = hot ? 77 : v * 1.05;
+      const hot = !!locked && Math.random() < 0.07; // Carrier sparkles when locked
+      d[i] = hot ? 255 : v;          // hot pixels in Carrier #FF5A36
+      d[i + 1] = hot ? 90 : v;
+      d[i + 2] = hot ? 54 : v * 0.92; // noise leans warm, towards Signal White
       d[i + 3] = 40 + 215 * Math.max(noise, hot ? 1 : 0.15);
     }
     ctx.putImageData(img, 0, 0);
     if (locked) { // amplitude-modulated sine as the "signal"
-      ctx.strokeStyle = '#FF4D4D'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = '#FF5A36'; ctx.lineWidth = 1; ctx.beginPath();
       const t = performance.now() / 300;
       for (let x = 0; x < cv.width; x++) {
         const y = 10 + Math.sin(x / 6 + t) * 5 * Math.sin(x / 23 + t / 2);
@@ -156,7 +167,17 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   /** Sweep to a random live frequency other than the one currently locked. Returns it. */
   function scan() {
     const live = stations.filter(isLive);
+    if (!live.length) {
+      toast('No live frequencies available.');
+      return null;
+    }
+
     const pool = live.length > 1 ? live.filter((s) => s !== locked) : live;
+    if (!pool.length) {
+      toast('No alternate signal found.');
+      return null;
+    }
+
     const s = pool[Math.floor(Math.random() * pool.length)];
     sweepTo(s.f, 1100);
     return s;
