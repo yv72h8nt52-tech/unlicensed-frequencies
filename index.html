@@ -4,10 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Unlicensed Frequencies</title>
-  <meta name="description" content="Hand-curated playlists on a radio dial. Drag the needle, find a frequency, press play.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <meta name="description" content="A low-power transmission. No genre loyalty. No smooth landing. Hand-curated playlists on a radio dial.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/UF_mark_glyph.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/UF_favicon_64.png">
+  <link rel="apple-touch-icon" href="assets/brand/UF_avatar_1000.png">
+  <meta property="og:title" content="Unlicensed Frequencies">
+  <meta property="og:description" content="A low-power transmission. No genre loyalty. No smooth landing.">
+  <meta property="og:image" content="assets/brand/UF_banner_1500x500.png">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script type="module" src="js/main.js"></script>
@@ -15,72 +20,46 @@
 <body>
   <header class="navbar">
     <a href="#top" class="logo" aria-label="Unlicensed Frequencies home">
-      <!-- Mark: a broadcast mast sending out two arcs -->
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M16 15V29M11 29h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="16" cy="13" r="2.4" fill="#FF4D4D"/>
-        <path d="M10.5 18.5a7.8 7.8 0 0 1 0-11M21.5 7.5a7.8 7.8 0 0 1 0 11M6.5 22.5a13.4 13.4 0 0 1 0-19M25.5 3.5a13.4 13.4 0 0 1 0 19" stroke="#FF4D4D" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <span class="logo-text">Unlicensed <em>Frequencies</em></span>
+      <img class="logo-glyph" src="assets/brand/UF_mark_glyph.svg" alt="" width="36" height="36">
+      <img class="logo-wordmark" src="assets/brand/UF_wordmark_light.svg" alt="Unlicensed Frequencies" width="140" height="40">
     </a>
     <ul class="nav-links">
       <li><a href="#radio">Tune in</a></li>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#about">About</a></li>
     </ul>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <a class="btn-pill nav-cta" href="#apps">Get the app</a>
-    </div>
+    <a class="btn nav-cta" href="#apps">Get the app</a>
   </header>
-  <div class="dotted-line"></div>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero-text">
-      <p class="micro-copy reveal-item">
-        <span class="micro-coral">• TUNE THE DIAL</span>
-        <span class="micro-violet"> • <span id="heroStations">5</span> UNLICENSED FREQUENCIES</span>
-        <span class="micro-coral"> • CURATED BY HAND</span>
-      </p>
-      <h1 class="headline reveal-item">The signal they <em>never licensed</em>, live on your dial</h1>
-      <p class="subtext reveal-item">Every frequency on this dial is a hand-curated Unlicensed Frequencies playlist or mix. Drag the needle until the static breaks, then press play.</p>
-      <div class="cta-group reveal-item">
-        <button class="btn-pill solid" id="startBtn">Tune in →</button>
-        <button class="btn-pill" id="scanBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-          Catch a random signal
-        </button>
+    <!-- Hero: the approved main banner (brand D-011) -->
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-banner reveal-item" src="assets/brand/UF_banner_1500x500.svg" width="1500" height="500"
+             alt="Unlicensed Frequencies. A low-power transmission. No genre loyalty. No smooth landing.">
+        <div class="hero-copy">
+          <p class="eyebrow reveal-item">Tune the dial · <span id="heroStations">5</span> frequencies · Curated by hand</p>
+          <h1 class="headline reveal-item">The signal they <span class="carrier">never licensed</span>, live on your dial.</h1>
+          <p class="subtext reveal-item">Every frequency on this dial is a hand-curated Unlicensed Frequencies playlist or mix. Drag the needle until the static breaks, then press play.</p>
+          <div class="cta-group reveal-item">
+            <button class="btn solid" id="startBtn">Tune in →</button>
+            <button class="btn" id="scanBtn">Catch a random signal</button>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- Cityscape: filled in by js/cityscape.js -->
-    <div class="landscape-wrap" aria-hidden="true">
-      <svg class="landscape-svg" id="city" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <pattern id="win" width="10" height="12" patternUnits="userSpaceOnUse">
-            <circle class="dot-lit" cx="5" cy="6" r="1.6" opacity=".55"/>
-          </pattern>
-          <pattern id="winHot" width="10" height="12" patternUnits="userSpaceOnUse">
-            <circle class="dot-hot" cx="5" cy="6" r="1.8"/>
-          </pattern>
-        </defs>
-      </svg>
-    </div>
 
     <!-- Radio: tuner logic in js/radio.js, sound in js/audio.js -->
     <section class="block" id="radio">
       <div class="wrap">
         <div class="radio">
           <div class="sec-head">
-            <h2 class="sec-title">Drag the dial. <em>Find a signal.</em></h2>
+            <h2 class="sec-title">Drag the dial. <span class="carrier">Find a signal.</span></h2>
             <p class="sec-lede">Each frequency is a playlist. Turn slowly, watch the meter, and when the signal locks, press play.</p>
           </div>
 
           <div class="tuner-top">
-            <div class="freq is-dim" id="freq" aria-live="polite"><small>FREQUENCY</small><span id="freqNum">– – –</span></div>
+            <div class="freq is-dim" id="freq" aria-live="polite"><small>Frequency</small><span id="freqNum">– – –</span></div>
             <div class="signal" id="signal" aria-label="Signal strength">
               <span style="height:20%"></span><span style="height:40%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:100%"></span>
             </div>
@@ -101,8 +80,8 @@
               <p id="stationMeta">No signal on this frequency. Keep turning.</p>
             </div>
             <div class="now-actions">
-              <a class="btn-pill" id="openLink" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a>
-              <button class="btn-pill" id="soundBtn" aria-pressed="false">Tuning sound on</button>
+              <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a>
+              <button class="btn" id="soundBtn" aria-pressed="false">Tuning sound on</button>
             </div>
           </div>
 
@@ -118,33 +97,34 @@
     <section class="block" id="apps">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="sec-title">Keep the signal <em>in range</em></h2>
+          <h2 class="sec-title">Keep the signal <span class="carrier">in range</span></h2>
           <p class="sec-lede">Native apps hold the stream when you lock your phone, so a frequency keeps playing wherever you take it.</p>
         </div>
         <div class="apps">
-          <button class="btn-pill solid app-btn">App Store</button>
-          <button class="btn-pill solid app-btn">Google Play</button>
-          <button class="btn-pill app-btn">macOS</button>
-          <button class="btn-pill app-btn">Windows</button>
-          <button class="btn-pill app-btn">Linux</button>
+          <button class="btn solid app-btn">App Store</button>
+          <button class="btn solid app-btn">Google Play</button>
+          <button class="btn app-btn">macOS</button>
+          <button class="btn app-btn">Windows</button>
+          <button class="btn app-btn">Linux</button>
         </div>
       </div>
     </section>
 
-    <!-- About -->
+    <!-- About: copy from the approved about card (brand D-009) -->
     <section class="block" id="about">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">For people who scan <em>the whole dial</em></h2>
-        </div>
         <div class="about-grid">
           <div class="about-copy">
-            <p>New music has always turned up on underground radio first, on a frequency passed round by word of mouth. Unlicensed Frequencies brings that feeling back: playlists you have to tune into, not ones an algorithm pushes at you.</p>
-            <p>Every frequency is picked, checked and sequenced by hand, from the opening track to the last.</p>
+            <img class="about-mark" src="assets/brand/UF_mark_full.svg" alt="" width="120" height="120">
+            <h2 class="sec-title">About the <span class="carrier">transmission</span></h2>
+            <p>Unlicensed Frequencies is an independent music discovery and curation project.</p>
+            <p>Expect overlooked tracks, independent labels, specialist radio, unusual sounds from any genre and occasional transmissions from elsewhere.</p>
+            <p>No genre loyalty.<br>No smooth landing.</p>
+            <p class="stamps"><mark>The music is the product.</mark><br><mark>Everything else is the transmission system.</mark></p>
           </div>
           <ul class="facts">
-            <li>Frequencies on air <strong id="stationCount">2</strong></li>
-            <li>On air soon <strong id="soonCount">3</strong></li>
+            <li>Frequencies on air <strong id="stationCount">3</strong></li>
+            <li>On air soon <strong id="soonCount">2</strong></li>
             <li>Picked and sequenced by hand <strong>100%</strong></li>
             <li>Algorithms involved <strong>0</strong></li>
           </ul>
@@ -154,9 +134,12 @@
   </main>
 
   <footer>
-    <div class="dotted-line"></div>
     <div class="wrap foot">
-      <a href="#top" class="logo" aria-label="Back to top"><span class="logo-text">Unlicensed <em>Frequencies</em></span></a>
+      <a href="#top" class="logo" aria-label="Back to top">
+        <img class="logo-glyph" src="assets/brand/UF_mark_glyph.svg" alt="" width="28" height="28">
+        <img class="logo-wordmark" src="assets/brand/UF_wordmark_light.svg" alt="Unlicensed Frequencies" width="112" height="32">
+      </a>
+      <p class="foot-tagline">A low-power transmission.</p>
       <nav aria-label="Footer">
         <a href="#radio">Tune in</a><a href="#apps">Apps</a><a href="#about">About</a>
       </nav>

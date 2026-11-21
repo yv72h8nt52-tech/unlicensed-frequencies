@@ -125,15 +125,15 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     const noise = 1 - strength, d = img.data;
     for (let i = 0; i < d.length; i += 4) {
       const v = Math.random() * 255 * noise;
-      const hot = !!locked && Math.random() < 0.18; // coral sparkles when locked
-      d[i] = hot ? 255 : v;
-      d[i + 1] = hot ? 77 : v;
-      d[i + 2] = hot ? 77 : v * 1.05;
+      const hot = !!locked && Math.random() < 0.07; // Carrier sparkles when locked
+      d[i] = hot ? 255 : v;          // hot pixels in Carrier #FF5A36
+      d[i + 1] = hot ? 90 : v;
+      d[i + 2] = hot ? 54 : v * 0.92; // noise leans warm, towards Signal White
       d[i + 3] = 40 + 215 * Math.max(noise, hot ? 1 : 0.15);
     }
     ctx.putImageData(img, 0, 0);
     if (locked) { // amplitude-modulated sine as the "signal"
-      ctx.strokeStyle = '#FF4D4D'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = '#FF5A36'; ctx.lineWidth = 1; ctx.beginPath();
       const t = performance.now() / 300;
       for (let x = 0; x < cv.width; x++) {
         const y = 10 + Math.sin(x / 6 + t) * 5 * Math.sin(x / 23 + t / 2);
