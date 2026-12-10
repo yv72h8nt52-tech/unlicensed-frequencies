@@ -29,6 +29,7 @@ LABEL_RULES = [
     ('Signal Feedback UI', ['Radio Section (#radio)', '#signal 5-bar Signal Meter', '#static canvas',
                             'Signal Strength Formula (max(0, 1 - dist/0.6))']),
     ('GitHub Issue Templates', ['Bug Report Issue Template', 'Feature Request Issue Template']),
+    ('Browser Checks', ['check.js', 'run()', 'openPage()']),
 ]
 
 g = json.loads((OUT / 'graph.json').read_text(encoding='utf-8'))

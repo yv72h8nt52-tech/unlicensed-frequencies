@@ -113,12 +113,6 @@
     "ast_hash": "39ccb69f947a7b28b79f1e56c2548b50",
     "semantic_hash": "39ccb69f947a7b28b79f1e56c2548b50"
   },
-  "package.json": {
-    "mtime": 1796934837.9995658,
-    "seen": 1796935173.6698532,
-    "ast_hash": "7c7bef98ad349d2aa1e717496b9cd47f",
-    "semantic_hash": ""
-  },
   "tests/check.js": {
     "mtime": 1796934837.9922872,
     "seen": 1796935173.6698549,
