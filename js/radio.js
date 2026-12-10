@@ -19,10 +19,6 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   const tuner = $('tuner');
   let strength = 0, locked = null, audio = null, embedded = null;
 
-  // Static markup (counts in the hero and About section come from the data)
-  $('stationCount').textContent = stations.filter(isLive).length;
-  $('soonCount').textContent = stations.filter((s) => !isLive(s)).length;
-  $('heroStations').textContent = stations.length;
   // Dial labels: each frequency's number at its position (no FM scale shown).
   const num = (s) => s.code.replace('Frequency ', '');
   $('dialMarks').innerHTML = stations.map((s) => `<span style="left:${pct(s.f)}%">${num(s)}</span>`).join('');

@@ -4,7 +4,7 @@ graphify's AST pass follows imports and calls, not string lookups, so the
 links between js/*.js and the index.html elements they fetch by id are
 missing. This scans js/ for $('id') / querySelectorAll('.class') lookups and
 adds a `references` edge from the enclosing function to the element node.
-Safe to re-run (idempotent). Re-run after every graphify rebuild/update.
+Safe to re-run: it rebuilds its own edges from the current code each time. Re-run after every graphify rebuild/update.
 """
 import json, re, sys
 from pathlib import Path
@@ -62,6 +62,25 @@ def enclosing(rel, line, text_lines):
     module = rel.replace('/', '_').rsplit('.', 1)[0]
     return best or module
 
+# `graphify update` can emit import targets under an absolute-path id
+# (e.g. home_user_<repo>_js_ui) beside the real node (js_ui). Point those
+# edges at the real node and drop the duplicate.
+prefix = re.sub(r'\W', '_', str(ROOT).strip('/').lower()) + '_'
+ghosts = {nid: nid[len(prefix):] for nid in nodes if nid.startswith(prefix) and nid[len(prefix):] in nodes}
+if ghosts:
+    for e in g['links']:
+        e['source'] = ghosts.get(e['source'], e['source']); e['target'] = ghosts.get(e['target'], e['target'])
+    seen, links = set(), []
+    for e in g['links']:
+        k = (e['source'], e['target'], e['relation'])
+        if k not in seen: seen.add(k); links.append(e)
+    g['links'] = links
+    g['nodes'] = [n for n in g['nodes'] if n['id'] not in ghosts]
+    for gid in ghosts: nodes.pop(gid)
+    print(f'merged {len(ghosts)} absolute-path duplicate node(s): {sorted(ghosts)}')
+
+# Drop DOM edges from earlier runs so lookups removed from the code don't linger.
+g['links'] = [e for e in g['links'] if e.get('context') != 'dom_id']
 have = {(e['source'], e['target'], e['relation']) for e in g['links']}
 added = []
 for js in sorted((ROOT / 'js').glob('*.js')):
@@ -83,4 +102,4 @@ for js in sorted((ROOT / 'js').glob('*.js')):
             added.append(f'{src} -> {tgt}  ({rel}:{ln} {sel})')
 
 GRAPH.write_text(json.dumps(g, indent=2, ensure_ascii=False), encoding='utf-8')
-print(f'added {len(added)} DOM edges'); print('\n'.join(added))
+print(f'{len(added)} DOM edges'); print('\n'.join(added))

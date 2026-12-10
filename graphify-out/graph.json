@@ -83,6 +83,18 @@
   },
   "nodes": [
     {
+      "id": "js_main_rendercounts",
+      "label": "renderCounts()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Landing Page & Identity",
+      "file_type": "code",
+      "norm_label": "rendercounts()",
+      "source_file": "js/main.js",
+      "source_location": "L8"
+    },
+    {
       "id": "js_audio_createradioaudio",
       "label": "createRadioAudio()",
       "_callable": true,
@@ -167,7 +179,7 @@
       "file_type": "code",
       "norm_label": "drawstatic()",
       "source_file": "js/radio.js",
-      "source_location": "L124"
+      "source_location": "L120"
     },
     {
       "id": "js_radio_initradio_scan",
@@ -179,7 +191,7 @@
       "file_type": "code",
       "norm_label": "scan()",
       "source_file": "js/radio.js",
-      "source_location": "L168"
+      "source_location": "L164"
     },
     {
       "id": "js_radio_initradio_showplaylist",
@@ -191,7 +203,7 @@
       "file_type": "code",
       "norm_label": "showplaylist()",
       "source_file": "js/radio.js",
-      "source_location": "L79"
+      "source_location": "L75"
     },
     {
       "id": "js_radio_initradio_sweepto",
@@ -203,7 +215,7 @@
       "file_type": "code",
       "norm_label": "sweepto()",
       "source_file": "js/radio.js",
-      "source_location": "L109"
+      "source_location": "L105"
     },
     {
       "id": "js_radio_initradio_tune",
@@ -215,7 +227,7 @@
       "file_type": "code",
       "norm_label": "tune()",
       "source_file": "js/radio.js",
-      "source_location": "L41"
+      "source_location": "L37"
     },
     {
       "id": "js_ui_initappbuttons",
@@ -409,7 +421,7 @@
       "file_type": "code",
       "norm_label": "radio",
       "source_file": "js/main.js",
-      "source_location": "L8"
+      "source_location": "L16"
     },
     {
       "id": "assets_brand_uf_avatar_1000_brand_palette",
@@ -1036,6 +1048,21 @@
       "source_url": null
     },
     {
+      "id": "index_stationlist",
+      "label": "#stationList frequency buttons",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 2,
+      "community_name": "Tuner Engine",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "#stationlist frequency buttons",
+      "source_file": "index.html",
+      "source_location": "L90",
+      "source_url": null
+    },
+    {
       "id": "index_tuner",
       "label": "#tuner range input (87.5-108)",
       "_origin": "semantic",
@@ -1231,21 +1258,6 @@
       "norm_label": "#openlink (open in spotify)",
       "source_file": "index.html",
       "source_location": "L83",
-      "source_url": null
-    },
-    {
-      "id": "index_stationlist",
-      "label": "#stationList frequency buttons",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Stations & Embeds",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "#stationlist frequency buttons",
-      "source_file": "index.html",
-      "source_location": "L90",
       "source_url": null
     },
     {
@@ -1536,6 +1548,30 @@
       "weight": 1.0
     },
     {
+      "source": "js_main_rendercounts",
+      "target": "js_data_islive",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "js/main.js",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "js_main_rendercounts",
+      "target": "js_ui",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "js/main.js",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
       "source": "js_radio_initradio",
       "target": "js_audio_createradioaudio",
       "relation": "calls",
@@ -1544,7 +1580,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L152",
+      "source_location": "L148",
       "weight": 1.0
     },
     {
@@ -1556,7 +1592,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L153",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -1592,7 +1628,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L24",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -1604,7 +1640,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L89",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -1616,7 +1652,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L171",
+      "source_location": "L167",
       "weight": 1.0
     },
     {
@@ -1628,7 +1664,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L182",
+      "source_location": "L178",
       "weight": 1.0
     },
     {
@@ -1640,7 +1676,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L82",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -1652,7 +1688,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L83",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -1664,7 +1700,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L89",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -1676,7 +1712,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L111",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -1688,7 +1724,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L44",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -1700,7 +1736,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L59",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -1712,7 +1748,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L72",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -1724,7 +1760,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L74",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -1748,7 +1784,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L109",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -1760,7 +1796,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L124",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -1772,7 +1808,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "js/radio.js",
-      "source_location": "L41",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -1790,6 +1826,18 @@
     {
       "source": "js_main",
       "target": "js_data_fm_min",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "js/main.js",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "js_main",
+      "target": "js_data_islive",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2121,6 +2169,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/main.js",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "js_main",
+      "target": "js_main_rendercounts",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/main.js",
       "source_location": "L8",
       "weight": 1.0
     },
@@ -2143,7 +2202,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "js/radio.js",
-      "source_location": "L79",
+      "source_location": "L75",
       "weight": 1.0
     },
     {
@@ -2188,7 +2247,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "js/radio.js",
-      "source_location": "L169",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -2200,235 +2259,7 @@
       "confidence_score": 0.85,
       "context": "collection",
       "source_file": "js/radio.js",
-      "source_location": "L186",
-      "weight": 1.0
-    },
-    {
-      "source": "js_main",
-      "target": "index_startbtn",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/main.js",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "js_main",
-      "target": "index_radio_section",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/main.js",
-      "source_location": "L12",
-      "weight": 1.0
-    },
-    {
-      "source": "js_main",
-      "target": "index_scanbtn",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/main.js",
-      "source_location": "L15",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_static_canvas",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L123",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_soundbtn",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L149",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_tuner",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L19",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_about_section",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L23",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_hero",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L25",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_dial",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L28",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio",
-      "target": "index_stationlist",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L35",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_showplaylist",
-      "target": "index_embed",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L82",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_showplaylist",
-      "target": "index_openlink",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L82",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_tune",
-      "target": "index_dial",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L44",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_tune",
-      "target": "index_freq_readout",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L51",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_tune",
-      "target": "index_signal_meter",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L55",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_tune",
-      "target": "index_now_on",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L58",
-      "weight": 1.0
-    },
-    {
-      "source": "js_radio_initradio_tune",
-      "target": "index_stationlist",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/radio.js",
-      "source_location": "L69",
-      "weight": 1.0
-    },
-    {
-      "source": "js_ui_initappbuttons",
-      "target": "index_apps_section",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/ui.js",
-      "source_location": "L18",
-      "weight": 1.0
-    },
-    {
-      "source": "js_ui_toast",
-      "target": "index_toast",
-      "relation": "references",
-      "_origin": "dom_links",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "dom_id",
-      "source_file": "js/ui.js",
-      "source_location": "L8",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -3409,6 +3240,234 @@
       "source_file": "assets/brand/UF_banner_1500x500.svg",
       "source_location": null,
       "weight": 1.0
+    },
+    {
+      "source": "js_main_rendercounts",
+      "target": "index_hero",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/main.js",
+      "source_location": "L9",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_main_rendercounts",
+      "target": "index_about_section",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/main.js",
+      "source_location": "L10",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_main",
+      "target": "index_startbtn",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/main.js",
+      "source_location": "L19",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_main",
+      "target": "index_radio_section",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/main.js",
+      "source_location": "L20",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_main",
+      "target": "index_scanbtn",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/main.js",
+      "source_location": "L23",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio",
+      "target": "index_tuner",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L19",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio",
+      "target": "index_dial",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L24",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio",
+      "target": "index_stationlist",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L31",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_tune",
+      "target": "index_dial",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L40",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_tune",
+      "target": "index_freq_readout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L47",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_tune",
+      "target": "index_signal_meter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L51",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_tune",
+      "target": "index_now_on",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L54",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_tune",
+      "target": "index_stationlist",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L65",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_showplaylist",
+      "target": "index_embed",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L78",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio_showplaylist",
+      "target": "index_openlink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L78",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio",
+      "target": "index_static_canvas",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L119",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_radio_initradio",
+      "target": "index_soundbtn",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/radio.js",
+      "source_location": "L145",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_ui_toast",
+      "target": "index_toast",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/ui.js",
+      "source_location": "L8",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
+    },
+    {
+      "source": "js_ui_initappbuttons",
+      "target": "index_apps_section",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "js/ui.js",
+      "source_location": "L18",
+      "context": "dom_id",
+      "weight": 1.0,
+      "_origin": "dom_links"
     }
   ],
   "hyperedges": [
@@ -3487,5 +3546,5 @@
       "source_file": "assets/brand/UF_avatar_1000.png"
     }
   ],
-  "built_at_commit": "410d778a92d3ca2a7efd37c350266e040b8172ae"
+  "built_at_commit": "35359ed944df5de94bdcc787cd010af91cb3a4e7"
 }

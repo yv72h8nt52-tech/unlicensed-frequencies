@@ -1,9 +1,17 @@
 // Entry point for Unlicensed Frequencies: wires each feature module to the page.
 
-import { stations, FM_MIN, FM_MAX } from './data.js';
+import { stations, FM_MIN, FM_MAX, isLive } from './data.js';
 import { $, toast, initAppButtons, prefersReducedMotion } from './ui.js';
 import { initRadio } from './radio.js';
 
+// Station counts in the hero and About section come from the data.
+function renderCounts(list) {
+  $('heroStations').textContent = list.length;
+  $('stationCount').textContent = list.filter(isLive).length;
+  $('soonCount').textContent = list.filter((s) => !isLive(s)).length;
+}
+
+renderCounts(stations);
 initAppButtons();
 const radio = initRadio(stations, FM_MIN, FM_MAX);
 
