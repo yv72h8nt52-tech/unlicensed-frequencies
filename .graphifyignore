@@ -1,0 +1,2 @@
+# Keep tooling out of the code graph
+.githooks/

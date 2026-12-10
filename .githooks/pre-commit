@@ -1,0 +1,32 @@
+#!/bin/sh
+# Refresh the graphify code graph and add it to the commit being made.
+# Runs only when code or page files are staged. Never blocks a commit:
+# if graphify isn't installed or the refresh fails, it warns and carries on.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip for one commit:    GRAPHIFY_SKIP=1 git commit ...
+
+[ -n "$GRAPHIFY_SKIP" ] && exit 0
+git diff --cached --name-only --diff-filter=ACMRD | grep -qE '^(js/|css/|index\.html$)' || exit 0
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT" || exit 0
+[ -f graphify-out/graph.json ] || exit 0
+
+GRAPHIFY=$(command -v graphify || ls "$HOME/.local/bin/graphify" 2>/dev/null)
+if [ -z "$GRAPHIFY" ]; then
+  echo "graphify hook: graphify not installed, graph not refreshed (uv tool install graphifyy)" >&2
+  exit 0
+fi
+PY=$(head -1 "$GRAPHIFY" | sed 's/^#!//')
+"$PY" -c 'import graphify' 2>/dev/null || PY=python3
+
+echo "graphify hook: refreshing graph..." >&2
+if "$GRAPHIFY" update . >/dev/null 2>&1 \
+   && "$PY" graphify-out/scripts/add_dom_links.py . >/dev/null \
+   && "$PY" graphify-out/scripts/recluster.py . >&2 \
+   && "$GRAPHIFY" export html >/dev/null 2>&1; then
+  git add graphify-out
+else
+  echo "graphify hook: refresh failed, committing without graph changes" >&2
+fi
+exit 0
