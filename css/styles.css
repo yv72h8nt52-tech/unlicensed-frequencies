@@ -165,6 +165,15 @@ footer { margin-top: 5rem; border-top: 1px solid var(--grid); padding-block: 2re
   .tuner-top { grid-template-columns: 1fr; }
   .now-on { grid-template-columns: 1fr; }
 }
+/* Touch screens: every tap target at least 44px (Apple HIG / WCAG 2.5.5).
+   Desktop with a mouse keeps the tighter sizes. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .logo { min-height: 44px; }
+  .foot nav { gap: .5rem; }
+  .foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .5rem; }
+  .foot nav a:first-child { margin-left: -.5rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
