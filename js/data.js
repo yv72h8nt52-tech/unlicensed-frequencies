@@ -4,13 +4,14 @@
 /** Frequencies on the dial. Each live one is an Unlicensed Frequencies playlist on Spotify.
  *  f=position on the dial (internal only, never shown), n=playlist name, code=series label,
  *  spotify=Spotify playlist ID, or soundcloud=full SoundCloud URL (neither = on air soon),
+ *  tag=short tagline shown in the readout and the frequency list (optional),
  *  tone=pitch (Hz) of the synthesised hum heard while tuning in. */
 export const stations = [
-  { f: 89.3, n: 'Vivre Sur Malavita', code: 'Frequency 001', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
-  { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Frequency 002', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
-  { f: 98.1, n: 'Soundclouditious', code: 'Frequency 003', soundcloud: 'https://soundcloud.com/rokaspokas1/likes', tone: 130.8 },
+  { f: 89.3, n: 'Vivre Sur Malavita', code: 'Frequency 001', tag: 'French rap, after dark', spotify: '425jVCLtpHSfen0hCyoqyG', tone: 110 },
+  { f: 93.7, n: 'Rokas Unlicensed Frequencies', code: 'Frequency 002', tag: 'The main signal', spotify: '6i3ubTjXgCC6wANxg1hu03', tone: 146.8 },
+  { f: 98.1, n: 'Soundclouditious', code: 'Frequency 003', tag: 'Off the record, SoundCloud cuts', soundcloud: 'https://soundcloud.com/rokaspokas1/likes', tone: 130.8 },
   { f: 102.5, n: 'On air soon', code: 'Frequency 004', spotify: null, tone: 55 },
-  { f: 106.9, n: 'On air soon', code: 'Frequency 005', spotify: null, tone: 98 }
+  { f: 106.9, n: 'On air soon', code: 'Frequency 005', tag: 'Signal detected. Not yet decoded.', spotify: null, tone: 98 }
 ];
 
 /** A frequency is live when it has a Spotify playlist or a SoundCloud page. */

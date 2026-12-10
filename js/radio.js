@@ -27,7 +27,7 @@ function buildDial(stations, pct) {
     $('dial').appendChild(d);
   });
   $('stationList').innerHTML = stations
-    .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.code}</button></li>`)
+    .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.code}${s.tag ? `<span class="station-tag">${s.tag}</span>` : ''}</button></li>`)
     .join('');
 }
 
@@ -60,8 +60,8 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     if (locked) {
       $('stationName').textContent = locked.n;
       $('stationMeta').textContent = isLive(locked)
-        ? `${locked.code} · on air`
-        : `${locked.code} · Nothing broadcasting here yet. Check back soon.`;
+        ? `${locked.code} · ${locked.tag ? locked.tag + ' · ' : ''}on air`
+        : `${locked.code} · ${locked.tag || 'Nothing broadcasting here yet. Check back soon.'}`;
     } else if (strength > 0) {
       $('stationName').textContent = 'Faint signal…';
       $('stationMeta').textContent = `Something’s out there near ${best.code}. Get closer.`;
