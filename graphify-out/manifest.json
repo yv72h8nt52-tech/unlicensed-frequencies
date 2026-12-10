@@ -1,0 +1,116 @@
+{
+  "css/fonts.css": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.6881993,
+    "ast_hash": "a4bc5f62e5c625fcecf59a966be21610",
+    "semantic_hash": "a4bc5f62e5c625fcecf59a966be21610"
+  },
+  "css/styles.css": {
+    "mtime": 1796932098.8426816,
+    "seen": 1796932707.6882055,
+    "ast_hash": "988a941f030fcc5f8f1be95d26ab8c91",
+    "semantic_hash": "988a941f030fcc5f8f1be95d26ab8c91"
+  },
+  "js/audio.js": {
+    "mtime": 1796932098.8426816,
+    "seen": 1796932707.6882086,
+    "ast_hash": "5cfcdadfea51e4a61fefe0818b99642b",
+    "semantic_hash": "5cfcdadfea51e4a61fefe0818b99642b"
+  },
+  "js/data.js": {
+    "mtime": 1796932098.8428936,
+    "seen": 1796932707.68821,
+    "ast_hash": "41860220f147ed16e2bcde4f3eab7f8d",
+    "semantic_hash": "41860220f147ed16e2bcde4f3eab7f8d"
+  },
+  "js/main.js": {
+    "mtime": 1796932098.8428936,
+    "seen": 1796932707.6882112,
+    "ast_hash": "f57c6ecf54f31589744185a46d422f24",
+    "semantic_hash": "f57c6ecf54f31589744185a46d422f24"
+  },
+  "js/radio.js": {
+    "mtime": 1796932098.8428936,
+    "seen": 1796932707.6882124,
+    "ast_hash": "059cdc898df9e86171927cedae7155e7",
+    "semantic_hash": "059cdc898df9e86171927cedae7155e7"
+  },
+  "js/ui.js": {
+    "mtime": 1796932098.8428936,
+    "seen": 1796932707.6882136,
+    "ast_hash": "a4a1caed717e218107f7a38f7714cea4",
+    "semantic_hash": "a4a1caed717e218107f7a38f7714cea4"
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.md": {
+    "mtime": 1796932098.8406732,
+    "seen": 1796932707.6882143,
+    "ast_hash": "e468801d29e6b66b0d496136e22e8b34",
+    "semantic_hash": "e468801d29e6b66b0d496136e22e8b34"
+  },
+  ".github/ISSUE_TEMPLATE/custom.md": {
+    "mtime": 1796932098.8407397,
+    "seen": 1796932707.6882153,
+    "ast_hash": "73b81d391445186c7a22c42708ff1832",
+    "semantic_hash": "73b81d391445186c7a22c42708ff1832"
+  },
+  ".github/ISSUE_TEMPLATE/feature_request.md": {
+    "mtime": 1796932098.8407397,
+    "seen": 1796932707.6882162,
+    "ast_hash": "174545e1d9daff8020525fdd1e020411",
+    "semantic_hash": "174545e1d9daff8020525fdd1e020411"
+  },
+  "README.md": {
+    "mtime": 1796932098.8407397,
+    "seen": 1796932707.6882174,
+    "ast_hash": "616e98b77bd7c24330843e209bd2ef40",
+    "semantic_hash": "616e98b77bd7c24330843e209bd2ef40"
+  },
+  "index.html": {
+    "mtime": 1796932098.8426816,
+    "seen": 1796932707.6882186,
+    "ast_hash": "6d2212d03fd9d063acf0243b24345563",
+    "semantic_hash": "6d2212d03fd9d063acf0243b24345563"
+  },
+  "assets/brand/UF_avatar_1000.png": {
+    "mtime": 1796932098.8408415,
+    "seen": 1796932707.6882193,
+    "ast_hash": "88fcbbd67ac221c306d602cfed39fc36",
+    "semantic_hash": "88fcbbd67ac221c306d602cfed39fc36"
+  },
+  "assets/brand/UF_banner_1500x500.png": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.6882203,
+    "ast_hash": "f640fc01f12f010bd4f7ae06a6f37a1c",
+    "semantic_hash": "f640fc01f12f010bd4f7ae06a6f37a1c"
+  },
+  "assets/brand/UF_banner_1500x500.svg": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.6882212,
+    "ast_hash": "2c9642b5556ad4def9e120e445794914",
+    "semantic_hash": "2c9642b5556ad4def9e120e445794914"
+  },
+  "assets/brand/UF_favicon_64.png": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.688222,
+    "ast_hash": "d99f1aa49841653b0b0f335cd35d6dd8",
+    "semantic_hash": "d99f1aa49841653b0b0f335cd35d6dd8"
+  },
+  "assets/brand/UF_mark_full.svg": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.6882226,
+    "ast_hash": "fdaf591750f85c1654f6662965d9062c",
+    "semantic_hash": "fdaf591750f85c1654f6662965d9062c"
+  },
+  "assets/brand/UF_mark_glyph.svg": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.6882238,
+    "ast_hash": "e578df9ac3549c35dc5efcc9ff7b8bb6",
+    "semantic_hash": "e578df9ac3549c35dc5efcc9ff7b8bb6"
+  },
+  "assets/brand/UF_wordmark_light.svg": {
+    "mtime": 1796932098.8411176,
+    "seen": 1796932707.6882248,
+    "ast_hash": "39ccb69f947a7b28b79f1e56c2548b50",
+    "semantic_hash": "39ccb69f947a7b28b79f1e56c2548b50"
+  }
+}
