@@ -120,6 +120,7 @@ section.block { padding-block: 4.5rem 0; }
 .station-list button.is-soon { border-style: dashed; }
 .station-list b { display: block; font-size: .95rem; font-weight: 700; color: var(--signal); text-transform: none; letter-spacing: 0; margin-bottom: .2rem; }
 .station-list button.is-soon b { color: var(--noise); }
+.station-list .station-tag { display: block; margin-top: .35rem; color: var(--signal-dim); text-transform: none; letter-spacing: 0; font-style: italic; }
 .fineprint { font-size: .75rem; margin-top: 1.5rem; color: var(--noise); max-width: 70ch; }
 
 /* ---------- Apps ---------- */
