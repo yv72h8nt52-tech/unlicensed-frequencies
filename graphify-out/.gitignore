@@ -4,3 +4,4 @@ cache/
 .graphify_build_state.json
 .graphify_partition_cache.json
 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+.graphify_labels.pending.json

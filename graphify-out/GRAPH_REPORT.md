@@ -1,7 +1,7 @@
 # Graph Report - unlicensed-frequencies  (2026-12-10)
 
 ## Corpus Check
-- Corpus is ~24,949 words - fits in a single context window. You may not need a graph.
+- Corpus is ~25,077 words - fits in a single context window. You may not need a graph.
 
 ## Summary
 - 100 nodes · 180 edges · 7 communities
@@ -36,10 +36,10 @@
   js/radio.js → index.html
 - `toast()` --references--> `#toast status element`  [EXTRACTED]
   js/ui.js → index.html
-- `renderCounts()` --references--> `About Section (transmission copy, facts)`  [EXTRACTED]
-  js/main.js → index.html
-- `renderCounts()` --references--> `Hero Section (banner, headline, CTAs)`  [EXTRACTED]
-  js/main.js → index.html
+- `initRadio()` --references--> `#soundBtn (Tuning sound on)`  [EXTRACTED]
+  js/radio.js → index.html
+- `initRadio()` --references--> `#static canvas`  [EXTRACTED]
+  js/radio.js → index.html
 
 ## Import Cycles
 - None detected.
