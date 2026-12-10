@@ -1,0 +1,11 @@
+{
+  "name": "unlicensed-frequencies",
+  "private": true,
+  "description": "Static landing page; npm is only used for the browser checks.",
+  "scripts": {
+    "check": "node tests/check.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
