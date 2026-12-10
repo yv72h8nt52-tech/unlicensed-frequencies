@@ -13,14 +13,12 @@ import { isLive, sourceOf, EMBED_PLAYER } from './data.js';
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
 
-export function initRadio(stations, FM_MIN, FM_MAX) {
-  const reduce = prefersReducedMotion();
-  const pct = (f) => ((f - FM_MIN) / (FM_MAX - FM_MIN)) * 100;
-  const tuner = $('tuner');
-  let strength = 0, locked = null, audio = null, embedded = null;
+// Short frequency number for labels, e.g. "Frequency 001" -> "001".
+const num = (s) => s.code.replace('Frequency ', '');
 
+/** Static dial markup from the station data: number labels, station dots and the station list. */
+function buildDial(stations, pct) {
   // Dial labels: each frequency's number at its position (no FM scale shown).
-  const num = (s) => s.code.replace('Frequency ', '');
   $('dialMarks').innerHTML = stations.map((s) => `<span style="left:${pct(s.f)}%">${num(s)}</span>`).join('');
   stations.forEach((s) => {
     const d = document.createElement('div');
@@ -31,6 +29,15 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   $('stationList').innerHTML = stations
     .map((s, i) => `<li><button data-i="${i}" class="${isLive(s) ? '' : 'is-soon'}"><b>${s.n}</b>${s.code}</button></li>`)
     .join('');
+}
+
+export function initRadio(stations, FM_MIN, FM_MAX) {
+  const reduce = prefersReducedMotion();
+  const pct = (f) => ((f - FM_MIN) / (FM_MAX - FM_MIN)) * 100;
+  const tuner = $('tuner');
+  let strength = 0, locked = null, audio = null, embedded = null;
+
+  buildDial(stations, pct);
 
   const nearest = (f) => stations.reduce((a, s) => (Math.abs(s.f - f) < Math.abs(a.f - f) ? s : a));
 
