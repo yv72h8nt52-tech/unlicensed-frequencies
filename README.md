@@ -145,14 +145,28 @@ breaks the matching feature with no error.
 **Code graph.** `graphify-out/graph.html` is an interactive map of the modules, the page sections and
 the docs, built with [graphify](https://github.com/Graphify-Labs/graphify); `GRAPH_REPORT.md` lists the
 most connected parts. graphify reads imports and calls, not `$('id')` strings, so
-`graphify-out/scripts/add_dom_links.py` adds the links in the table above. After changing code, refresh
-it with:
+`graphify-out/scripts/add_dom_links.py` adds the links in the table above, and
+`graphify-out/scripts/recluster.py` regroups and names the communities afterwards.
 
+The graph refreshes itself: `.githooks/pre-commit` runs both scripts after `graphify update` whenever
+a commit stages changes in `js/`, `css/` or `index.html`, and adds `graphify-out/` to that commit. It
+never blocks a commit; if graphify isn't installed it only prints a warning. Turn it on once per clone:
+
+```sh
+uv tool install graphifyy                 # graphify itself, if not installed
+git config core.hooksPath .githooks       # enable the hook
+GRAPHIFY_SKIP=1 git commit ...            # skip the refresh for one commit
 ```
+
+To refresh by hand instead:
+
+```sh
 graphify update .
 PY=$(head -1 "$(command -v graphify)" | sed 's/^#!//')
-"$PY" graphify-out/scripts/add_dom_links.py .
+"$PY" graphify-out/scripts/add_dom_links.py . && "$PY" graphify-out/scripts/recluster.py . && graphify export html
 ```
+
+The hook only maintains the graph. Run `npm run check` (see Check it above) to test the page itself.
 
 
 ## How the pieces work
