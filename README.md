@@ -16,6 +16,19 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Check it
+
+`tests/check.js` loads the page in headless Chromium on a desktop, two phones and a tablet, and checks
+the counts and dial against `js/data.js`, that every station button tunes the dial, the mobile layout
+(no sideways scrolling, tap targets of at least 44px, station list before the player) and that there
+are no JavaScript errors. It needs no web server. Requests to other sites are blocked, so it does not
+check that the Spotify or SoundCloud players load.
+
+```sh
+npm install && npx playwright install chromium   # once
+npm run check                                    # exits 1 if any check fails
+```
+
 ## The idea
 
 The page is built around one interaction: **turning a dial and hunting for a signal.**
