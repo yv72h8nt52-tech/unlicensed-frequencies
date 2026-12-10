@@ -1,2 +1,5 @@
 # Keep tooling out of the code graph
 .githooks/
+package.json
+package-lock.json
+node_modules/

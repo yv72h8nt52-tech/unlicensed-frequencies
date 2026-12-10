@@ -124,7 +124,9 @@ section.block { padding-block: 4.5rem 0; }
 .fineprint { font-size: .75rem; margin-top: 1.5rem; color: var(--noise); max-width: 70ch; }
 
 /* ---------- Apps ---------- */
-.apps { display: flex; flex-wrap: wrap; gap: .6rem; }
+.apps-soon { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.apps-status { font-size: 1rem; font-weight: 700; color: var(--signal); }
+.apps-meanwhile { font-size: .85rem; color: var(--noise); margin-bottom: .5rem; }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; }
