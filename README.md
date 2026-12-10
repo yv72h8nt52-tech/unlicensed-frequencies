@@ -88,7 +88,7 @@ css/fonts.css     DejaVu Sans Mono (brand typeface), subset and embedded as data
 assets/brand/     Approved logos: wordmark, glyph, compact mark, banner, favicon, avatar
 js/main.js        Entry point: wires modules together, station counts, hero CTAs, GSAP entrance
 js/data.js        Frequencies (Spotify / SoundCloud sources), dial range, embed URLs
-js/ui.js          $(), toast, placeholder app buttons
+js/ui.js          $(), toast, reduced-motion check
 js/radio.js       Tuner: dial, signal meter, frequency list, static canvas, player embed; sweepTo/scan
 js/audio.js       Web Audio synth: hiss vs. hum, cross-faded by signal
 graphify-out/     Code graph of the repo (open graph.html); see Architecture below
@@ -102,7 +102,7 @@ pulls in the rest:
 ```
 index.html ── <script type="module"> ──> main.js
                                            ├── data.js    stations, FM_MIN, FM_MAX, isLive
-                                           ├── ui.js      $, toast, initAppButtons, prefersReducedMotion
+                                           ├── ui.js      $, toast, prefersReducedMotion
                                            └── radio.js   initRadio
                                                  ├── data.js    isLive, sourceOf, EMBED_PLAYER
                                                  ├── ui.js      $, toast, prefersReducedMotion
@@ -114,8 +114,7 @@ and `main.js`, never back.
 
 **Startup** (`main.js`, in order):
 1. `renderCounts(stations)` fills the station counts in the hero and About section.
-2. `initAppButtons()` makes the placeholder app buttons show a toast.
-3. `initRadio(stations, FM_MIN, FM_MAX)` builds the tuner and returns `{ sweepTo, scan }`, which the
+2. `initRadio(stations, FM_MIN, FM_MAX)` builds the tuner and returns `{ sweepTo, scan }`, which the
    hero's "Tune in" and "Catch a random signal" buttons use to drive the dial.
 
 **Inside `radio.js`.** `buildDial()` writes the static dial markup once: number labels, station dots
@@ -140,7 +139,6 @@ breaks the matching feature with no error.
 | `static` | `radio.js` `initRadio()`, drawn by `drawStatic()` | noise canvas |
 | `soundBtn` | `radio.js` `initRadio()` | tuning sound toggle |
 | `toast` | `ui.js` `toast()` | status messages |
-| `.app-btn` (class) | `ui.js` `initAppButtons()` | placeholder app buttons |
 
 **Code graph.** `graphify-out/graph.html` is an interactive map of the modules, the page sections and
 the docs, built with [graphify](https://github.com/Graphify-Labs/graphify); `GRAPH_REPORT.md` lists the

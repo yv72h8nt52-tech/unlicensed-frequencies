@@ -18,7 +18,7 @@ TARGET = {
     'toast': 'index_toast', 'stationList': 'index_stationlist', 'static': 'index_static_canvas',
     'soundBtn': 'index_soundbtn', 'tuner': 'index_tuner', 'dial': 'index_dial',
     'dialMarks': 'index_dial', 'needle': 'index_dial', 'signal': 'index_signal_meter',
-    'embed': 'index_embed', 'openLink': 'index_openlink', '.app-btn': 'index_apps_section',
+    'embed': 'index_embed', 'openLink': 'index_openlink',
     'heroStations': 'index_hero', 'stationCount': 'index_about_section', 'soonCount': 'index_about_section',
     'freq': 'index_freq_readout', 'freqNum': 'index_freq_readout',
     'stationName': 'index_now_on', 'stationMeta': 'index_now_on',

@@ -1,7 +1,7 @@
 // Entry point for Unlicensed Frequencies: wires each feature module to the page.
 
 import { stations, FM_MIN, FM_MAX, isLive } from './data.js';
-import { $, toast, initAppButtons, prefersReducedMotion } from './ui.js';
+import { $, toast, prefersReducedMotion } from './ui.js';
 import { initRadio } from './radio.js';
 
 // Station counts in the hero and About section come from the data.
@@ -12,7 +12,6 @@ function renderCounts(list) {
 }
 
 renderCounts(stations);
-initAppButtons();
 const radio = initRadio(stations, FM_MIN, FM_MAX);
 
 // Hero CTAs both lead to the dial: "Tune in" goes to the first frequency, "random" scans.
