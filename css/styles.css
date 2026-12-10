@@ -164,6 +164,11 @@ footer { margin-top: 5rem; border-top: 1px solid var(--grid); padding-block: 2re
   .about-grid { grid-template-columns: 1fr; gap: 2rem; }
   .tuner-top { grid-template-columns: 1fr; }
   .now-on { grid-template-columns: 1fr; }
+  /* Station list above the player, so other frequencies aren't below a 352px embed. */
+  .radio-body { display: flex; flex-direction: column; }
+  .radio-body > .station-list { order: 1; margin-top: 1.25rem; }
+  .radio-body > .embed { order: 2; }
+  .radio-body > .fineprint { order: 3; }
 }
 /* Touch screens: every tap target at least 44px (Apple HIG / WCAG 2.5.5).
    Desktop with a mouse keeps the tighter sizes. */

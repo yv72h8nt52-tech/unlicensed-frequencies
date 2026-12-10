@@ -109,18 +109,30 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   tuner.addEventListener('input', (e) => tune(+e.target.value));
 
   // Sweep the needle to a frequency with an ease-out cubic (default 700ms).
-  function sweepTo(target, dur = 700) {
+  function sweepTo(target, dur = 700, onDone) {
     const start = +tuner.value;
-    if (reduce) return tune(target);
+    if (reduce) { tune(target); onDone?.(); return; }
     const t0 = performance.now();
     const step = (now) => {
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       tune(start + (target - start) * e);
       if (k < 1) requestAnimationFrame(step);
+      else onDone?.();
     };
     requestAnimationFrame(step);
   }
-  $('stationList').querySelectorAll('button').forEach((b) => (b.onclick = () => sweepTo(stations[+b.dataset.i].f)));
+
+  // After tapping a station, bring what it loaded into view: on phones the list sits
+  // above the player, so the player would otherwise open off screen. No-op if visible.
+  function revealResult() {
+    const box = $('embed');
+    const target = box.hidden ? document.querySelector('.now-on') : box;
+    const r = target.getBoundingClientRect();
+    if (r.top >= 0 && r.bottom <= innerHeight) return;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: r.height > innerHeight ? 'start' : 'nearest' });
+  }
+  $('stationList').querySelectorAll('button').forEach((b) =>
+    (b.onclick = () => sweepTo(stations[+b.dataset.i].f, 700, revealResult)));
 
   // --- Static canvas: 160x20 pixels, scaled up with pixelated rendering ---
   const cv = $('static'), ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height);

@@ -74,21 +74,23 @@
 
           <canvas class="static" id="static" width="160" height="20" aria-hidden="true"></canvas>
 
-          <div class="now-on">
-            <div>
-              <h3 id="stationName">Static</h3>
-              <p id="stationMeta">No signal on this frequency. Keep turning.</p>
+          <div class="radio-body">
+            <div class="now-on">
+              <div>
+                <h3 id="stationName">Static</h3>
+                <p id="stationMeta">No signal on this frequency. Keep turning.</p>
+              </div>
+              <div class="now-actions">
+                <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a>
+                <button class="btn" id="soundBtn" aria-pressed="false">Tuning sound on</button>
+              </div>
             </div>
-            <div class="now-actions">
-              <a class="btn" id="openLink" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a>
-              <button class="btn" id="soundBtn" aria-pressed="false">Tuning sound on</button>
-            </div>
+
+            <div class="embed" id="embed" hidden></div>
+
+            <ul class="station-list" id="stationList"></ul>
+            <p class="fineprint">Nothing here is broadcast on air. Each frequency is an Unlicensed Frequencies playlist on Spotify or SoundCloud; the hiss and hum while tuning are generated in your browser.</p>
           </div>
-
-          <div class="embed" id="embed" hidden></div>
-
-          <ul class="station-list" id="stationList"></ul>
-          <p class="fineprint">Nothing here is broadcast on air. Each frequency is an Unlicensed Frequencies playlist on Spotify or SoundCloud; the hiss and hum while tuning are generated in your browser.</p>
         </div>
       </div>
     </section>
