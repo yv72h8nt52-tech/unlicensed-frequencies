@@ -51,8 +51,8 @@ The page is built around one interaction: **turning a dial and hunting for a sig
    dial: Spotify's with an "Open in Spotify" link, SoundCloud's on its own with no link out.
    Spotify's player plays only 30-second previews unless it can see a Spotify login, which phone
    browsers block, so for Spotify frequencies "Open in Spotify" is the main (solid) button and a note
-   under the player points there for full tracks. Drift off
-   and the player is removed, like a lost signal.
+   under the player points there for full tracks. Drift off and the player is removed, like a lost
+   signal.
 4. **Apps, About:** About uses the approved about-card copy (D-009) and the compact U·F mark.
 
 Nothing is broadcast on air. Music plays only through the Spotify and SoundCloud embeds, and the hiss
