@@ -1,46 +1,46 @@
-# Graph Report - unlicensed-frequencies  (2026-12-10)
+# Graph Report - unlicensed-frequencies  (2026-12-12)
 
 ## Corpus Check
-- Corpus is ~26,632 words - fits in a single context window. You may not need a graph.
+- Corpus is ~29,108 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 115 nodes · 196 edges · 8 communities
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 27 edges (avg confidence: 0.88)
+- 135 nodes · 240 edges · 8 communities
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
+- Tuner Engine
+- Stations & Embeds
 - Brand Visual Assets
 - Landing Page & Identity
-- Tuner Engine
 - Browser Checks
-- Stations & Embeds
-- Signal Feedback UI
-- Station Data & Bootstrap
+- Feature Specs
+- Frequencies & Players
 - GitHub Issue Templates
 
 ## God Nodes (most connected - your core abstractions)
-1. `initRadio()` - 19 edges
-2. `tune()` - 12 edges
-3. `Radio Section (#radio)` - 11 edges
-4. `$` - 10 edges
-5. `UF Banner 1500x500` - 10 edges
-6. `isLive()` - 9 edges
-7. `index.html Landing Page` - 8 edges
-8. `buildDial()` - 7 edges
-9. `showPlaylist()` - 7 edges
-10. `sourceOf()` - 7 edges
+1. `initRadio()` - 23 edges
+2. `tune()` - 13 edges
+3. `Radio Section (#radio)` - 12 edges
+4. `$` - 11 edges
+5. `showPlaylist()` - 10 edges
+6. `UF Banner 1500x500` - 10 edges
+7. `isLive()` - 9 edges
+8. `Spec: Shareable frequency links` - 8 edges
+9. `index.html Landing Page` - 8 edges
+10. `buildDial()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `tune()` --references--> `#freq / #freqNum frequency readout`  [EXTRACTED]
-  js/radio.js → index.html
-- `tune()` --references--> `#stationName / #stationMeta now-on panel`  [EXTRACTED]
-  js/radio.js → index.html
+- `Arriving on a link` --references--> `sweepTo()`  [INFERRED]
+  docs/specs/shareable-frequency-links.md → js/radio.js
 - `toast()` --references--> `#toast status element`  [EXTRACTED]
   js/ui.js → index.html
-- `initRadio()` --references--> `#soundBtn (Tuning sound on)`  [EXTRACTED]
+- `The URL follows the dial` --references--> `showPlaylist()`  [INFERRED]
+  docs/specs/shareable-frequency-links.md → js/radio.js
+- `showPlaylist()` --references--> `#openLink (Open in Spotify)`  [EXTRACTED]
   js/radio.js → index.html
-- `initRadio()` --references--> `#static canvas`  [EXTRACTED]
-  js/radio.js → index.html
+- `The URL follows the dial` --references--> `tune()`  [INFERRED]
+  docs/specs/shareable-frequency-links.md → js/radio.js
 
 ## Import Cycles
 - None detected.
@@ -54,33 +54,33 @@
 
 ## Communities (8 total, 0 thin omitted)
 
-### Community 0 - "Brand Visual Assets"
+### Community 0 - "Tuner Engine"
+Cohesion: 0.16
+Nodes (23): The URL follows the dial, #dial (scale, marks, needle), #embed player container, #freq / #freqNum frequency readout, #stationName / #stationMeta now-on panel, Radio Section (#radio), #signal 5-bar Signal Meter, #soundBtn (Tuning sound on) (+15 more)
+
+### Community 1 - "Stations & Embeds"
+Cohesion: 0.19
+Nodes (18): createRadioAudio(), EMBED_PLAYER, FM_MAX, FM_MIN, frequencyFromHash(), hashFor(), numberOf(), soundcloudEmbed() (+10 more)
+
+### Community 2 - "Brand Visual Assets"
 Cohesion: 0.12
 Nodes (21): UF Avatar (1000px), Brand Palette (black, cream, signal orange-red), U·F Monogram, UF Waveform Logo Mark, Audio Waveform and Pixel Spectrogram Motif, UF Banner 1500x500, Banner grey caption text, Dot-matrix noise field (+13 more)
 
-### Community 1 - "Landing Page & Identity"
+### Community 3 - "Landing Page & Identity"
 Cohesion: 0.13
-Nodes (17): About Section (transmission copy, facts), Apps Section (placeholder app buttons), Hero Section (banner, headline, CTAs), Header Navbar (glyph + wordmark), index.html Landing Page, #scanBtn (Catch a random signal), #startBtn (Tune in), #toast status element (+9 more)
+Nodes (16): About Section (transmission copy, facts), Apps Section (placeholder app buttons), Hero Section (banner, headline, CTAs), Header Navbar (glyph + wordmark), index.html Landing Page, #scanBtn (Catch a random signal), #startBtn (Tune in), #toast status element (+8 more)
 
-### Community 2 - "Tuner Engine"
-Cohesion: 0.25
-Nodes (17): #dial (scale, marks, needle), #stationList frequency buttons, #tuner range input (87.5-108), createRadioAudio(), isLive(), buildDial(), initRadio(), drawStatic() (+9 more)
+### Community 4 - "Browser Checks"
+Cohesion: 0.19
+Nodes (12): check(), { chromium, devices }, fs, openPage(), path, ROOT, run(), shareableLinks() (+4 more)
 
-### Community 3 - "Browser Checks"
-Cohesion: 0.16
-Nodes (10): check(), { chromium, devices }, fs, openPage(), path, ROOT, run(), TARGETS (+2 more)
+### Community 5 - "Feature Specs"
+Cohesion: 0.17
+Nodes (11): Arriving on a link, Behaviour, Done when, Goal, Hosting, Out of scope, Problem, Share button (+3 more)
 
-### Community 4 - "Stations & Embeds"
-Cohesion: 0.18
-Nodes (13): #embed player container, #openLink (Open in Spotify), EMBED_PLAYER, stations, EMBED_PLAYER flag, Frequency 001: Vivre Sur Malavita (Spotify), Frequency 002: Rokas Unlicensed Frequencies (Spotify), Frequency 003: Soundclouditious (SoundCloud likes) (+5 more)
-
-### Community 5 - "Signal Feedback UI"
-Cohesion: 0.24
-Nodes (8): #freq / #freqNum frequency readout, #stationName / #stationMeta now-on panel, Radio Section (#radio), #signal 5-bar Signal Meter, #soundBtn (Tuning sound on), #static canvas, Static Noise Canvas (160x20, pixelated), Tuning Sound Synth (hiss vs hum)
-
-### Community 6 - "Station Data & Bootstrap"
-Cohesion: 0.36
-Nodes (7): FM_MAX, FM_MIN, soundcloudEmbed(), sourceOf(), spotifyEmbed(), spotifyUrl(), radio
+### Community 6 - "Frequencies & Players"
+Cohesion: 0.21
+Nodes (11): #openLink (Open in Spotify), stations, EMBED_PLAYER flag, Frequency 001: Vivre Sur Malavita (Spotify), Frequency 002: Rokas Unlicensed Frequencies (Spotify), Frequency 003: Soundclouditious (SoundCloud likes), On Air Soon (placeholder frequency), Published claude.ai Artifact Copy (+3 more)
 
 ### Community 7 - "GitHub Issue Templates"
 Cohesion: 0.33
@@ -88,22 +88,22 @@ Nodes (6): Bug Report Issue Template, Desktop / Smartphone Environment Details, 
 
 ## Knowledge Gaps
 - **17 isolated node(s):** `Banner grey caption text`, `Dot-matrix noise field`, `Scanline overlay`, `Tagline: A low-power transmission. No genre loyalty. No smooth landing.`, `U-F lettering` (+12 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 32 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 40 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Radio Section (#radio)` connect `Signal Feedback UI` to `Landing Page & Identity`, `Tuner Engine`, `Stations & Embeds`, `Station Data & Bootstrap`?**
-  _High betweenness centrality (0.115) - this node is a cross-community bridge._
+- **Why does `initRadio()` connect `Tuner Engine` to `Stations & Embeds`?**
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `initRadio()` (e.g. with `revealResult()` and `scan()`) actually correct?**
   _`initRadio()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Banner grey caption text`, `Dot-matrix noise field`, `Scanline overlay` to the rest of the system?**
   _17 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Brand Visual Assets` be split into smaller, more focused modules?**
   _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
-- **Why does `index.html Landing Page` connect `Landing Page & Identity` to `Signal Feedback UI`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `UF Banner 1500x500` (e.g. with `Brand Palette (black, cream, signal orange-red)` and `UF brand palette (#0A0A0B, #ECE6D8, #FF5A36)`) actually correct?**
-  _`UF Banner 1500x500` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Radio Section (#radio)` connect `Tuner Engine` to `Stations & Embeds`, `Landing Page & Identity`, `Frequencies & Players`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
 - **Should `Landing Page & Identity` be split into smaller, more focused modules?**
-  _Cohesion score 0.12631578947368421 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1286549707602339 - nodes in this community are weakly interconnected._
+- **Why does `Behaviour` connect `Feature Specs` to `Tuner Engine`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
