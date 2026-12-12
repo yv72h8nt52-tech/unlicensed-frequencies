@@ -32,7 +32,7 @@ function check(ok, label, detail = '') {
   console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? ` (${detail})` : ''}`);
 }
 
-async function openPage(browser, options) {
+async function openPage(browser, options, hash = '', init = null) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
   page.setDefaultTimeout(5000); // fail fast if an element is missing
@@ -45,7 +45,8 @@ async function openPage(browser, options) {
     route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await page.route((url) => !url.href.startsWith(ORIGIN), (route) => route.abort());
-  await page.goto(`${ORIGIN}/index.html`);
+  if (init) await page.addInitScript(init);
+  await page.goto(`${ORIGIN}/index.html${hash}`);
   await page.waitForTimeout(800);
   return { context, page, errors };
 }
@@ -123,11 +124,145 @@ async function run(browser, name, options) {
 
   check(errors.length === 0, 'no JavaScript errors', errors.join('; '));
   await context.close();
+
+  await shareableLinks(browser, options, stations);
+}
+
+// Shareable links: #NNN in the URL tunes the dial, and the hash follows what is locked.
+async function shareableLinks(browser, options, stations) {
+  const target = stations[1];
+  const num = target.code.replace('Frequency ', '');
+  {
+    const { context, page, errors } = await openPage(browser, options, `#${num}`);
+    await page.waitForTimeout(1600); // 1100 ms sweep plus smooth scroll
+    const state = { name: await text(page, 'stationName'), readout: await text(page, 'freqNum'),
+      current: await page.$$eval('#stationList button', (els) => els.map((e) => e.getAttribute('aria-current'))) };
+    const ok = state.name === target.n && state.readout === num && state.current[1] === 'true';
+    check(ok, `opening #${num} tunes to ${target.code}`, ok ? '' : JSON.stringify(state));
+    check(errors.length === 0, `opening #${num} gives no JavaScript errors`, errors.join('; '));
+    await context.close();
+  }
+  {
+    const { context, page, errors } = await openPage(browser, options);
+    const other = stations[2], otherNum = other.code.replace('Frequency ', '');
+    await page.evaluate((h) => { location.hash = h; }, `#${otherNum}`);
+    await page.waitForTimeout(1600);
+    const name = await text(page, 'stationName');
+    check(name === other.n, `changing the hash to #${otherNum} tunes to ${other.code}`, name === other.n ? '' : `name "${name}"`);
+
+    const press = (l) => (options.hasTouch ? l.tap() : l.click());
+    const first = page.locator('#stationList button').nth(0);
+    await first.scrollIntoViewIfNeeded();
+    await press(first);
+    await page.waitForTimeout(1500);
+    const hash = await page.evaluate(() => location.hash);
+    const want = `#${stations[0].code.replace('Frequency ', '')}`;
+    check(hash === want, `tapping ${stations[0].code} puts ${want} in the address bar`, hash === want ? '' : `hash "${hash}"`);
+    const entries = await page.evaluate(() => history.length);
+    await page.locator('#tuner').fill('91');
+    await page.locator('#tuner').dispatchEvent('input');
+    await page.waitForTimeout(300);
+    const drifted = await page.evaluate(() => location.hash);
+    check(drifted === '', 'drifting off a frequency clears it from the address bar', drifted === '' ? '' : `hash "${drifted}"`);
+    check(await page.evaluate(() => history.length) === entries, 'tuning adds no back-button entries');
+    await press(first);
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => { location.hash = '#apps'; }); // e.g. a nav link while a frequency is locked
+    await page.locator('#tuner').fill('91');
+    await page.locator('#tuner').dispatchEvent('input');
+    await page.waitForTimeout(300);
+    const kept = await page.evaluate(() => location.hash);
+    check(kept === '#apps', 'drifting off leaves a section link like #apps alone', kept === '#apps' ? '' : `hash "${kept}"`);
+    check(errors.length === 0, 'following links gives no JavaScript errors', errors.join('; '));
+    await context.close();
+  }
+  {
+    const { context, page } = await openPage(browser, options);
+    const press = (l) => (options.hasTouch ? l.tap() : l.click());
+    const shown = () => page.evaluate(() => { const b = document.getElementById('shareBtn'); return b ? !b.hidden && b.getClientRects().length > 0 : null; });
+    const before = await shown();
+    const states = [];
+    for (const i of [0, 2, 3]) { // Spotify, SoundCloud (no Open-in link), on air soon
+      const b = page.locator('#stationList button').nth(i);
+      await b.scrollIntoViewIfNeeded();
+      await press(b);
+      await page.waitForTimeout(1500);
+      states.push(await shown());
+    }
+    await page.locator('#tuner').fill('91');
+    await page.locator('#tuner').dispatchEvent('input');
+    await page.waitForTimeout(300);
+    const after = await shown();
+    check(before === false, 'Share button is hidden with nothing locked', before === false ? '' : `shown: ${before}`);
+    check(states.every((v) => v === true), 'Share button shows on Spotify, SoundCloud and on-air-soon frequencies', states.join(' '));
+    check(after === false, 'Share button hides again after drifting off', after === false ? '' : `shown: ${after}`);
+    await context.close();
+  }
+  // What Share sends. navigator.share and the clipboard are stubbed, so the real share sheet isn't opened.
+  const shareStubs = {
+    native: () => { window.__shared = []; navigator.share = async (d) => { window.__shared.push(d); }; },
+    copy: () => {
+      window.__shared = [];
+      Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__shared.push(t); } }, configurable: true });
+    },
+  };
+  for (const [kind, init] of Object.entries(shareStubs)) {
+    const { context, page, errors } = await openPage(browser, options, `#${num}`, init);
+    await page.waitForTimeout(1600);
+    const btn = page.locator('#shareBtn');
+    await btn.scrollIntoViewIfNeeded();
+    await (options.hasTouch ? btn.tap() : btn.click());
+    await page.waitForTimeout(300);
+    const sent = await page.evaluate(() => window.__shared);
+    const url = `${ORIGIN}/index.html#${num}`;
+    if (kind === 'native') {
+      const d = sent[0] || {};
+      const want = { title: 'Unlicensed Frequencies', text: `${target.code} · ${target.n} — ${target.tag}`, url };
+      const ok = sent.length === 1 && d.title === want.title && d.text === want.text && d.url === want.url;
+      check(ok, 'Share opens the share sheet with the frequency, name, tagline and link', ok ? '' : JSON.stringify(sent));
+    } else {
+      const toastText = await text(page, 'toast');
+      const ok = sent.length === 1 && sent[0] === url && toastText === 'Link copied';
+      check(ok, 'without a share sheet, Share copies the link and says so', ok ? '' : `${JSON.stringify(sent)} toast "${toastText}"`);
+    }
+    check(errors.length === 0, `sharing (${kind}) gives no JavaScript errors`, errors.join('; '));
+    await context.close();
+  }
+  for (const hash of ['#banana', '#009', '#apps']) {
+    const { context, page, errors } = await openPage(browser, options, hash);
+    await page.waitForTimeout(1200);
+    const state = { name: await text(page, 'stationName'), hash: await page.evaluate(() => location.hash) };
+    const ok = state.name === 'Static' && state.hash === hash && errors.length === 0;
+    check(ok, `opening ${hash} leaves the dial alone`, ok ? '' : `${JSON.stringify(state)} ${errors.join('; ')}`);
+    await context.close();
+  }
+}
+
+// URL helpers in js/data.js: which frequency a hash points at, and the hash for a frequency.
+async function urlHelpers(browser) {
+  console.log('\nURL helpers');
+  const { context, page } = await openPage(browser, TARGETS[0][1]);
+  const found = await page.evaluate(async () => {
+    const { stations, frequencyFromHash } = await import('/js/data.js');
+    const pick = (h) => frequencyFromHash(h, stations)?.code ?? null;
+    const { hashFor } = await import('/js/data.js');
+    if (typeof hashFor !== 'function') return { error: 'hashFor is not exported' };
+    return { hash: hashFor(stations[1]), ok: pick('#002'), first: pick('#001'), short: pick('#02'), long: pick('#0020'), missing: pick('#009'),
+             section: pick('#apps'), empty: pick(''), bare: pick('#'), noHash: pick('002') };
+  }).catch((e) => ({ error: e.message }));
+  const quiet = (ok) => (ok ? '' : JSON.stringify(found));
+  check(found.hash === '#002', 'hashFor gives #002 for Frequency 002', quiet(found.hash === '#002'));
+  check(found.ok === 'Frequency 002' && found.first === 'Frequency 001', 'frequencyFromHash finds #002 and #001', quiet(found.ok === 'Frequency 002'));
+  check(['short', 'long', 'missing', 'section', 'empty', 'bare', 'noHash'].every((k) => found[k] === null),
+    'frequencyFromHash ignores #02, #0020, #009, #apps, empty, # and 002', quiet(found.short === null && found.section === null));
+  await context.close();
 }
 
 (async () => {
   const browser = await chromium.launch();
   try {
+    try { await urlHelpers(browser); } catch (e) { check(false, 'URL helpers: checks stopped early', e.message.split('\n')[0]); }
     for (const [name, options] of TARGETS) {
       try {
         await run(browser, name, options);

@@ -1,6 +1,6 @@
 # Spec: Shareable frequency links
 
-Status: agreed, not started
+Status: built, waiting for GitHub Pages to be switched on
 Branch: `claude/focused-cray-cknzkg`
 
 ## Problem
@@ -73,7 +73,8 @@ Applies on page load and on `hashchange` (a hash pasted into the address bar or 
 ## Hosting
 
 The site is served from GitHub Pages: repo Settings → Pages → "Deploy from a branch", branch
-`main`, folder `/` (root). No workflow file. **This is a one-off manual step for the repo owner**;
+`claude/busy-volta-alcz3w` (the repo's default branch, where pull requests merge; `main` is stale,
+last updated at PR #5), folder `/` (root). No workflow file. **This is a one-off manual step for the repo owner**;
 it can't be done from an agent session. After the first deploy, check that
 `https://<user>.github.io/unlicensed-frequencies/#002` locks 002 and the Spotify player loads.
 

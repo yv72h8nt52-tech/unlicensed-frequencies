@@ -1,6 +1,6 @@
 // Entry point for Unlicensed Frequencies: wires each feature module to the page.
 
-import { stations, FM_MIN, FM_MAX, isLive } from './data.js';
+import { stations, FM_MIN, FM_MAX, isLive, frequencyFromHash } from './data.js';
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { initRadio } from './radio.js';
 
@@ -24,6 +24,16 @@ $('scanBtn').onclick = () => {
   const s = radio.scan();
   if (s) toast(`Signal found: ${s.n} · ${s.code}`); // scan() returns null and toasts itself when nothing is live
 };
+
+// Shareable links: a #NNN hash tunes the dial to that frequency. Any other hash is left to the browser.
+function tuneToHash() {
+  const s = frequencyFromHash(location.hash, stations);
+  if (!s) return;
+  $('radio').scrollIntoView();
+  radio.sweepTo(s.f, 1100);
+}
+tuneToHash();
+window.addEventListener('hashchange', tuneToHash);
 
 // Hero entrance animation (GSAP is optional; the page works without it).
 window.addEventListener('load', () => {
