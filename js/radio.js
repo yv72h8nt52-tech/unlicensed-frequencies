@@ -8,7 +8,7 @@
 
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { createRadioAudio } from './audio.js';
-import { isLive, sourceOf, EMBED_PLAYER, hashFor, frequencyFromHash } from './data.js';
+import { isLive, sourceOf, EMBED_PLAYER, hashFor, frequencyFromHash, spotifyUri, SPOTIFY_IFRAME_API } from './data.js';
 
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
@@ -77,6 +77,30 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     if (reduce) drawStatic();
   }
 
+  // Autoplay: browsers only let a player start straight after a tap, click, key or drag, so a frequency
+  // starts playing when it locks within a few seconds of one (a sweep takes about a second), and a
+  // #NNN link opened from elsewhere loads the player without starting it.
+  let lastGesture = -Infinity;
+  for (const type of ['pointerdown', 'keydown', 'input'])
+    document.addEventListener(type, () => { lastGesture = performance.now(); }, true);
+  const justTapped = () => performance.now() - lastGesture < 4000;
+
+  // Spotify's iFrame API, loaded once up front so it's ready when a frequency locks. If it can't
+  // load (blocked, offline), Spotify frequencies fall back to the plain player.
+  let spotifyApi = null;
+  function loadSpotifyApi() {
+    spotifyApi ??= new Promise((resolve, reject) => {
+      window.onSpotifyIframeApiReady = resolve;
+      const tag = document.createElement('script');
+      tag.src = SPOTIFY_IFRAME_API;
+      tag.async = true;
+      tag.onerror = reject;
+      document.head.append(tag);
+    });
+    return spotifyApi;
+  }
+  if (EMBED_PLAYER && stations.some((s) => s.spotify)) loadSpotifyApi().catch(() => {});
+
   // Load the Spotify player only when the locked frequency changes (tune() runs every frame of a sweep).
   // Drifting off the frequency removes the player, so the music cuts out like a lost signal.
   function showPlaylist(s) {
@@ -108,9 +132,26 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     const spotify = Boolean(s.spotify);
     link.classList.toggle('solid', spotify);
     if (!EMBED_PLAYER) return;
+    const play = justTapped();
     const note = spotify ? '<p class="embed-note">Hearing 30-second previews? Open in Spotify for full tracks.</p>' : '';
-    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>${note}`;
+    const frame = (embed) => `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     box.hidden = false;
+    if (!(spotify && play)) {
+      box.innerHTML = frame(sourceOf(s, play).embed) + note;
+      return;
+    }
+    // Spotify, after a tap: build the player through its API so it can be told to play.
+    box.innerHTML = `<div class="spotify-mount"></div>${note}`;
+    const mount = box.firstElementChild;
+    loadSpotifyApi().then(
+      (api) => {
+        if (embedded !== s || !mount.isConnected) return; // tuned away while it loaded
+        api.createController(mount, { uri: spotifyUri(s.spotify), width: '100%', height: src.height }, (player) => {
+          if (embedded === s) player.play();
+        });
+      },
+      () => { if (embedded === s && mount.isConnected) mount.outerHTML = frame(src.embed); },
+    );
   }
 
   // Keep the address bar a shareable link to whatever is locked. replaceState adds no back-button

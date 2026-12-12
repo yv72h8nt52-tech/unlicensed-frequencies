@@ -32,7 +32,7 @@ function check(ok, label, detail = '') {
   console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? ` (${detail})` : ''}`);
 }
 
-async function openPage(browser, options, hash = '', init = null) {
+async function openPage(browser, options, hash = '', init = null, fakes = {}) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
   page.setDefaultTimeout(5000); // fail fast if an element is missing
@@ -45,6 +45,9 @@ async function openPage(browser, options, hash = '', init = null) {
     route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await page.route((url) => !url.href.startsWith(ORIGIN), (route) => route.abort());
+  // Stand-ins for other sites' scripts (registered last, so they win over the block above).
+  for (const [url, body] of Object.entries(fakes))
+    await page.route(url, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body }));
   if (init) await page.addInitScript(init);
   await page.goto(`${ORIGIN}/index.html${hash}`);
   await page.waitForTimeout(800);
@@ -127,6 +130,67 @@ async function run(browser, name, options) {
 
   await shareableLinks(browser, options, stations);
   await spotifyPreviews(browser, options, stations);
+  await autoplay(browser, options, stations);
+}
+
+// A stand-in for Spotify's iFrame API: records every play() so the checks can see it.
+const SPOTIFY_API = 'https://open.spotify.com/embed/iframe-api/v1';
+const FAKE_SPOTIFY_API = `
+  window.__spotifyPlays = [];
+  setTimeout(() => window.onSpotifyIframeApiReady && window.onSpotifyIframeApiReady({
+    createController(el, opts, ready) {
+      const f = document.createElement('iframe');
+      f.dataset.uri = opts.uri;
+      el.replaceWith(f);
+      ready({ play() { window.__spotifyPlays.push(opts.uri); }, addListener() {}, destroy() { f.remove(); } });
+    },
+  }), 50);`;
+
+// Tapping a frequency starts it playing; opening a #NNN link doesn't (browsers need a tap first).
+async function autoplay(browser, options, stations) {
+  const fakes = { [SPOTIFY_API]: FAKE_SPOTIFY_API };
+  const sp = stations.findIndex((s) => s.spotify), sc = stations.findIndex((s) => s.soundcloud);
+  const num = (i) => stations[i].code.replace('Frequency ', '');
+  const soundcloudSrc = (page) => page.evaluate(() => document.querySelector('#embed iframe')?.src || '');
+  const plays = (page) => page.evaluate(() => window.__spotifyPlays || []);
+  {
+    const { context, page, errors } = await openPage(browser, options, '', null, fakes);
+    const press = (l) => (options.hasTouch ? l.tap() : l.click());
+    for (const i of [sp, sc]) {
+      const b = page.locator('#stationList button').nth(i);
+      await b.scrollIntoViewIfNeeded();
+      await press(b);
+      await page.waitForTimeout(1500);
+      if (i === sp) {
+        const p = await plays(page);
+        const ok = p.length === 1 && p[0] === `spotify:playlist:${stations[sp].spotify}`;
+        check(ok, `tapping ${stations[sp].code} starts the Spotify player`, ok ? '' : JSON.stringify(p));
+      } else {
+        const src = await soundcloudSrc(page);
+        check(/[?&]auto_play=true/.test(src), `tapping ${stations[sc].code} starts the SoundCloud player`, src);
+      }
+    }
+    check(errors.length === 0, 'autoplay gives no JavaScript errors', errors.join('; '));
+    await context.close();
+  }
+  for (const i of [sp, sc]) {
+    const { context, page } = await openPage(browser, options, `#${num(i)}`, null, fakes);
+    await page.waitForTimeout(1600);
+    const quiet = i === sp ? (await plays(page)).length === 0 : !/auto_play=true/.test(await soundcloudSrc(page));
+    check(quiet, `opening #${num(i)} loads the player without starting it`);
+    await context.close();
+  }
+  { // Spotify's script blocked or down: the plain player still loads
+    const { context, page } = await openPage(browser, options);
+    const press = (l) => (options.hasTouch ? l.tap() : l.click());
+    const b = page.locator('#stationList button').nth(sp);
+    await b.scrollIntoViewIfNeeded();
+    await press(b);
+    await page.waitForTimeout(1500);
+    const src = await page.evaluate(() => document.querySelector('#embed iframe')?.src || '');
+    check(src.includes('open.spotify.com/embed/playlist/'), 'without Spotify\'s script, the plain Spotify player loads', src);
+    await context.close();
+  }
 }
 
 // Spotify's embedded player plays 30-second previews when it can't see a Spotify login (most phones),
