@@ -21,7 +21,7 @@ python3 -m http.server 8000
 `tests/check.js` loads the page in headless Chromium on a desktop, two phones and a tablet, and checks
 the counts and dial against `js/data.js`, that every station button tunes the dial, the mobile layout
 (no sideways scrolling, tap targets of at least 44px, station list before the player) and that there
-are no JavaScript errors. It needs no web server. Requests to other sites are blocked, so it does not
+are no JavaScript errors. It also checks the shareable `#NNN` links and the Share button. It needs no web server. Requests to other sites are blocked, so it does not
 check that the Spotify or SoundCloud players load.
 
 ```sh
@@ -55,6 +55,23 @@ The page is built around one interaction: **turning a dial and hunting for a sig
 Nothing is broadcast on air. Music plays only through the Spotify and SoundCloud embeds, and the hiss
 and hum while tuning are generated in the browser.
 
+## Sharing a frequency
+
+Every frequency has its own link: the page address plus `#` and its number, for example
+`https://<host>/#002` for Frequency 002. Opening one scrolls to the radio and sweeps the needle to that
+frequency, with its player loaded and ready to play (browsers don't allow autoplay). An "on air soon"
+frequency tunes in the same way, with no player.
+
+- **The address bar follows the dial.** When a frequency locks, its `#NNN` replaces the hash (no
+  back-button entries); drifting off clears it. Pasting a new `#NNN` tunes without a reload.
+- **Only `#` plus three digits counts.** Section links like `#radio` and `#apps` are never read or
+  cleared, and a link to a number that isn't on the dial (`#009`) is ignored.
+- **Share frequency** appears while a frequency is locked. It opens the device's share sheet with
+  `Frequency 002 · <name> — <tagline>` and the link, or, where there is no share sheet, copies the link.
+- Every shared link shows the same preview card, because link previews ignore the hash. Giving each
+  frequency its own card needs path links (`/002/`); `frequencyFromHash()` and `hashFor()` in
+  `js/data.js` are the only code that would change. See `docs/specs/shareable-frequency-links.md`.
+
 ## Adding a frequency
 
 Append to `stations` in `js/data.js`, or put a playlist ID on one of the "on air soon" entries:
@@ -87,7 +104,7 @@ css/styles.css    Brand tokens (single dark theme) and all component styles
 css/fonts.css     DejaVu Sans Mono (brand typeface), subset and embedded as data URIs
 assets/brand/     Approved logos: wordmark, glyph, compact mark, banner, favicon, avatar
 js/main.js        Entry point: wires modules together, station counts, hero CTAs, GSAP entrance
-js/data.js        Frequencies (Spotify / SoundCloud sources), dial range, embed URLs
+js/data.js        Frequencies (Spotify / SoundCloud sources), dial range, embed URLs, #NNN link helpers
 js/ui.js          $(), toast, reduced-motion check
 js/radio.js       Tuner: dial, signal meter, frequency list, static canvas, player embed; sweepTo/scan
 js/audio.js       Web Audio synth: hiss vs. hum, cross-faded by signal
@@ -136,6 +153,7 @@ breaks the matching feature with no error.
 | `tuner` | `radio.js` `initRadio()` | the hidden range input over the dial |
 | `needle`, `freq`, `freqNum`, `signal`, `stationName`, `stationMeta` | `radio.js` `tune()` | needle, readout, meter, now-playing text |
 | `embed`, `openLink` | `radio.js` `showPlaylist()` | player embed, Open in Spotify / SoundCloud link |
+| `shareBtn` | `radio.js` `initRadio()`, shown by `showPlaylist()` | Share frequency button |
 | `static` | `radio.js` `initRadio()`, drawn by `drawStatic()` | noise canvas |
 | `soundBtn` | `radio.js` `initRadio()` | tuning sound toggle |
 | `toast` | `ui.js` `toast()` | status messages |

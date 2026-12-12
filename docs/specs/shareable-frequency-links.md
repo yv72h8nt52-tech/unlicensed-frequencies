@@ -1,6 +1,6 @@
 # Spec: Shareable frequency links
 
-Status: agreed, not started
+Status: built, waiting for GitHub Pages to be switched on
 Branch: `claude/focused-cray-cknzkg`
 
 ## Problem

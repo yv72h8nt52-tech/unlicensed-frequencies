@@ -21,7 +21,7 @@ TARGET = {
     'embed': 'index_embed', 'openLink': 'index_openlink',
     'heroStations': 'index_hero', 'stationCount': 'index_about_section', 'soonCount': 'index_about_section',
     'freq': 'index_freq_readout', 'freqNum': 'index_freq_readout',
-    'stationName': 'index_now_on', 'stationMeta': 'index_now_on',
+    'stationName': 'index_now_on', 'stationMeta': 'index_now_on', 'shareBtn': 'index_now_on',
 }
 NEW_NODES = [
     {'id': 'index_freq_readout', 'label': '#freq / #freqNum frequency readout', 'source_location': 'L62'},

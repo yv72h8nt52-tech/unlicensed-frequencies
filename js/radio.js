@@ -8,7 +8,7 @@
 
 import { $, toast, prefersReducedMotion } from './ui.js';
 import { createRadioAudio } from './audio.js';
-import { isLive, sourceOf, EMBED_PLAYER } from './data.js';
+import { isLive, sourceOf, EMBED_PLAYER, hashFor, frequencyFromHash } from './data.js';
 
 const FADE_RANGE = 0.6;
 const LOCK_RANGE = 0.15;
@@ -82,6 +82,8 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
   function showPlaylist(s) {
     if (s === embedded) return;
     embedded = s;
+    syncHash(s);
+    $('shareBtn').hidden = !s;
     const box = $('embed'), link = $('openLink');
     if (!s || !isLive(s)) {
       box.innerHTML = '';
@@ -105,6 +107,27 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     box.hidden = false;
   }
+
+  // Keep the address bar a shareable link to whatever is locked. replaceState adds no back-button
+  // entries and fires no hashchange. Only a frequency hash is cleared, so #apps and friends stay.
+  function syncHash(s) {
+    if (s) history.replaceState(null, '', hashFor(s));
+    else if (frequencyFromHash(location.hash, stations)) history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  // Share the locked frequency: the native share sheet where there is one, otherwise copy the link.
+  $('shareBtn').onclick = async () => {
+    if (!locked) return;
+    const url = location.origin + location.pathname + location.search + hashFor(locked);
+    const text = `${locked.code} · ${locked.n}${locked.tag ? ` — ${locked.tag}` : ''}`;
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Unlicensed Frequencies', text, url }); }
+      catch (e) { if (e.name !== 'AbortError') toast(url); } // cancelled: do nothing
+      return;
+    }
+    try { await navigator.clipboard.writeText(url); toast('Link copied'); }
+    catch { toast(url); }
+  };
 
   tuner.addEventListener('input', (e) => tune(+e.target.value));
 

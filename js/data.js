@@ -34,6 +34,19 @@ export function sourceOf(s) {
   return null;
 }
 
+/** Shareable links: a frequency is addressed by the hash #NNN, the number in its code ('Frequency 002' -> #002).
+ *  Any other hash (#radio, #apps, ...) is not a frequency. Change only these helpers to move to path URLs. */
+const numberOf = (s) => s.code.replace(/\D/g, '');
+
+/** The hash that points at a station: '#002'. */
+export const hashFor = (s) => `#${numberOf(s)}`;
+
+/** The station a hash points at, or null. */
+export function frequencyFromHash(hash, stations) {
+  const m = /^#(\d{3})$/.exec(hash);
+  return m ? stations.find((s) => numberOf(s) === m[1]) ?? null : null;
+}
+
 /** Dial range (internal positioning only; not shown on the page). */
 export const FM_MIN = 87.5;
 export const FM_MAX = 108;
