@@ -23,14 +23,18 @@ export const EMBED_PLAYER = true;
 
 export const spotifyUrl = (id) => `https://open.spotify.com/playlist/${id}`;
 export const spotifyEmbed = (id) => `https://open.spotify.com/embed/playlist/${id}?theme=0`;
-export const soundcloudEmbed = (url) =>
-  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff4d4d&visual=false&show_comments=false`;
+export const spotifyUri = (id) => `spotify:playlist:${id}`;
+/** Spotify's iFrame API: the only way to start its player from the page (its embed URL has no autoplay). */
+export const SPOTIFY_IFRAME_API = 'https://open.spotify.com/embed/iframe-api/v1';
+export const soundcloudEmbed = (url, play = false) =>
+  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff4d4d&visual=false&show_comments=false&auto_play=${play}`;
 
 /** Where a live frequency plays: link to open, embed URL, button label, embed height,
- *  and whether to show the link-out button next to the embedded player. */
-export function sourceOf(s) {
+ *  and whether to show the link-out button next to the embedded player.
+ *  play: start playing as soon as it loads (only after a tap; browsers block it otherwise). */
+export function sourceOf(s, play = false) {
   if (s.spotify) return { name: 'Spotify', href: spotifyUrl(s.spotify), embed: spotifyEmbed(s.spotify), height: 352, label: 'Open in Spotify ↗', linkOut: true };
-  if (s.soundcloud) return { name: 'SoundCloud', href: s.soundcloud, embed: soundcloudEmbed(s.soundcloud), height: 450, label: 'Open on SoundCloud ↗', linkOut: false };
+  if (s.soundcloud) return { name: 'SoundCloud', href: s.soundcloud, embed: soundcloudEmbed(s.soundcloud, play), height: 450, label: 'Open on SoundCloud ↗', linkOut: false };
   return null;
 }
 

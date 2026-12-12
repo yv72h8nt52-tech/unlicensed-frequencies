@@ -53,6 +53,14 @@ The page is built around one interaction: **turning a dial and hunting for a sig
    browsers block, so for Spotify frequencies "Open in Spotify" is the main (solid) button and a note
    under the player points there for full tracks. Drift off and the player is removed, like a lost
    signal.
+
+   **Autoplay.** Browsers only let a player start right after a tap, click, key press or drag, so a
+   frequency starts playing when it locks within 4 seconds of one (station buttons, the hero
+   buttons, the dial). A `#NNN` link opened from elsewhere loads the player without starting it.
+   SoundCloud starts through its `auto_play` setting. Spotify's player has no such setting, so after
+   a tap it is built through Spotify's iFrame API (loaded once on page load) and told to play; if
+   that script can't load, the plain player appears instead. iPhones often block autoplay inside
+   players from other sites, so there the listener may still need to press play.
 4. **Apps, About:** About uses the approved about-card copy (D-009) and the compact U·F mark.
 
 Nothing is broadcast on air. Music plays only through the Spotify and SoundCloud embeds, and the hiss

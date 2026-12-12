@@ -1,46 +1,46 @@
 # Graph Report - unlicensed-frequencies  (2026-12-12)
 
 ## Corpus Check
-- Corpus is ~29,108 words - fits in a single context window. You may not need a graph.
+- Corpus is ~30,202 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 135 nodes · 240 edges · 8 communities
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.89)
+- 140 nodes · 256 edges · 8 communities
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
 - Tuner Engine
-- Stations & Embeds
 - Brand Visual Assets
 - Landing Page & Identity
 - Browser Checks
+- Signal Feedback UI
 - Feature Specs
-- Frequencies & Players
+- Stations & Embeds
 - GitHub Issue Templates
 
 ## God Nodes (most connected - your core abstractions)
-1. `initRadio()` - 23 edges
+1. `initRadio()` - 25 edges
 2. `tune()` - 13 edges
-3. `Radio Section (#radio)` - 12 edges
-4. `$` - 11 edges
-5. `showPlaylist()` - 10 edges
+3. `showPlaylist()` - 12 edges
+4. `Radio Section (#radio)` - 12 edges
+5. `$` - 11 edges
 6. `UF Banner 1500x500` - 10 edges
 7. `isLive()` - 9 edges
-8. `Spec: Shareable frequency links` - 8 edges
-9. `index.html Landing Page` - 8 edges
-10. `buildDial()` - 7 edges
+8. `run()` - 8 edges
+9. `Spec: Shareable frequency links` - 8 edges
+10. `index.html Landing Page` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `The URL follows the dial` --references--> `showPlaylist()`  [INFERRED]
+  docs/specs/shareable-frequency-links.md → js/radio.js
 - `Arriving on a link` --references--> `sweepTo()`  [INFERRED]
+  docs/specs/shareable-frequency-links.md → js/radio.js
+- `The URL follows the dial` --references--> `tune()`  [INFERRED]
   docs/specs/shareable-frequency-links.md → js/radio.js
 - `toast()` --references--> `#toast status element`  [EXTRACTED]
   js/ui.js → index.html
-- `The URL follows the dial` --references--> `showPlaylist()`  [INFERRED]
-  docs/specs/shareable-frequency-links.md → js/radio.js
-- `showPlaylist()` --references--> `#openLink (Open in Spotify)`  [EXTRACTED]
+- `initRadio()` --references--> `#stationName / #stationMeta now-on panel`  [EXTRACTED]
   js/radio.js → index.html
-- `The URL follows the dial` --references--> `tune()`  [INFERRED]
-  docs/specs/shareable-frequency-links.md → js/radio.js
 
 ## Import Cycles
 - None detected.
@@ -56,31 +56,31 @@
 
 ### Community 0 - "Tuner Engine"
 Cohesion: 0.16
-Nodes (23): The URL follows the dial, #dial (scale, marks, needle), #embed player container, #freq / #freqNum frequency readout, #stationName / #stationMeta now-on panel, Radio Section (#radio), #signal 5-bar Signal Meter, #soundBtn (Tuning sound on) (+15 more)
+Nodes (28): createRadioAudio(), EMBED_PLAYER, FM_MAX, FM_MIN, frequencyFromHash(), hashFor(), isLive(), numberOf() (+20 more)
 
-### Community 1 - "Stations & Embeds"
-Cohesion: 0.19
-Nodes (18): createRadioAudio(), EMBED_PLAYER, FM_MAX, FM_MIN, frequencyFromHash(), hashFor(), numberOf(), soundcloudEmbed() (+10 more)
-
-### Community 2 - "Brand Visual Assets"
+### Community 1 - "Brand Visual Assets"
 Cohesion: 0.12
 Nodes (21): UF Avatar (1000px), Brand Palette (black, cream, signal orange-red), U·F Monogram, UF Waveform Logo Mark, Audio Waveform and Pixel Spectrogram Motif, UF Banner 1500x500, Banner grey caption text, Dot-matrix noise field (+13 more)
 
-### Community 3 - "Landing Page & Identity"
+### Community 2 - "Landing Page & Identity"
 Cohesion: 0.13
 Nodes (16): About Section (transmission copy, facts), Apps Section (placeholder app buttons), Hero Section (banner, headline, CTAs), Header Navbar (glyph + wordmark), index.html Landing Page, #scanBtn (Catch a random signal), #startBtn (Tune in), #toast status element (+8 more)
 
-### Community 4 - "Browser Checks"
-Cohesion: 0.19
-Nodes (12): check(), { chromium, devices }, fs, openPage(), path, ROOT, run(), shareableLinks() (+4 more)
+### Community 3 - "Browser Checks"
+Cohesion: 0.20
+Nodes (14): autoplay(), check(), { chromium, devices }, fs, openPage(), path, ROOT, run() (+6 more)
+
+### Community 4 - "Signal Feedback UI"
+Cohesion: 0.16
+Nodes (15): #dial (scale, marks, needle), #freq / #freqNum frequency readout, #stationName / #stationMeta now-on panel, Radio Section (#radio), #signal 5-bar Signal Meter, #soundBtn (Tuning sound on), #static canvas, #stationList frequency buttons (+7 more)
 
 ### Community 5 - "Feature Specs"
-Cohesion: 0.17
-Nodes (11): Arriving on a link, Behaviour, Done when, Goal, Hosting, Out of scope, Problem, Share button (+3 more)
+Cohesion: 0.15
+Nodes (12): Arriving on a link, Behaviour, Done when, Goal, Hosting, Out of scope, Problem, Share button (+4 more)
 
-### Community 6 - "Frequencies & Players"
+### Community 6 - "Stations & Embeds"
 Cohesion: 0.21
-Nodes (11): #openLink (Open in Spotify), stations, EMBED_PLAYER flag, Frequency 001: Vivre Sur Malavita (Spotify), Frequency 002: Rokas Unlicensed Frequencies (Spotify), Frequency 003: Soundclouditious (SoundCloud likes), On Air Soon (placeholder frequency), Published claude.ai Artifact Copy (+3 more)
+Nodes (11): #embed player container, #openLink (Open in Spotify), EMBED_PLAYER flag, Frequency 001: Vivre Sur Malavita (Spotify), Frequency 002: Rokas Unlicensed Frequencies (Spotify), Frequency 003: Soundclouditious (SoundCloud likes), On Air Soon (placeholder frequency), Published claude.ai Artifact Copy (+3 more)
 
 ### Community 7 - "GitHub Issue Templates"
 Cohesion: 0.33
@@ -93,17 +93,15 @@ Nodes (6): Bug Report Issue Template, Desktop / Smartphone Environment Details, 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `initRadio()` connect `Tuner Engine` to `Stations & Embeds`?**
-  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **Why does `initRadio()` connect `Tuner Engine` to `Signal Feedback UI`?**
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `initRadio()` (e.g. with `revealResult()` and `scan()`) actually correct?**
   _`initRadio()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Banner grey caption text`, `Dot-matrix noise field`, `Scanline overlay` to the rest of the system?**
   _17 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Brand Visual Assets` be split into smaller, more focused modules?**
   _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
-- **Why does `Radio Section (#radio)` connect `Tuner Engine` to `Stations & Embeds`, `Landing Page & Identity`, `Frequencies & Players`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+- **Why does `Radio Section (#radio)` connect `Signal Feedback UI` to `Tuner Engine`, `Landing Page & Identity`, `Stations & Embeds`?**
+  _High betweenness centrality (0.093) - this node is a cross-community bridge._
 - **Should `Landing Page & Identity` be split into smaller, more focused modules?**
   _Cohesion score 0.1286549707602339 - nodes in this community are weakly interconnected._
-- **Why does `Behaviour` connect `Feature Specs` to `Tuner Engine`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
