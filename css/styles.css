@@ -109,6 +109,7 @@ section.block { padding-block: 4.5rem 0; }
 .now-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
 .embed { margin-top: 1.25rem; min-height: 352px; background: var(--field); border: 1px solid var(--grid); }
 .embed iframe { display: block; border: 0; }
+.embed-note { margin: 0; padding: .6rem .75rem; font-size: .75rem; color: var(--noise); border-top: 1px solid var(--grid); }
 .station-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .6rem; margin-top: 1.75rem; }
 .station-list button {
   width: 100%; height: 100%; text-align: left; background: transparent; color: var(--signal);

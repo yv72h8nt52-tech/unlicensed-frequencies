@@ -103,8 +103,13 @@ export function initRadio(stations, FM_MIN, FM_MAX) {
     // SoundCloud plays only on the page, with no link out. The link is kept as a fallback
     // where the player can't be embedded (EMBED_PLAYER = false), or nothing could play.
     link.hidden = EMBED_PLAYER && !src.linkOut;
+    // Spotify's player plays 30-second previews unless it can see a Spotify login, which phone
+    // browsers block, so the app is the main way to hear the whole playlist.
+    const spotify = Boolean(s.spotify);
+    link.classList.toggle('solid', spotify);
     if (!EMBED_PLAYER) return;
-    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const note = spotify ? '<p class="embed-note">Hearing 30-second previews? Open in Spotify for full tracks.</p>' : '';
+    box.innerHTML = `<iframe title="${s.n} — ${s.code} on ${src.name}" src="${src.embed}" width="100%" height="${src.height}" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>${note}`;
     box.hidden = false;
   }
 

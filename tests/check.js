@@ -126,6 +126,32 @@ async function run(browser, name, options) {
   await context.close();
 
   await shareableLinks(browser, options, stations);
+  await spotifyPreviews(browser, options, stations);
+}
+
+// Spotify's embedded player plays 30-second previews when it can't see a Spotify login (most phones),
+// so Open in Spotify is the main button and a note says where the full tracks are.
+async function spotifyPreviews(browser, options, stations) {
+  const { context, page } = await openPage(browser, options);
+  const press = (l) => (options.hasTouch ? l.tap() : l.click());
+  const look = () => page.evaluate(() => {
+    const note = document.querySelector('#embed .embed-note');
+    return { solid: document.getElementById('openLink').classList.contains('solid'),
+             note: note && note.getClientRects().length ? note.textContent.trim() : null };
+  });
+  const result = {};
+  for (const i of [1, 2]) { // Spotify, then SoundCloud
+    const b = page.locator('#stationList button').nth(i);
+    await b.scrollIntoViewIfNeeded();
+    await press(b);
+    await page.waitForTimeout(1500);
+    result[stations[i].spotify ? 'spotify' : 'soundcloud'] = await look();
+  }
+  const sp = result.spotify, sc = result.soundcloud;
+  const spOk = sp.solid && /full tracks/i.test(sp.note || '');
+  check(spOk, 'on Spotify, Open in Spotify is the main button with a note about full tracks', spOk ? '' : JSON.stringify(sp));
+  check(!sc.solid && sc.note === null, 'on SoundCloud, no Spotify note and no solid link', JSON.stringify(sc));
+  await context.close();
 }
 
 // Shareable links: #NNN in the URL tunes the dial, and the hash follows what is locked.
