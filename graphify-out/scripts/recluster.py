@@ -30,6 +30,9 @@ LABEL_RULES = [
                             'Signal Strength Formula (max(0, 1 - dist/0.6))']),
     ('GitHub Issue Templates', ['Bug Report Issue Template', 'Feature Request Issue Template']),
     ('Browser Checks', ['check.js', 'run()', 'openPage()']),
+    ('Feature Specs', ['Spec: Shareable frequency links', 'shareable-frequency-links.md']),
+    ('Frequencies & Players', ['Frequency 001: Vivre Sur Malavita (Spotify)', 'Spotify Embedded Player',
+                               'SoundCloud Embedded Player']),
 ]
 
 g = json.loads((OUT / 'graph.json').read_text(encoding='utf-8'))
