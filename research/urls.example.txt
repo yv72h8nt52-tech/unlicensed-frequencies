@@ -1,2 +1,6 @@
-# One release or track page per line. Lines starting with # are ignored.
-# https://example.bandcamp.com/album/example-release
+# Spotify playlist/album/track URLs and SoundCloud track/set URLs, one per line.
+# Lines starting with # are ignored. The current frequencies are listed so their
+# tracklists can be pulled for duplicate checks:
+https://open.spotify.com/playlist/425jVCLtpHSfen0hCyoqyG
+https://open.spotify.com/playlist/6i3ubTjXgCC6wANxg1hu03
+https://soundcloud.com/rokaspokas1/sets/unlicensd-frequencies
