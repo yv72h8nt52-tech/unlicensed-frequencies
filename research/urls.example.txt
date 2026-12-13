@@ -1,0 +1,2 @@
+# One release or track page per line. Lines starting with # are ignored.
+# https://example.bandcamp.com/album/example-release
