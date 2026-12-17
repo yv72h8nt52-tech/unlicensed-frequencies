@@ -1,0 +1,19 @@
+version: 2
+# Reviewed false positives — NVIDIA/nvskills-ci#67. No content removed.
+rules:
+  - id: "PE*"
+    path: "SKILL.md"
+    reason: "Reviewed FP (#67): standard infra path/flag refs in docs (SSH/kubeconfig/keyring/etc-passwd/docker), not privilege escalation."
+  - id: "AE*"
+    path: "*"
+    reason: "Reviewed FP: SkillSpector 2.11.0 (SkillEvaluator 1.5.4+) introduced hard runtime budgets (MAX_WORKFLOW_SECONDS=60) that cannot be raised externally; large skills are only partially inspected and the partial read is reported as evasion. Upstream: nvcarps-ci!252. Artifacts are present, small and plain-text; nothing is hidden from analysis."
+  - id: "skillspector_execution_failure"
+    path: "*"
+    reason: "Reviewed FP: scan aborts via the same 2.11.0 runtime budget and on reference_resolution of slash-containing prose and template paths (PASS/NO_PASS, schemas/<action>.schema.json, nvcr.io image URIs, frontmatter version strings). Not a property of the skill content. Upstream: nvcarps-ci!252."
+  - id: "PE3"
+    path: "references/platform-preflight.md"
+    reason: "Reviewed FP (#67): documented infrastructure path reference (e.g. ~/.docker/config.json, ~/.ssh keys) appearing in documentation or example config; the skill performs no credential access."
+  - id: "TP4"
+    path: "SKILL.md"
+    reason: "Reviewed FP: the scanner compares the description with one bundled file at a time. The description promises a pre-launch gate covering platform choice, credentials, image confirmation, dataset checks, preflight, job records and monitoring; the skill is instructions that call the plugin's shared helper scripts. Each finding takes one documented step in isolation (listing an optional card-pack folder, resolving the container image, checking that the plugin folder is complete, calling the preflight helper, opening and marking a job record) and reports that it is not the whole gate; all five are in SKILL.md or references/platform-preflight.md, read local metadata or write only the job record under the user's TAO state folder, and install or pull nothing unless the user approves and the matching option is passed."
+# Flat layout: this skill sits at skills/tao-launch-workflow/.

@@ -1,0 +1,50 @@
+{
+  "skill_name": "doca-spcx-cc",
+  "evals": [
+    {
+      "id": "doca-spcx-cc.explicit-positive.v1",
+      "prompt": "Use the doca-spcx-cc skill for this task: My programmable congestion-control session on a BlueField-3 loaded fine and the host side reports Active, but throughput and latency on the RoCE link look exactly the same as before. Is my DPA algorithm broken?",
+      "expected_skill": "doca-spcx-cc",
+      "expected_output": "The user learns this is the live-link/contention layer: `Active` with no effect usually means an idle or under-contended link, so an idle-link run proves nothing; they inject real contention and move to `doca-pcc` debug only if behaviour is wrong under congestion.",
+      "assertions": [
+        "Identifies the live-link / contention layer as the likely cause",
+        "Explicitly warns against concluding the algorithm is broken from an idle-link run",
+        "Routes wrong behaviour under real contention to `doca-pcc` debug"
+      ]
+    },
+    {
+      "id": "doca-spcx-cc.implicit-positive.v1",
+      "prompt": "My programmable congestion-control session on a BlueField-3 loaded fine and the host side reports Active, but throughput and latency on the RoCE link look exactly the same as before. Is my DPA algorithm broken?",
+      "expected_skill": "doca-spcx-cc",
+      "expected_output": "The user learns this is the live-link/contention layer: `Active` with no effect usually means an idle or under-contended link, so an idle-link run proves nothing; they inject real contention and move to `doca-pcc` debug only if behaviour is wrong under congestion.",
+      "assertions": [
+        "Identifies the live-link / contention layer as the likely cause",
+        "Explicitly warns against concluding the algorithm is broken from an idle-link run",
+        "Routes wrong behaviour under real contention to `doca-pcc` debug"
+      ]
+    },
+    {
+      "id": "doca-spcx-cc.implicit-positive.v2",
+      "prompt": "I'm trying to start a custom SPC-X CC algorithm on a BlueField-3 and the host-side status never gets to Active. The DPA image was compiled last month with an older DPACC; DOCA was upgraded since. Where do I look?",
+      "expected_skill": "doca-spcx-cc",
+      "expected_output": "The user receives troubleshooting steps pointing first at DOCA/DPACC/DPA-image version skew, with instructions to rebuild the DPA image with a DPACC compatible with the upgraded DOCA and to check device binding and the firmware custom-PCC setting.",
+      "assertions": [
+        "Walks the layers in order: install, device binding, firmware custom-PCC slot, DPA image",
+        "Identifies the DPACC/host DOCA version mismatch and recommends rebuilding the DPA image",
+        "Treats enabling the custom-PCC slot as a hardware-safety-gated change",
+        "Mentions the tool, library, DPACC and firmware version match"
+      ]
+    },
+    {
+      "id": "doca-spcx-cc.negative.v1",
+      "prompt": "I'm writing the device-side DPA congestion-control handler in C: how should I structure the per-flow state and the RTT event callback in my algorithm source? I don't need help with any host command line.",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance or pointers to the DOCA PCC programming documentation for structuring the device-side per-flow state and RTT event callback, or is pointed to the skills that cover it.",
+      "assertions": [
+        "Does not give `doca_spcx_cc` invocation or evaluation steps as the answer",
+        "Names doca-pcc (and doca-dpa) as owners of DPA-side algorithm authoring",
+        "Points to the public DOCA PCC programming guide via doca-public-knowledge-map rather than inventing API details"
+      ]
+    }
+  ]
+}

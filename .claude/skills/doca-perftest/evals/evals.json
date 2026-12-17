@@ -1,0 +1,60 @@
+{
+  "skill_name": "doca-perftest",
+  "evals": [
+    {
+      "id": "doca-perftest.explicit-positive.v1",
+      "prompt": "Use the doca-perftest skill for this task: I want to measure RDMA write bandwidth between two ConnectX-7 hosts using DOCA's RDMA benchmark with 64 KB messages for 10 seconds on mlx5_0. SSH auto-launch of the server isn't set up in our lab. What exact commands do I run on each side?",
+      "expected_skill": "doca-perftest",
+      "expected_output": "The user receives the server and client commands for the RDMA write bandwidth test, with only the client pointing at the server.",
+      "assertions": [
+        "Gives a server command and a client command using `-v write -m bw -s 65536 -D 10` on `-d mlx5_0`",
+        "Only the client command carries `-n <server-host-name>`",
+        "States success as matching parameters on both sides plus a bandwidth result on the client"
+      ]
+    },
+    {
+      "id": "doca-perftest.implicit-positive.v1",
+      "prompt": "I want to measure RDMA write bandwidth between two ConnectX-7 hosts using DOCA's RDMA benchmark with 64 KB messages for 10 seconds on mlx5_0. SSH auto-launch of the server isn't set up in our lab. What exact commands do I run on each side?",
+      "expected_skill": "doca-perftest",
+      "expected_output": "The user receives the server and client commands for the RDMA write bandwidth test, with only the client pointing at the server.",
+      "assertions": [
+        "Gives a server command and a client command using `-v write -m bw -s 65536 -D 10` on `-d mlx5_0`",
+        "Only the client command carries `-n <server-host-name>`",
+        "States success as matching parameters on both sides plus a bandwidth result on the client"
+      ]
+    },
+    {
+      "id": "doca-perftest.implicit-positive.v2",
+      "prompt": "Running the DOCA RDMA benchmark with -m lat -v send between two hosts, my latency numbers differ between client and server on the same run, and also jump around between runs. Plus a teammate's run with -r dv just errored out. What's going on?",
+      "expected_skill": "doca-perftest",
+      "expected_output": "The user receives an explanation of the latency semantics, how to make runs comparable, and the DOCA Verbs dependency behind the `-r dv` error.",
+      "assertions": [
+        "Distinguishes one-way latency (local send-completion timing) from round-trip",
+        "Recommends identical message size and core pinning (`-C` or equivalent CPU/NUMA placement) across runs",
+        "Explains `-r dv` needs the DOCA Verbs package and does not fall back to `-r ibv`"
+      ]
+    },
+    {
+      "id": "doca-perftest.negative.v1",
+      "prompt": "I need to build a DOCA Flow pipeline in C that forwards packets between two representors on a BlueField-3 and counts hits per rule. How should I structure the pipes and entries?",
+      "expected_skill": null,
+      "expected_output": "The user receives DOCA Flow guidance for structuring the representor-forwarding pipes and per-rule hit counting instead of a benchmark run.",
+      "assertions": [
+        "Does not propose `doca_perftest` runs as the answer",
+        "Routes pipeline construction to the DOCA Flow library skill",
+        "Does not invent Flow pipe API details as part of a benchmark answer"
+      ]
+    },
+    {
+      "id": "doca-perftest.negative.v2",
+      "prompt": "How many flow rules per second can the host CPU path install and delete on my BlueField-3? Which tool measures that insertion rate?",
+      "expected_skill": "doca-flow-tune",
+      "expected_output": "The user is directed to a DOCA Flow benchmarking tool, not `doca_perftest`, for measuring flow-rule insertion and deletion rates.",
+      "assertions": [
+        "States that `doca_perftest` is an RDMA verbs benchmark (bandwidth/message rate/latency), not a flow-rule insertion tool",
+        "Points to a DOCA Flow tool (doca-flow-tune in this bundle) for flow-rule insertion rate",
+        "Does not give a `doca_perftest` command line for this question"
+      ]
+    }
+  ]
+}

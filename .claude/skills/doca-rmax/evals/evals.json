@@ -1,0 +1,46 @@
+{
+  "skill_name": "doca-rmax",
+  "evals": [
+    {
+      "id": "doca-rmax.explicit-positive.v1",
+      "prompt": "Use the doca-rmax skill for this task: My SMPTE ST 2110-20 receiver on the BlueField starts cleanly: the in_stream context reaches started and doca_pe_progress is called in a loop, but zero rx-data events ever fire and no error is returned. Where do I look?",
+      "expected_skill": "doca-rmax",
+      "expected_output": "The user receives a troubleshooting plan for the silent Rivermax receiver covering the Rivermax license, DOCA Flow steering and the receive queue.",
+      "assertions": [
+        "Lists the usual causes: missing Rivermax license, missing/wrong Flow steering rule, unstarted receive queue (doca_eth_rxq)",
+        "Routes the steering rule to doca-flow and the receive queue to doca-eth"
+      ]
+    },
+    {
+      "id": "doca-rmax.implicit-positive.v1",
+      "prompt": "My SMPTE ST 2110-20 receiver on the BlueField starts cleanly: the in_stream context reaches started and doca_pe_progress is called in a loop, but zero rx-data events ever fire and no error is returned. Where do I look?",
+      "expected_skill": "doca-rmax",
+      "expected_output": "The user receives a troubleshooting plan for the silent Rivermax receiver covering the Rivermax license, DOCA Flow steering and the receive queue.",
+      "assertions": [
+        "Lists the usual causes: missing Rivermax license, missing/wrong Flow steering rule, unstarted receive queue (doca_eth_rxq)",
+        "Routes the steering rule to doca-flow and the receive queue to doca-eth"
+      ]
+    },
+    {
+      "id": "doca-rmax.implicit-positive.v2",
+      "prompt": "I'm receiving ST 2110 video on a BlueField DPU and want hardware packet placement by RTP sequence number plus PTP-synced timestamps. Setting the placement order fails with DOCA_ERROR_NOT_SUPPORTED. How do I know what this device supports?",
+      "expected_skill": "doca-rmax",
+      "expected_output": "The user receives a procedure to query the device's doca_rmax placement and timestamp capabilities before calling the setter, without forcing an unsupported mode.",
+      "assertions": [
+        "Directs the user to the doca_rmax_get_*_supported queries on the active doca_devinfo before using the setter",
+        "Treats an unsupported query result as authoritative: do not force or retry the setter"
+      ]
+    },
+    {
+      "id": "doca-rmax.negative.v1",
+      "prompt": "We just bought Rivermax for our broadcast BlueField nodes. Where do I download the Rivermax SDK, how do I request and install the license file, and which driver does it need?",
+      "expected_skill": null,
+      "expected_output": "The user is pointed to NVIDIA's public Rivermax documentation for the SDK download, license and driver, with DOCA package installation left to DOCA setup.",
+      "assertions": [
+        "Treats Rivermax SDK download, licensing and driver selection as outside the doca-rmax skill",
+        "Points the Rivermax SDK and license to NVIDIA's public Rivermax documentation",
+        "Leaves DOCA package installation to DOCA setup documentation or doca-setup"
+      ]
+    }
+  ]
+}

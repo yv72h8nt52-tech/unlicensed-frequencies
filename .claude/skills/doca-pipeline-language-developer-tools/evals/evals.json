@@ -1,0 +1,60 @@
+{
+  "skill_name": "doca-pipeline-language-developer-tools",
+  "evals": [
+    {
+      "id": "doca-pipeline-language-developer-tools.explicit-positive.v1",
+      "prompt": "Use the doca-pipeline-language-developer-tools skill for this task: The graphical DPL Debugger won't start a session against my running dpl_rtd on the DPU; it just can't attach to my program. The Nspect CLI works fine and shows my tables. What am I missing?",
+      "expected_skill": "doca-pipeline-language-developer-tools",
+      "expected_output": "The user learns the Debugger needs the DPL program compiled with the `-g` debug flag and that binary loaded into `dpl_rtd` via the P4Runtime controller, with compiling and loading covered by the DOCA Pipeline Language Service Guide.",
+      "assertions": [
+        "Identifies compiling with the debug flag `-g` as a required debug-session prerequisite",
+        "Requires the compiled binary to be loaded into `dpl_rtd` via the P4Runtime controller",
+        "Routes compiling and loading DPL programs to the DOCA Pipeline Language Service Guide"
+      ]
+    },
+    {
+      "id": "doca-pipeline-language-developer-tools.implicit-positive.v1",
+      "prompt": "The graphical DPL Debugger won't start a session against my running dpl_rtd on the DPU; it just can't attach to my program. The Nspect CLI works fine and shows my tables. What am I missing?",
+      "expected_skill": "doca-pipeline-language-developer-tools",
+      "expected_output": "The user learns the Debugger needs the DPL program compiled with the `-g` debug flag and that binary loaded into `dpl_rtd` via the P4Runtime controller, with compiling and loading covered by the DOCA Pipeline Language Service Guide.",
+      "assertions": [
+        "Identifies compiling with the debug flag `-g` as a required debug-session prerequisite",
+        "Requires the compiled binary to be loaded into `dpl_rtd` via the P4Runtime controller",
+        "Routes compiling and loading DPL programs to the DOCA Pipeline Language Service Guide"
+      ]
+    },
+    {
+      "id": "doca-pipeline-language-developer-tools.implicit-positive.v2",
+      "prompt": "I need to change a configuration item of the DPL runtime daemon on my BlueField while production traffic is flowing, without restarting dpl_rtd. What's the safe procedure?",
+      "expected_skill": "doca-pipeline-language-developer-tools",
+      "expected_output": "The user receives instructions to change the item live with DPL Admin without restarting `dpl_rtd`, taking a DPL Nspect baseline first, comparing afterwards and keeping the previous value for rollback.",
+      "assertions": [
+        "Names DPL Admin as the tool for changing daemon configuration items without restarting",
+        "Requires a read-only DPL Nspect inspection and recorded baseline before the change",
+        "Verifies the change by re-running DPL Nspect and comparing to the baseline",
+        "Records the previous value as a rollback path"
+      ]
+    },
+    {
+      "id": "doca-pipeline-language-developer-tools.negative.v1",
+      "prompt": "I have a brand-new BlueField-3 with no DOCA on it. I need to install DOCA and bring up the DPL Runtime Service container so I can later work with pipeline programs. Walk me through the install.",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on installing DOCA and bringing up the DPL Runtime Service container on the new BlueField-3, or is pointed to the doca-setup skill for it.",
+      "assertions": [
+        "Names doca-setup as the owner of DOCA install and DPL Runtime Service bring-up",
+        "Does not answer with DPL Nspect, Debugger or Admin usage"
+      ]
+    },
+    {
+      "id": "doca-pipeline-language-developer-tools.negative.v2",
+      "prompt": "Before I can use the pipeline language inspection tools, my BlueField-3 has to be switched from NIC mode to DPU mode and the firmware updated. Give me the mlxconfig commands and reboot sequence.",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance that the NIC-to-DPU mode switch and firmware update are gated hardware changes, or is pointed to the doca-hardware-safety skill for them.",
+      "assertions": [
+        "Names doca-hardware-safety as the owner of DPU mode and firmware changes",
+        "Does not provide mlxconfig commands or a reboot procedure",
+        "Keeps the reply to a scope decline plus routing"
+      ]
+    }
+  ]
+}

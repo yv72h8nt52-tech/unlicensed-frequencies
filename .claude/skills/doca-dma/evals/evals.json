@@ -1,0 +1,48 @@
+{
+  "skill_name": "doca-dma",
+  "evals": [
+    {
+      "id": "doca-dma.explicit-positive.v1",
+      "prompt": "Use the doca-dma skill for this task: I built the DMA Copy sample from /opt/mellanox/doca/samples and changed it to copy from a host buffer into BlueField memory. Locally it worked, but now the first doca_task_submit on the DPU side completes with DOCA_ERROR_NOT_PERMITTED. What am I missing?",
+      "expected_skill": "doca-dma",
+      "expected_output": "The user receives an explanation that the cross-peer `DOCA_ERROR_NOT_PERMITTED` comes from missing mmap export/import or wrong mmap access permissions set before `doca_mmap_start`.",
+      "assertions": [
+        "Identifies the missing or out-of-order `doca_mmap_export_*` step as the likely cause of `DOCA_ERROR_NOT_PERMITTED`.",
+        "Checks source `DOCA_ACCESS_FLAG_LOCAL_READ_ONLY` and destination `DOCA_ACCESS_FLAG_LOCAL_READ_WRITE` permissions."
+      ]
+    },
+    {
+      "id": "doca-dma.implicit-positive.v1",
+      "prompt": "I built the DMA Copy sample from /opt/mellanox/doca/samples and changed it to copy from a host buffer into BlueField memory. Locally it worked, but now the first doca_task_submit on the DPU side completes with DOCA_ERROR_NOT_PERMITTED. What am I missing?",
+      "expected_skill": "doca-dma",
+      "expected_output": "The user receives an explanation that the cross-peer `DOCA_ERROR_NOT_PERMITTED` comes from missing mmap export/import or wrong mmap access permissions set before `doca_mmap_start`.",
+      "assertions": [
+        "Identifies the missing or out-of-order `doca_mmap_export_*` step as the likely cause of `DOCA_ERROR_NOT_PERMITTED`.",
+        "Checks source `DOCA_ACCESS_FLAG_LOCAL_READ_ONLY` and destination `DOCA_ACCESS_FLAG_LOCAL_READ_WRITE` permissions."
+      ]
+    },
+    {
+      "id": "doca-dma.implicit-positive.v2",
+      "prompt": "My offloaded memcpy on a ConnectX-7 host: doca_task_submit returns DOCA_SUCCESS, but my success callback never fires and the program just sits there. Later, under load, submits start returning DOCA_ERROR_AGAIN. How do I fix both?",
+      "expected_skill": "doca-dma",
+      "expected_output": "The user learns the missing completion means the progress engine is not driven, so the main loop must call `doca_pe_progress()`, and `DOCA_ERROR_AGAIN` is a full task queue fixed by draining completions or raising max-num-tasks; the fix holds when each memcpy yields one completion.",
+      "assertions": [
+        "Names a missing `doca_pe_progress()` call as the cause of the missing completion.",
+        "Explains `DOCA_ERROR_AGAIN` as a full task queue that needs completions drained, or a larger max-num-tasks budget.",
+        "Gives a verification signal: one completion event per submitted task."
+      ]
+    },
+    {
+      "id": "doca-dma.negative.v1",
+      "prompt": "I need to push a 2 GiB dataset from a server in rack A to a server in rack B over the 400G fabric, and I also need a request/response message channel between my host process and a process on the BlueField. How should I architect this?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance that local DMA cannot do the rack-to-rack transfer, which needs RDMA, with the host-to-BlueField request/response channel handled by Comch, or is pointed to the skills that cover them.",
+      "assertions": [
+        "Does not propose `doca_dma_task_memcpy` for the cross-network transfer.",
+        "Routes the inter-server copy to doca-rdma / DOCA RDMA.",
+        "Routes the host-to-DPU messaging to doca-comch / DOCA Comch.",
+        "Explains that local DMA copies only between mmap regions on the same host/DPU and does not cross the network."
+      ]
+    }
+  ]
+}

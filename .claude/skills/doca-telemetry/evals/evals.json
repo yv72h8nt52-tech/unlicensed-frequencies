@@ -1,0 +1,52 @@
+{
+  "skill_name": "doca-telemetry",
+  "evals": [
+    {
+      "id": "doca-telemetry.explicit-positive.v1",
+      "prompt": "Use the doca-telemetry skill for this task: I want to periodically pull diagnostic counters off a ConnectX-7 doca_dev from my C program. Querying the diag counters sometimes returns DOCA_ERROR_AGAIN and right now I just loop on it as fast as possible. Is that OK, and what setup steps must happen before the first query?",
+      "expected_skill": "doca-telemetry",
+      "expected_output": "The user receives an explanation that `DOCA_ERROR_AGAIN` means the sample is not ready, so a tight spin is wrong, and that the diag context must be capability-checked, created, configured with its counters and started before the first query.",
+      "assertions": [
+        "Says DOCA_ERROR_AGAIN means the sample/snapshot is not ready and warns against a tight spin loop",
+        "Requires doca_telemetry_diag_apply_config and doca_telemetry_diag_apply_counters_list_by_id before start and query",
+        "States querying before apply_config/start returns DOCA_ERROR_BAD_STATE",
+        "Includes the doca_telemetry_diag_cap_is_supported check"
+      ]
+    },
+    {
+      "id": "doca-telemetry.implicit-positive.v1",
+      "prompt": "I want to periodically pull diagnostic counters off a ConnectX-7 doca_dev from my C program. Querying the diag counters sometimes returns DOCA_ERROR_AGAIN and right now I just loop on it as fast as possible. Is that OK, and what setup steps must happen before the first query?",
+      "expected_skill": "doca-telemetry",
+      "expected_output": "The user receives an explanation that `DOCA_ERROR_AGAIN` means the sample is not ready, so a tight spin is wrong, and that the diag context must be capability-checked, created, configured with its counters and started before the first query.",
+      "assertions": [
+        "Says DOCA_ERROR_AGAIN means the sample/snapshot is not ready and warns against a tight spin loop",
+        "Requires doca_telemetry_diag_apply_config and doca_telemetry_diag_apply_counters_list_by_id before start and query",
+        "States querying before apply_config/start returns DOCA_ERROR_BAD_STATE",
+        "Includes the doca_telemetry_diag_cap_is_supported check"
+      ]
+    },
+    {
+      "id": "doca-telemetry.implicit-positive.v2",
+      "prompt": "I'm trying to read PCIe management info and perf counters from my BlueField in code. I looked for doca_telemetry_pci_cap_is_supported to gate it like the PHY reader, but it doesn't exist. How am I supposed to check support?",
+      "expected_skill": "doca-telemetry",
+      "expected_output": "The user learns the PCI reader has no single cap query and is gated per feature with `doca_telemetry_pci_cap_management_info_is_supported` and the perf_counters_1 cap before the matching read calls, with `DOCA_ERROR_NOT_SUPPORTED` treated as final.",
+      "assertions": [
+        "States the PCI reader has no single _cap_is_supported and uses per-feature caps",
+        "Names doca_telemetry_pci_cap_management_info_is_supported and the perf_counters_1 cap",
+        "Names the matching read calls (doca_telemetry_pci_read_management_info / _read_perf_counters_1)",
+        "Treats DOCA_ERROR_NOT_SUPPORTED as a final capability answer, not something to retry"
+      ]
+    },
+    {
+      "id": "doca-telemetry.negative.v1",
+      "prompt": "My DOCA application needs to define its own event schema with a few custom fields and publish those application metrics so DTS can pick them up. How do I set up the schema and push the events?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on defining the custom event schema and publishing application metrics to DTS with DOCA Telemetry Exporter, or is pointed to the doca-telemetry-exporter skill for it.",
+      "assertions": [
+        "Routes schema definition and event publishing to doca-telemetry-exporter",
+        "Does not walk the per-domain counter-reader lifecycle (doca_telemetry_<domain>_create/start/read) as the answer",
+        "Does not invent a consume/subscribe API"
+      ]
+    }
+  ]
+}

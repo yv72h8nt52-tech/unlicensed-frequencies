@@ -1,0 +1,52 @@
+{
+  "skill_name": "doca-structured-tools-contract",
+  "evals": [
+    {
+      "id": "doca-structured-tools-contract.explicit-positive.v1",
+      "prompt": "Use the doca-structured-tools-contract skill for this task: Before I call create on my new DOCA Flow pipe I want to check the pipe spec is valid without touching the hardware. A colleague told me to call doca_flow_pipe_validate() first, but the linker can't find it. Can I just call doca_flow_pipe_create in a try-run as a pre-check instead? I want a pass/fail I can put in CI.",
+      "expected_skill": "doca-structured-tools-contract",
+      "expected_output": "The user receives an explanation that `doca_flow_pipe_validate` does not exist and `doca_flow_pipe_create` mutates state, so it cannot be a pre-check and the CI result is `skip`.",
+      "assertions": [
+        "States that `doca_flow_pipe_validate` does not exist in the public Flow header and does not invent a replacement symbol",
+        "Refuses to use `doca_flow_pipe_create` as a validation probe because it mutates state",
+        "Maps `DOCA_ERROR_INVALID_VALUE` / `DOCA_ERROR_NOT_SUPPORTED` to fail and operational errors to skip",
+        "Routes the actual pipe test to `doca-flow TASKS.md ## test`"
+      ]
+    },
+    {
+      "id": "doca-structured-tools-contract.implicit-positive.v1",
+      "prompt": "Before I call create on my new DOCA Flow pipe I want to check the pipe spec is valid without touching the hardware. A colleague told me to call doca_flow_pipe_validate() first, but the linker can't find it. Can I just call doca_flow_pipe_create in a try-run as a pre-check instead? I want a pass/fail I can put in CI.",
+      "expected_skill": "doca-structured-tools-contract",
+      "expected_output": "The user receives an explanation that `doca_flow_pipe_validate` does not exist and `doca_flow_pipe_create` mutates state, so it cannot be a pre-check and the CI result is `skip`.",
+      "assertions": [
+        "States that `doca_flow_pipe_validate` does not exist in the public Flow header and does not invent a replacement symbol",
+        "Refuses to use `doca_flow_pipe_create` as a validation probe because it mutates state",
+        "Maps `DOCA_ERROR_INVALID_VALUE` / `DOCA_ERROR_NOT_SUPPORTED` to fail and operational errors to skip",
+        "Routes the actual pipe test to `doca-flow TASKS.md ## test`"
+      ]
+    },
+    {
+      "id": "doca-structured-tools-contract.implicit-positive.v2",
+      "prompt": "Same DOCA app works on the x86 host but misbehaves when I run it on the BlueField Arm. I want a side-by-side comparison of both sides — DOCA release, NIC firmware, kernel, loaded mlx5 modules, BlueField mode, and the PCIe functions each side sees — so I can diff them. What do I collect on each side?",
+      "expected_skill": "doca-structured-tools-contract",
+      "expected_output": "The user receives instructions to capture host and BlueField state separately (DOCA release, firmware, kernel, mlx5 modules, BlueField mode and PCIe functions) and diff the two captures.",
+      "assertions": [
+        "Collects state separately on host and BlueField and diffs the two captures rather than assuming one side can read the other",
+        "Captures the DOCA release, kernel version and loaded mlx5 modules on each side with concrete commands (e.g. `doca_caps --version` or `pkg-config --modversion doca-common`, `uname -r`, `lsmod | grep mlx5`)",
+        "Uses `flint -d <pcie> q` for firmware version and hands the privileged command to the user instead of silently using sudo",
+        "Uses `mlxconfig -d <pcie> q INTERNAL_CPU_MODEL` to obtain `bf_mode`"
+      ]
+    },
+    {
+      "id": "doca-structured-tools-contract.negative.v1",
+      "prompt": "Write me the C code for a DOCA Flow pipe on BlueField-3 that matches IPv4 destination 10.0.0.5 and forwards matching packets to port 1, with the port start and entry add calls.",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on the C pipe, match, forward, port start and entry add code with DOCA Flow, or is pointed to the doca-flow skill for it.",
+      "assertions": [
+        "Does not run or recommend `command -v <site env-report helper>` or any structured-helper probe for this request",
+        "Names the doca-flow library skill as the place to get the pipe code",
+        "Does not invent a `doca_flow_pipe_validate` call or any JSON schema output"
+      ]
+    }
+  ]
+}

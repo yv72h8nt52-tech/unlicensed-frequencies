@@ -1,0 +1,48 @@
+{
+  "skill_name": "doca-flow-tune",
+  "evals": [
+    {
+      "id": "doca-flow-tune.explicit-positive.v1",
+      "prompt": "Use the doca-flow-tune skill for this task: I pointed the Flow pipeline tuning/analyzer binary at my running doca-flow app in online mode and it fails to attach; the outputs directory stays empty. The app is definitely up and forwarding traffic. What do I check?",
+      "expected_skill": "doca-flow-tune",
+      "expected_output": "The user receives instructions to treat this as an online-mode attach failure and check that the JSON config's `network.server_uds` matches the app's socket, plus filesystem permissions and namespace boundaries.",
+      "assertions": [
+        "Classifies the problem as the attach-failed (online mode) layer",
+        "Checks that `network.server_uds` in the JSON config matches the application's setting",
+        "Checks filesystem permissions and namespace boundary between the tool and the app"
+      ]
+    },
+    {
+      "id": "doca-flow-tune.implicit-positive.v1",
+      "prompt": "I pointed the Flow pipeline tuning/analyzer binary at my running doca-flow app in online mode and it fails to attach; the outputs directory stays empty. The app is definitely up and forwarding traffic. What do I check?",
+      "expected_skill": "doca-flow-tune",
+      "expected_output": "The user receives instructions to treat this as an online-mode attach failure and check that the JSON config's `network.server_uds` matches the app's socket, plus filesystem permissions and namespace boundaries.",
+      "assertions": [
+        "Classifies the problem as the attach-failed (online mode) layer",
+        "Checks that `network.server_uds` in the JSON config matches the application's setting",
+        "Checks filesystem permissions and namespace boundary between the tool and the app"
+      ]
+    },
+    {
+      "id": "doca-flow-tune.implicit-positive.v2",
+      "prompt": "The Flow tuning analyzer's JSON says to increase the table size for my ACL pipe, but our doca-flow program hard-codes that size. I applied a different change last week and the before/after counters didn't move at all. What should I do next?",
+      "expected_skill": "doca-flow-tune",
+      "expected_output": "The user receives a plan to check that last week's change was actually deployed and recapture a valid before baseline, then expose the hard-coded ACL table size in the Flow program, with explicit approval, before applying the recommendation.",
+      "assertions": [
+        "Labels the hard-coded-size case recommendation-unactionable and proposes modifying the Flow program to expose the knob",
+        "Explains an empty before/after diff as an undeployed change or a before-leg captured after the change",
+        "Requires explicit confirmation of the specific recommendation before changing the program"
+      ]
+    },
+    {
+      "id": "doca-flow-tune.negative.v1",
+      "prompt": "I'm starting a new DPU project and need to write a doca-flow application from scratch: initialize ports, create a basic pipe that matches on 5-tuple and forwards to a representor, and build it with meson. Where do I start?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on writing, building and running the new 5-tuple forwarding application with DOCA Flow rather than the tuning tool, or is pointed to the doca-flow skill for it.",
+      "assertions": [
+        "Routes application authoring to the doca-flow library skill",
+        "Does not propose a tune JSON config or tune run as the way to build the application"
+      ]
+    }
+  ]
+}

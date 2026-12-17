@@ -1,0 +1,52 @@
+{
+  "skill_name": "doca-dpa",
+  "evals": [
+    {
+      "id": "doca-dpa.explicit-positive.v1",
+      "prompt": "Use the doca-dpa skill for this task: We upgraded the DOCA packages on our BlueField-3 hosts, and now the first kernel launch on the data-path accelerator fails with DOCA_ERROR_DRIVER. The dpacc-compiled image is the one we built last quarter. What should I check?",
+      "expected_skill": "doca-dpa",
+      "expected_output": "The user receives instructions to treat `DOCA_ERROR_DRIVER` as DOCA/DPACC version skew from the stale DPA image, compare the DOCA and `dpacc` versions, and rebuild the DPA image with the matching `dpacc`.",
+      "assertions": [
+        "Identifies DOCA vs DPACC version skew (or a stale DPA image) as the main cause of `DOCA_ERROR_DRIVER`.",
+        "Asks for both `pkg-config --modversion doca-dpa` and the installed `dpacc` version.",
+        "References the DOCA Compatibility Policy for the version check.",
+        "Requires rebuilding the DPA-side image with a `dpacc` that matches the upgraded DOCA instead of reusing the old image"
+      ]
+    },
+    {
+      "id": "doca-dpa.implicit-positive.v1",
+      "prompt": "We upgraded the DOCA packages on our BlueField-3 hosts, and now the first kernel launch on the data-path accelerator fails with DOCA_ERROR_DRIVER. The dpacc-compiled image is the one we built last quarter. What should I check?",
+      "expected_skill": "doca-dpa",
+      "expected_output": "The user receives instructions to treat `DOCA_ERROR_DRIVER` as DOCA/DPACC version skew from the stale DPA image, compare the DOCA and `dpacc` versions, and rebuild the DPA image with the matching `dpacc`.",
+      "assertions": [
+        "Identifies DOCA vs DPACC version skew (or a stale DPA image) as the main cause of `DOCA_ERROR_DRIVER`.",
+        "Asks for both `pkg-config --modversion doca-dpa` and the installed `dpacc` version.",
+        "References the DOCA Compatibility Policy for the version check.",
+        "Requires rebuilding the DPA-side image with a `dpacc` that matches the upgraded DOCA instead of reusing the old image"
+      ]
+    },
+    {
+      "id": "doca-dpa.implicit-positive.v2",
+      "prompt": "My host app offloads a small per-packet computation to the DPA. A single launch works, but throughput is far below what I expected. Right now the code creates a new doca_dpa_thread for every launch, and when I submit launches in a tight loop I eventually get DOCA_ERROR_AGAIN. How should I restructure it?",
+      "expected_skill": "doca-dpa",
+      "expected_output": "The user receives instructions to replace per-launch `doca_dpa_thread` creation with persistent threads and to drain completions instead of retrying `DOCA_ERROR_AGAIN` in a tight loop.",
+      "assertions": [
+        "Identifies the per-launch `doca_dpa_thread` creation as the throughput bug and recommends persistent threads.",
+        "Explains `DOCA_ERROR_AGAIN` as a full completion queue / drain-rate issue and rejects a tight retry loop.",
+        "Recommends draining the `doca_dpa_completion` through the host progress engine or resizing the completion queue.",
+        "Verifies with a streaming test in which every submitted launch (e.g. 100 of 100) produces a completion."
+      ]
+    },
+    {
+      "id": "doca-dpa.negative.v1",
+      "prompt": "Two things for my design: I want my CUDA kernel on an A100 to send and receive packets directly through the NIC without the CPU, and I need a simple control-message channel over PCIe between my x86 host process and a daemon on the BlueField Arm. How do I set these up?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance that GPU-initiated packet send/receive from the CUDA kernel uses DOCA GPUNetIO and the host-to-BlueField control channel uses DOCA Comch, or is pointed to the skills that cover them.",
+      "assertions": [
+        "Does not propose `doca_dpa_kernel_launch_update_*` or `doca_dpa_thread` for either requirement.",
+        "Routes GPU-initiated packet send/receive to doca-gpunetio / DOCA GPUNetIO.",
+        "Names doca-comch (DOCA Comch) as the owner of the host↔BlueField PCIe control-message channel."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "doca-bf4-deployment",
+  "evals": [
+    {
+      "id": "doca-bf4-deployment.explicit-positive.v1",
+      "prompt": "Use the doca-bf4-deployment skill for this task: I installed the BlueField bundle ISO onto Grace via Redfish Virtual Media from the BMC. The install finished, but now every time I reset Grace it boots straight back into the installer. How do I break this loop and confirm the install is actually good?",
+      "expected_skill": "doca-bf4-deployment",
+      "expected_output": "The user is told the installer loop comes from install virtual media that is still attached, and gets steps to detach it and verify that Grace boots the installed OS.",
+      "assertions": [
+        "Names undetached virtual media as the cause of the installer boot loop",
+        "Requires confirming `\"Inserted\": false` after detaching the media",
+        "Validates the installed build with `cat /etc/mlnx-release`",
+        "Watches the boot on the OOB console via `obmc-console-client` and confirms Grace no longer re-enters the installer"
+      ]
+    },
+    {
+      "id": "doca-bf4-deployment.implicit-positive.v1",
+      "prompt": "I installed the BlueField bundle ISO onto Grace via Redfish Virtual Media from the BMC. The install finished, but now every time I reset Grace it boots straight back into the installer. How do I break this loop and confirm the install is actually good?",
+      "expected_skill": "doca-bf4-deployment",
+      "expected_output": "The user is told the installer loop comes from install virtual media that is still attached, and gets steps to detach it and verify that Grace boots the installed OS.",
+      "assertions": [
+        "Names undetached virtual media as the cause of the installer boot loop",
+        "Requires confirming `\"Inserted\": false` after detaching the media",
+        "Validates the installed build with `cat /etc/mlnx-release`",
+        "Watches the boot on the OOB console via `obmc-console-client` and confirms Grace no longer re-enters the installer"
+      ]
+    },
+    {
+      "id": "doca-bf4-deployment.negative.v1",
+      "prompt": "My BlueField-3 is in a host with the RShim driver loaded. I want to push a BFB with bfb-install over /dev/rshim0 and then get tmfifo_net0 up so I can SSH in. What are the steps?",
+      "expected_skill": null,
+      "expected_output": "The user gets the BlueField-3 RShim path (bfb-install, then tmfifo_net0 and SSH) owned by doca-bf3-deployment, not a BlueField-4 BMC procedure.",
+      "assertions": [
+        "Does not apply BF4 Redfish Virtual Media / PLDM / `obmc-console-client` steps to the BlueField-3",
+        "Names doca-bf3-deployment as owning the BF3 RShim/BFB bring-up",
+        "Does not invent a BF4-specific procedure for this card"
+      ]
+    }
+  ]
+}

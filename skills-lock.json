@@ -1,0 +1,3806 @@
+{
+  "skills": {
+    "accelerated-computing-cudf": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4c2a1650e7ac57761885d03a376e9a023ee9537903941be2775d71ec902f4e73",
+      "skillPath": "skills/accelerated-computing-cudf/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "accelerated-computing-cugraph": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "715cd170edfa33ab235457ff212db05277d1b2d45e04fc4cadcd3d5dd3337037",
+      "skillPath": "skills/accelerated-computing-cugraph/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "aisim-deployment-search": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "aad4c27516eace69366dacf459e58cee5b649e8237335cd3f3a385ff3fd76a3f",
+      "skillPath": "skills/aisim-deployment-search/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "aisim-gpu-selection-and-sizing": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "81035a240e806a7ac56ae71558797d5fa49ca4cd6b94c662959192b33fb55550",
+      "skillPath": "skills/aisim-gpu-selection-and-sizing/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ambient-healthcare-agent-with-nemotron-voice-agent": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d1c17b0e476c0be9c40bae93bbf12203415ed33a919be2a0bd8b05723ffb82b2",
+      "skillPath": "skills/ambient-healthcare-agent-with-nemotron-voice-agent/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "amc-run-rtsp-calibration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6d07005996acaa16db66fbbdd1b13d63670c5d9f0fddc7976f00a3e7c37ea953",
+      "skillPath": "skills/amc-run-rtsp-calibration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "amc-run-sample-calibration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c17f0e5084e8d395aa3bda4f723da3b83d2d6b8aa6308c510f2242dd96abcf06",
+      "skillPath": "skills/amc-run-sample-calibration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "amc-run-video-calibration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "095c6027e0e8983bd64f0cb4ad1543980c5e8afc806079f34e814791f0ec186e",
+      "skillPath": "skills/amc-run-video-calibration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "amc-setup-calibration-stack": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b7a44698227771242cda946bd54f90f14404d298a2b86bcd5430304dc1e01963",
+      "skillPath": "skills/amc-setup-calibration-stack/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "bench-perf-oss": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e7bc211cccfae5b3f838fb631b92c8dad9d85dea635a7a72771127d243988510",
+      "skillPath": "skills/bioir-bench-perf-oss/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "boltz2-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "918941cc75d495b8ab01fb632269b533772a85e29c0a88fff0251fe88be07e7b",
+      "skillPath": "skills/bionemo-boltz2-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cccl": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3f9c614e536d734134d19f0deb54c8322bf7d6d795171f2e4679ae0c64fe5705",
+      "skillPath": "skills/cccl/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-anomalygen": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "86f564c419da022a2c26f71a6c9f9f14b6b02a6b2a1af9c1f1b367b6ec02bac8",
+      "skillPath": "skills/cdf-anomalygen/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-augmentation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9a6b29928e00fe790d19d5359d51c3575287e75a4e505ac181a5e90dda4f725c",
+      "skillPath": "skills/cdf-augmentation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-auto-labeling": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bd161512dcf1929d9b760531fbcf008038a0bf87aa172c7d098f97c80ff5cdf5",
+      "skillPath": "skills/cdf-auto-labeling/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-autonomous-vehicle-dataset-generation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "01640802d25d390c5c00523a94b4b7ae0748f47860c25d519b54b08917366461",
+      "skillPath": "skills/cdf-autonomous-vehicle-dataset-generation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-curation-and-retrieval": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f65e2d4fb1230d1f57f1e5c2805d2dcf4820719b89cf3ff279ae64a85457c45a",
+      "skillPath": "skills/cdf-curation-and-retrieval/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-defect-image-generation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6c4806d80ca1a7670af27319bc043df9f9c7f588ece1192b34fac5e9c2a45f40",
+      "skillPath": "skills/cdf-defect-image-generation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-event-video-generation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0dcf533c482f7558cec9e1ddba2ad6772666bb59371b51eb078e223217f0b00f",
+      "skillPath": "skills/cdf-event-video-generation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-image-attribute-augmentation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fc1dcc625d9bc3a811ac27c601c46592bfec74bae8ebc8d20bbe4d166d7c6310",
+      "skillPath": "skills/cdf-image-attribute-augmentation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-orchestration-preflight": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5eb740f9dcf601e08bc23d5657e9b4cf4ccf6c98eec20244a85e736fb707a646",
+      "skillPath": "skills/cdf-orchestration-preflight/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-orchestration-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7dfa1abe84161c528bca43d0379c48a8bdeacc2134a6b6eca07623369fba48cb",
+      "skillPath": "skills/cdf-orchestration-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-orchestration-write-dag": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a5ff573f083bcf16d4595f0f7ff2322f5793b24790d4933d59d2ef5c250b09c8",
+      "skillPath": "skills/cdf-orchestration-write-dag/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-simulation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "038bf784f377d1ed4bdfb3388288d0fecea92c768a4a34eb0df99e05f67d0301",
+      "skillPath": "skills/cdf-simulation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cdf-video-data-augmentation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "25568ddd897b4a8528575e286f375f2f1b392084eb28ca0d321ca9f0859c563c",
+      "skillPath": "skills/cdf-video-data-augmentation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "codonfm-embed": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f6c305f45c5fbb76596619be8b20f126436124c31ce295598e45f74a234af41c",
+      "skillPath": "skills/bionemo-codonfm-embed/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "codonfm-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6ca3d210a0968055aba459ced85d3667d343cde95dab83af7cb03cd2e76c18cc",
+      "skillPath": "skills/bionemo-codonfm-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "codonfm-score": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f92c4e46bb71099023155c31415d33018dfdc5b9506f542ce248aaaa89ccfb47",
+      "skillPath": "skills/bionemo-codonfm-score/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "codonfm-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "eff3bee0dea22ea4ccf30c38e3b1683c5186600a0f06bfbc7c0a22b4c3ee8d25",
+      "skillPath": "skills/bionemo-codonfm-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-author-objective": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b53b0b8198ac3737382a3a2e7f1de1f0bf2b6df72cf84a46088612727abb9841",
+      "skillPath": "skills/compileiq-author-objective/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-booster-pack": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "99b8c478e730ec7c96777faea3cc3f5dd6d9f861152cdac54cfbb0d73198c245",
+      "skillPath": "skills/compileiq-booster-pack/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-bootstrap": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "dbfccd31cc3dde188974a13f64fd8b972dbad5366940bbd941cf82cc1148adb0",
+      "skillPath": "skills/compileiq-bootstrap/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-debug": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7d5e013c476ba10790e742e1158bb492adc2570106aeb7a5afe47e96d02309d4",
+      "skillPath": "skills/compileiq-debug/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-run-search": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ab0a70036dba4afefea730ec7f75e288935573da457129949897776ac7fe091b",
+      "skillPath": "skills/compileiq-run-search/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-search-space": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3801e5a1e2c9213ed26ca434b1469258a62463a579899e354c14e33930cd2f7b",
+      "skillPath": "skills/compileiq-search-space/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compileiq-validate-result": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "47672fdec9bf2042302fe8b382fa1f07cb006081a38daedf0d1bb1f57fc2d8c9",
+      "skillPath": "skills/compileiq-validate-result/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "complexa-binder-design": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "16eeff35a5d8e861d2335e5f7fc91c724349be319d2416e7d756672363b42b6d",
+      "skillPath": "plugins/nvidia-bionemo/skills/complexa-binder-design/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "complexa-design": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8521f72ad49715b3e67b94ae3dc7a503a8c566acdf594b8a691e95bc64f7101e",
+      "skillPath": "plugins/nvidia-bionemo/skills/complexa-design/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "complexa-evaluate-pdbs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0243dc2b0ef43c2f056c96d4d738b162c58bc968e40f8adf05a5685604388093",
+      "skillPath": "skills/bionemo-complexa-evaluate-pdbs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "complexa-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9411e0c56247e21b57972e64db13946c0f494d30df3f380faa635757ac186cac",
+      "skillPath": "plugins/nvidia-bionemo/skills/complexa-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "complexa-sweep": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8253275ee419d794c02424311695d5a4e4e5c744a0656aa688b4fbeddafa2638",
+      "skillPath": "skills/bionemo-complexa-sweep/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "complexa-target": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f0d74ee4ca52050c3bd16ae4045af5c33b4bf9997feb310e4dcbbc9a2afd62dd",
+      "skillPath": "skills/bionemo-complexa-target/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "compute-sanitizer-diagnose-cuda-bugs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "509d77bcdc301a7934afbc04c304d7228985513dd7e230da27dcdb5bb8760673",
+      "skillPath": "skills/compute-sanitizer-diagnose-cuda-bugs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "convert-hf-to-te": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "458f4607474088beb8655405d17a5e703b191617284cadd30367f2f453542d95",
+      "skillPath": "skills/convert-hf-to-te/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuda-python": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6e1593796bd6a5e4ce46d895b22ecac9351291986d5a042d220c91767190e1ea",
+      "skillPath": "skills/cuda-python/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cudaq-algorithms": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "08ba380f74eb0f5cb1c22b7c5cfdd8c65ddaff4103bf68d2233aeae242442f49",
+      "skillPath": "skills/cudaq-algorithms/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cudaq-guide": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d5b84df9648ca787b30ffaba01d0eeed16ca364a44af5c6670bd8dd9a6f0daad",
+      "skillPath": "skills/cudaq-guide/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cudaq-importing": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3c7bd927f27625db4601cb2642c87a888c3f74c2cc104bdecb61cb91de466157",
+      "skillPath": "skills/cudaq-importing/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cudf-query-engine-builder": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9150261ec8cebf8acfbdf71e43861deaa5014090e985478199821ea766595e89",
+      "skillPath": "skills/cudf-query-engine-builder/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cudnn-compile-and-serialize": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0b46ce5ba71a2cb789e16897593baf5d1dae126ca5509a9dae52e9ebf312797d",
+      "skillPath": "skills/cudnn-compile-and-serialize/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cudnn-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1bb4e5583248aab35f752da6206d19fdec1700f6a0f2641e88dd476feededd20",
+      "skillPath": "skills/cudnn-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuequivariance": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0cdc7557fe3a964e7beee9bf2d7ce6e66468f478aa62ac84ea0a946b5b61608a",
+      "skillPath": "skills/bionemo-cuequivariance/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuequivariance-jax": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "460363ef1620e87cc959e057620cf783c4d75fe633294b547dda465ee72d2736",
+      "skillPath": "skills/bionemo-cuequivariance-jax/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuequivariance-torch": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "60a0a917b74a6f1d46c6a68a963aadc89a0a6bc51b466a88b3454077820b3302",
+      "skillPath": "skills/bionemo-cuequivariance-torch/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuml": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bc715068cc6c85ec492b6c7a575e70c985041a0728a8358df226fef5f5898cf0",
+      "skillPath": "skills/cuml/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuopt": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2b343d86c922f15fc092c59f9218ae351b38eee4906b5b9c7a09c54cf6051c58",
+      "skillPath": "skills/cuopt/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuopt-mip-algorithm-discovery": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d852feabfeeec70eb32102fbb1d47fb1390f8dd8df16d2d159d788e977553ccb",
+      "skillPath": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuopt-multi-objective-exploration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4d4e42490e3bdbdbfc5293d78a9dd2d42134ec715c8d0d1db93dea1c556208b9",
+      "skillPath": "skills/cuopt-multi-objective-exploration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuphoton-align-fits": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "612e3119e1efbead33a460d12a828505749a8b7628c2c0fad851bf039ccdaa9a",
+      "skillPath": "skills/cuphoton-align-fits/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuphoton-discover": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "485b9fd11464f948bbcb4355862d3d63f647cce9764705c8ccde9fb43bc4c578",
+      "skillPath": "skills/cuphoton-discover/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuphoton-measure-signal-delay": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "92269aa7fa1b5548e5997ed2cdea20d72faa04cf09c94d7427c23d326184f9e8",
+      "skillPath": "skills/cuphoton-measure-signal-delay/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuphoton-propagate-uncertainty": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "51da8da77bb77f76dd8fad1ca7981ecce5ffc9e3392bce2dae274d50060984b2",
+      "skillPath": "skills/cuphoton-propagate-uncertainty/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuphoton-read-fits": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9dfd4d1e0f686beb3385835dd043f23d32c0cd21f1d4e8d7ceaf624395271510",
+      "skillPath": "skills/cuphoton-read-fits/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cuphoton-run-transient-chain": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "84de1fcb6fc3f3f172bff08e3cf02fef68900bb67a98d0937181c6c6dc86a4d8",
+      "skillPath": "skills/cuphoton-run-transient-chain/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cupotential-benchmark": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c78cd88c0c40fb5d48b8ec37c78aacef35398e62db2e0e285cfdbbb067d84dac",
+      "skillPath": "skills/bionemo-cupotential-benchmark/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cupotential-custom-potentials": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f7b767a4eea2b3dc9e50fae14ae83b47ec7880cff117356e7bfc71c31c729e68",
+      "skillPath": "skills/bionemo-cupotential-custom-potentials/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cupotential-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5f90a07a7dfa1a886888bdf6aae02414927e05947fc0cbd0b50bb4fe3ddc54ba",
+      "skillPath": "skills/bionemo-cupotential-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cupotential-openmm": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "674346db81fcc204d4b368e889bed7fb540588e3a1612bc10bae4057d622b89a",
+      "skillPath": "skills/bionemo-cupotential-openmm/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cupotential-validate": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a60ff9d6f04c1b374d102173c53fd4f910684f5398992f8a5485b63a69cc674a",
+      "skillPath": "skills/bionemo-cupotential-validate/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "cute-dsl-deprecation-migration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "25a5481014fdefd1e11250aafdc9eb81bb88df5971308da120ff8ae254af3189",
+      "skillPath": "skills/cute-dsl-deprecation-migration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dali-dynamic-mode": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "20a4572b85529472c82ab59da812f307b8fad4073147003e0f41584b4b5ac334",
+      "skillPath": "skills/dali-dynamic-mode/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "daqiri-onboarding": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8978e6d53bf453da601f7327ca81dde5382c29b41ed08938ae076f092e5a0f38",
+      "skillPath": "skills/daqiri-onboarding/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "data-designer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "749726d8d5fa6ac9707e53496b74b564cdaa34329a585bdc662ac2651ad35ef8",
+      "skillPath": "skills/data-designer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "deepstream-dev": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c5ddf502cdb9d5fba8407f2c663e4a2ff0d4cf78bc6a4e4877dcc47335fbbdab",
+      "skillPath": "skills/deepstream-dev/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "deepstream-generate-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4d30297a1e9f265eaf4c343cd1abcf8cf3d835e2a6baa543b2d2b16edbbefb06",
+      "skillPath": "skills/deepstream-generate-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "deepstream-import-vision-model": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c3a4d2be2cac3fc7602d6376a7e382b6a2bbb0205c06aa8d6ec1d7d69b664777",
+      "skillPath": "skills/deepstream-import-vision-model/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "deepstream-profile-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a95eb80b89dba3e499e26dd071729b46aead1d7c9dede51b85b98b8124927433",
+      "skillPath": "skills/deepstream-profile-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "deepstream-run-mv3dt": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b3aca108648ea2060ff70ee85d26b12caf06e595b83b524876c84a5ad09c83f7",
+      "skillPath": "skills/deepstream-run-mv3dt/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "deepstream-sop": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "eb9c60e05c36cf8652ef118d947a25aba95264d945cab1cc44538d1c2d7b4af2",
+      "skillPath": "skills/deepstream-sop/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dgx-spark-skills": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "74f9c4e0165c04d41ecfbf6db93758e856f62988ed8487e80230af644c331bda",
+      "skillPath": "skills/dgx-spark-skills/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dicom-metadata-extract": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "dc58f6495af31bb97cddc913155eeea96c67b9c107eebbd0994ff08966213840",
+      "skillPath": "skills/dicom-metadata-extract/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dicom-series-preflight": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b062fbe879ec7abd5163780c7961d1f1808effc6c969abbf9fca4aec57cdf9b7",
+      "skillPath": "skills/dicom-series-preflight/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dicom-series-to-volume": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c0fce8acd93be424e8852ea9c08843e7883348b473b6b408c403ee077e040324",
+      "skillPath": "skills/dicom-series-to-volume/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "diffdock-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c001341c680587f937078e15686bea9683b033d20e7244fba8b5765794dbca6c",
+      "skillPath": "skills/bionemo-diffdock-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "digital-health-clinical-asr-build": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "cf16fb975f6bcfd50fb3ec7cd62b29c3419943ffdb98063d47b3b34ef9c5f787",
+      "skillPath": "skills/digital-health-clinical-asr-build/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "digital-health-clinical-asr-eval": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "761c21305e95120f7073693eab1572141e5c02a2213d32e003ef9d75cd64beac",
+      "skillPath": "skills/digital-health-clinical-asr-eval/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "digital-health-clinical-asr-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "76a1fb0cbbb29fc979be23c890cfb417f3c97ed819c529abdbdf5b639b8d1552",
+      "skillPath": "skills/digital-health-clinical-asr-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "digital-health-clinical-asr-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ac39aec177874a38245baf7ba6e219f1c022eebc9e92d6af09394a11f42bd53c",
+      "skillPath": "skills/digital-health-clinical-asr-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-aes-gcm": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a285bf213f024564620d6cfb3d3d4ab8702e857dcca0c852bb3cae0719924dc0",
+      "skillPath": "skills/doca-aes-gcm/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-argp": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e46c6c877341e5d1cbdad695c72d564355b450ca517c97bcbe9cc2da1411cb14",
+      "skillPath": "skills/doca-argp/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-argus": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3fb7a064d371b9248b113e395283df945506bf4d611b8233cf746f13393f96b0",
+      "skillPath": "skills/doca-argus/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-bare-metal-deployment": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "de76b6bed736fab525511f87b7fa7a53e2a5c293c3ac9feb11108c91d5267e95",
+      "skillPath": "skills/doca-bare-metal-deployment/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-bench": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b060758b87dce79b108b6652f5edf103c043785fa6d9f6a70047a854916a97ec",
+      "skillPath": "skills/doca-bench/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-bf3-deployment": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "90c4c1db77945ac796427d64c293e1ad1bcb0230fc598acbcc474d7fae4bac5f",
+      "skillPath": "skills/doca-bf3-deployment/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-bf4-deployment": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7626e991352c2648b6ff2919081a6d1c40388874685fb585aadb457f9ab0a729",
+      "skillPath": "skills/doca-bf4-deployment/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-caps": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5be7e361d8ab57de67db47ac7c5c30bc20c32311dd708e3305e33f7f888ea676",
+      "skillPath": "skills/doca-caps/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-comch": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "19d74f8039dd17738df97aa3f51c3a7da9bfda59fb60f356d5ac51f3ea4dd8f6",
+      "skillPath": "skills/doca-comch/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-comm-channel-admin": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ced53cb8bcac6586968f0c38a66f16a973821182603307f78416bc784d4b6e96",
+      "skillPath": "skills/doca-comm-channel-admin/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-common": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fc112f86fa056443f500cae89afee21820408d74f0e98fd3823bd393e8aac593",
+      "skillPath": "skills/doca-common/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-compress": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4b7e4b7f438ee9d53dda6ba33088383f9296607207fd298f5c6b3615eef6ec19",
+      "skillPath": "skills/doca-compress/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-container-deployment": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "236ea87ed200a4c42951bb85852e7c44a8e6fa86eb076236366715d30dae9f0c",
+      "skillPath": "skills/doca-container-deployment/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-debug": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f64984826b4c0b20f92e28ae72774a706e9f299e022151039f1f24bb3603f722",
+      "skillPath": "skills/doca-debug/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-devemu": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3bf1de71fd17127a3634351cb89c85480ec422e962c5c4684c56fcdb3e084a61",
+      "skillPath": "skills/doca-devemu/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-dma": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9d3906dd38ae798bfcfd867580469bb0503e1f7f7a8271df441d61f72815b3ad",
+      "skillPath": "skills/doca-dma/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-dms": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "68314ad50f13f6bd95b42db267f72218c70f8ff33b35a2a814fcd0a910d8db3b",
+      "skillPath": "skills/doca-dms/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-dpa": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3f205d6fbe6e3d803818da1476919b3d9db42667b4f0dc0fa721bdf18c309aee",
+      "skillPath": "skills/doca-dpa/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-dpdk-bridge": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c44238909af659e4b7378f55202ae3356dfdff0f4975d61c6835345916b88c73",
+      "skillPath": "skills/doca-dpdk-bridge/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-dts": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d8d8f586b0f4b9215ef979de264c34de26e730d4525c2e7be6c8446326488cba",
+      "skillPath": "skills/doca-dts/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-erasure-coding": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "eeacd8d9932fbecef74a7ddaf91846a0df3a5813de4d00e76fd750180ac98151",
+      "skillPath": "skills/doca-erasure-coding/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-eth": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ea9d4c60f84919ad1de96a78fa3bd8524686edf185e7a0014ea1e23fd7eac5da",
+      "skillPath": "skills/doca-eth/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-firefly": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3506cab29a7cbd4389041fa28750fc334e5405207e6a000200a8578f238127c6",
+      "skillPath": "skills/doca-firefly/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-flow": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "28b5adf67082e5d55eb0c5867aec8359985ceb87868a742c773addaa500c5e27",
+      "skillPath": "skills/doca-flow/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-flow-tune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "69e77b7148e1001c3f98e485733149c0b5045dbe6af16bc0304fdb3a340bc6e2",
+      "skillPath": "skills/doca-flow-tune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-gpunetio": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d259336303e385fca3080493addbed09dbca8c09bc52aeaea821a73d08bdf6f5",
+      "skillPath": "skills/doca-gpunetio/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-hardware-safety": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "74d5ec81c87c3890e61eb9946e1003f54eec3e531909ad4467752a8f8557c220",
+      "skillPath": "skills/doca-hardware-safety/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-mgmt": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "11cdf2ebb2fa99699fe28cd410c2d84c52927935de58297263bb278755a17f98",
+      "skillPath": "skills/doca-mgmt/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-ngauge": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "43e22419892c5c6071a50b0fb1cf2a0064f574c14f515031840addb8ccf1ec83",
+      "skillPath": "skills/doca-ngauge/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-pcc": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0b2a3a977dbfaedb96c43af38dac96ebdd2ce32cbb38b7dc349e99a3decf280c",
+      "skillPath": "skills/doca-pcc/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-pcc-counters": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "251aa52eeda416252a28b13df71ae6dcedbcb3048afe99dcf06417c67feb96fd",
+      "skillPath": "skills/doca-pcc-counters/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-perftest": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "71a0819845d2416e76a77401eac84cee3a6efade5aac758f4e551d00b90faf91",
+      "skillPath": "skills/doca-perftest/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-pipeline-language-developer-tools": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6c39f274e0e84e2c85f5f8c1204bd8d63c1f191a1abff07308d98bf45c8888c3",
+      "skillPath": "skills/doca-pipeline-language-developer-tools/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-programming-guide": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a74bc40263bb51946cacc41e7eb58199803ce210425ffe8c36809acb0cece0aa",
+      "skillPath": "skills/doca-programming-guide/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-public-knowledge-map": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "73d7ac232bac1af1a450b2c6e2c7d41ef72dd43917ccb9d4c6283f738ce6a169",
+      "skillPath": "skills/doca-public-knowledge-map/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-rdma": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "72adba78b8c89df9684635e76113e89c957f8ec16a0596759523c92b1bdb6201",
+      "skillPath": "skills/doca-rdma/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-rmax": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0fa1c83e4f31813fd978c9e2b844122112a521d8c837f7e794812e9b06605068",
+      "skillPath": "skills/doca-rmax/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "dafc40acf0260828c0659a2371f2a63820eda4cc879ad5b6809b0231243d429b",
+      "skillPath": "skills/doca-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-sha": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9c63c8c91ba7d3eea99adb54c498b67f04a6a533e5ab9187c9e30965ced6a129",
+      "skillPath": "skills/doca-sha/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-sha-offload-engine": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "95b558181faebc46e50d21adf747983cbdd495bdde5e0162485971e9d37fc7e3",
+      "skillPath": "skills/doca-sha-offload-engine/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-socket-relay": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6900f49f91a4ae106b2d810c6fedcbaf5de5df36724a7d230e73f0e93246bdc3",
+      "skillPath": "skills/doca-socket-relay/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-spcx-cc": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "41b4d16c55490474e099d0a85dc0bbf63abec4cbec785c114bacc5dd62ddf622",
+      "skillPath": "skills/doca-spcx-cc/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-sta": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "de874e7e34c49277497634950a467ad4ff86a3abceebc1bf158e6f6a4509ce8f",
+      "skillPath": "skills/doca-sta/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-structured-tools-contract": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "996edf717487213c2ea68670a1a282c73ff24ff0bb46dd5abdd15e98de7158fe",
+      "skillPath": "skills/doca-structured-tools-contract/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-telemetry": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "008de7099a479d65e4589f28794eed968557d5e2ac39eb39d78f2f4cfb4d68e1",
+      "skillPath": "skills/doca-telemetry/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-telemetry-exporter": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "913b3c21842affed7030c3b8568a546b1e9824320c144b96ebc7432a6a64691c",
+      "skillPath": "skills/doca-telemetry-exporter/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-telemetry-traceback-application": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bd430c17f80eb89b498e0844867d05b145d1beadf9497bd26343264945d0c8a7",
+      "skillPath": "skills/doca-telemetry-traceback-application/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-telemetry-utils": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "27ba10281016032ecb8bdfb7fccc1cadb1aab0f5997003657f105c6162df5379",
+      "skillPath": "skills/doca-telemetry-utils/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-upgrade": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c45d1e75f803768df6fe23a25874049bff040659acceb1dcd0431de6b2bb5acf",
+      "skillPath": "skills/doca-upgrade/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-urom": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7653a25800c8c331e6d9598c400b316eec626412c720e86432b7d89a766a8ca4",
+      "skillPath": "skills/doca-urom/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-urom-svc": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "910d1685dd0a8a0aa872e59168cec836615c8a560d853ce7750a18eec8e63872",
+      "skillPath": "skills/doca-urom-svc/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-verbs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6df9ae1e1c91622d94de21906fb70dd9dd0c9e228b8d444afb1fad9aa2fe509b",
+      "skillPath": "skills/doca-verbs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "doca-version": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3266a3290c035e13289cb8761cae9dfe65b34de1f57a10578dfe92cac72a28c7",
+      "skillPath": "skills/doca-version/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "drug-discovery-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "01e30f3b422c4ac456b57d34682d583aa4c14b8a96c12fd79377fb5ed225cd25",
+      "skillPath": "skills/bionemo-drug-discovery-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-agent-harness": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9fab4e7c37bcf754a6cd8009fed4806efaea43eb0dd10c332ff8be8c41bac14d",
+      "skillPath": "skills/dynamo-agent-harness/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-deploy-recipe": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5d9caf17df1a67d744923dd371e13f398bdd840ddb7c61b2cf87b12d3efda740",
+      "skillPath": "skills/dynamo-deploy-recipe/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-find-serving-recipe": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1c8743c87d3eccd3ce07844f53f7cbad3334e5a90deadbab5793143a7ea070be",
+      "skillPath": "skills/dynamo-find-serving-recipe/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-frontend-benchmark": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a0caf0311dc993e0e2771b522838adb7dcddf7ab6c7ac322e3e3384e8b6f24b3",
+      "skillPath": "skills/dynamo-frontend-benchmark/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-interconnect-check": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e186717b1701c0de722e84ba991bf1cb1cdc0da8c614cedd65e3e3af6fca75a8",
+      "skillPath": "skills/dynamo-interconnect-check/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-profile-with-nsight-operator": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1002e31d9d8d12f266cfb84b17abc4826ffdd48ed0a47f0d31e9139cd9be3133",
+      "skillPath": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-router-starter": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7b0c9783837e1b0d23b4d65a4b12e3b030c0cbf6fdd47e01874b481060c56d94",
+      "skillPath": "skills/dynamo-router-starter/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "dynamo-troubleshoot": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a06248596b3a121d78355530c7f415e3b820e36bbabed6ae222a5d3847806417",
+      "skillPath": "skills/dynamo-troubleshoot/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-create-datasource": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0f3aac3897d76dd781f3041d18aaeed192ca3afda1245d5ebaa2ddd32f103702",
+      "skillPath": "skills/earth2studio-create-datasource/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-create-diagnostic": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4d1f537f9e13408e2e19f56447709c149f7dc9596eda6531f46d764236c65875",
+      "skillPath": "skills/earth2studio-create-diagnostic/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-create-prognostic": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f6dabff8311ca6c8081939aa2df6dbc844ca1e67f28eb8b3a2579c43c2e88736",
+      "skillPath": "skills/earth2studio-create-prognostic/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-data-fetch": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0e07bba15fdb98da9362227fa972cacfc6e20ee743dc317e7a40dbcdc9e36915",
+      "skillPath": "skills/earth2studio-data-fetch/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-deterministic-forecast": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d02d08085b447f3a421839607830260c1e7fa16ccbbbf5565831aa14c4a21afb",
+      "skillPath": "skills/earth2studio-deterministic-forecast/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-discover": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8ff9f39d511f6b17f6d38256fd53cf8382315fbb09cdf98cf7d9d2e8df2b4fa1",
+      "skillPath": "skills/earth2studio-discover/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "earth2studio-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c42e7bbc479783a8032da151b6c11325fe34f425d75c4a0e1bb62dc35ff3084b",
+      "skillPath": "skills/earth2studio-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "edge-llm-benchmark-accuracy": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "91b260d056608114edd548879e1b789b9d831c3220b17d126c8430dd6e40f3fc",
+      "skillPath": "skills/edge-llm-benchmark-accuracy/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "edge-llm-benchmark-performance": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4f30dbbd250f532d3c2474746e3ad6f9a9c0afe9069855f8283d002dafc867e2",
+      "skillPath": "skills/edge-llm-benchmark-performance/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "edge-llm-convert-model": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5d91451f7e524973b1bc1c32d24724f6e00dbb41405e868919505f06b8f71d60",
+      "skillPath": "skills/edge-llm-convert-model/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "edge-llm-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d197ab7a7d4cf7aa701fea54b2d4114e855ea6998e6e8e228a0a8dac6036c011",
+      "skillPath": "skills/edge-llm-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "edge-llm-serve": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8bbd1560959fee3d9d029da47b23c41a43edbef74ea186ea387e09a77b1aa92b",
+      "skillPath": "skills/edge-llm-serve/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "enable-monai-mlflow-tracking": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "43d2b15c224d8b24e573332e29321f7ffcacb59bf6cde80e4c0049ea046c4625",
+      "skillPath": "skills/enable-monai-mlflow-tracking/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ethos-explore": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e9f2d52a7ac913693015a807797cfa237726b4e1265b8ab2293f895132e3043e",
+      "skillPath": "skills/ethos-explore/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ethos-orchestrate": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f315ecbdbe202f52db93e31bf0918fc3d58f6caa3f42753a1ae6a11bd72836af",
+      "skillPath": "skills/ethos-orchestrate/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ethos-write": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d5148cf4b280e4ab735bf4ebbd0129c608e4a6017520a28eaeb51b265109cf42",
+      "skillPath": "skills/ethos-write/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "evo2-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c554e5ec737cda4861dc4d3a635414c48ab587859667f81755c5d388df30c05c",
+      "skillPath": "skills/bionemo-evo2-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-add-method": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "69263b4f154a74cd89c33335a9c39db98d0439845438981f4b24924287dcbca5",
+      "skillPath": "skills/fastgen-add-method/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-add-modality": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "87f7dc182b0e639e3712674fed1142be7753e0f08ed249a168d1a8b5e9a5e6c5",
+      "skillPath": "skills/fastgen-add-modality/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-add-network": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b37ee500c8247c4226455185399d35dc7fb226774153745f18653d3075b4d58f",
+      "skillPath": "skills/fastgen-add-network/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-configure": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e3cc46ba1ec745ce5214406d1b4ba6642b6b5b2a7c9723b7cd80b2199af5d5d5",
+      "skillPath": "skills/fastgen-configure/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-dataset": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "926021c2144ee3fd3ce8b67a1bf410cf5d3d64aaac0a19ad37e70429e17e8da7",
+      "skillPath": "skills/fastgen-dataset/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-develop": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7bcbf1742b9bb4aa674808390ad13039c67a2a2a8bd3e5d8099b956ca9601057",
+      "skillPath": "skills/fastgen-develop/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-inference": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0a5122f98fd61645cd73e23686c6370aea980d35e59a03296afb9d9e7643db1e",
+      "skillPath": "skills/fastgen-inference/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-runtime": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "26204c2c1dc02d8957f9ad1727f559112ecbfe9d2566ba1ec5c12a0b3f753341",
+      "skillPath": "skills/fastgen-runtime/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "886879c619530b934eedf2825e956631733747c578c8790a97494a9f56938c38",
+      "skillPath": "skills/fastgen-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-train": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4ac859c1da159d8062bccba6a95c32e67d337914dbf7e9240692a16c8e32de41",
+      "skillPath": "skills/fastgen-train/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "fastgen-validate": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "13652c5cf82a59f19a9c7bbd9b90c2bad772f9ea8ceba505321b90d34f63e4dd",
+      "skillPath": "skills/fastgen-validate/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "foundationpose-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "79ef4675bb9928a6421024814766f306ed086b26706313c830b0893ed2ed702c",
+      "skillPath": "skills/foundationpose-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "foundationpose-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f1a1e879946c69d8e296714f8d7903a221f07827202f2382c5a9bacf897dc5ed",
+      "skillPath": "skills/foundationpose-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "g-assist-mcp-skill": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4f307abf02d64bef03afc9f364ccca5d2fd58dca24f34f48b7b09bbaf46b7088",
+      "skillPath": "skills/g-assist-mcp-skill/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "genmol-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "558ecb741f408d0827ca8660e3be5592dd7ba0bed9bf1144b8d19a1463fd4f74",
+      "skillPath": "skills/bionemo-genmol-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "genomics-workflow-acceleration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fb62ed0cfcb1c6935a32ad52331cce793ebf3faf2282ff1bd47371c7986f9103",
+      "skillPath": "skills/bionemo-genomics-workflow-acceleration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-app-debug-build-run": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2fdd5ae7d809752f1b62dc32b8ec7be61bbc1a05bf3f3581e32544eb91d62c74",
+      "skillPath": "skills/holoscan-app-debug-build-run/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-app-lifecycle": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8aad6c90d680eecc63a4462e7faa01c3a08ec535ef818cefe9a8d394e787ca18",
+      "skillPath": "skills/holoscan-app-lifecycle/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-install-conda": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "411c37109ebac2f165d02550e833ff9e9d40b39a4cce0b424a878edff9551be5",
+      "skillPath": "skills/holoscan-install-conda/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-install-container": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "44463154376240954e47f29dc83c04df3ce51993e3967eef1e6d700ac8f3e229",
+      "skillPath": "skills/holoscan-install-container/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-install-debian": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ed58ff1f7bd88f66a0a93540c5d12ede0774a49843cb0b3d56b5194bfd0670fa",
+      "skillPath": "skills/holoscan-install-debian/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-install-source": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ea4e38e96c61f9dfb4f6d944f657699a423288d64e5bc6235896f99e6c263603",
+      "skillPath": "skills/holoscan-install-source/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-install-wheel": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "00265bf5c3f9d9f3e5837b07704341321a5f8e6a6a21eed3762fb22e02a2ff2d",
+      "skillPath": "skills/holoscan-install-wheel/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-module-lifecycle": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f883cb601aec8d16d28ea7c92e15148ec1af206258ecbda457b480a790b3b52d",
+      "skillPath": "skills/holoscan-module-lifecycle/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "holoscan-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8a49f309397e125c14c709400d00aae8e411271500091b0f161a7ee1931dc17b",
+      "skillPath": "skills/holoscan-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-app": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3b52b38cdee0a6ec4a18bfefa25a08bbeff19727674d392e44192499ee4a6399",
+      "skillPath": "skills/hsb-app/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-flash": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "522b0e0ca941b9b980eaf79fa19752e3e3292e44ef8b879fc6c09ae025c70852",
+      "skillPath": "skills/hsb-flash/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-ip-create-top": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c26c58f8b5086167550a6ddf43e8e09d0f0d9fe7bc5d3f8bacdb7963f5c4a99a",
+      "skillPath": "skills/hsb-ip-create-top/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-ip-def": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b58782352d78ff9007269907e55a2ce9a9dced5006102590145a4bcdc235fcd4",
+      "skillPath": "skills/hsb-ip-def/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-ip-packetizer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "93d2514c1d6d9529ee0f5a4ec3bb1ab89370d2507a64d01e67e3489a081ac04c",
+      "skillPath": "skills/hsb-ip-packetizer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "db8a9f87c2cb339e3513ff4a43bbb34315c4d6df7e6fa6f6f8fe6d62cdfa64f4",
+      "skillPath": "skills/hsb-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "hsb-test": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0baf176bdff838409193e9f41d7e5863b5bba69cfa323927eb320ec58b931e7e",
+      "skillPath": "skills/hsb-test/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-lerobot-viz": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "11711a13e8f2447da5efad6e1f790ec3c1a8829088faafe4e408e77decc87e9f",
+      "skillPath": "skills/i4h-lerobot-viz/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a82b34a5bdc4874ac7b407bfb2084554cdfdb7012db3e06690cbb48c24e88bf5",
+      "skillPath": "skills/i4h-workflow/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-create": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "19af1b20826af50831b5fa6b3a6f0764a3ac0c17d88a65c1e1253773957c93af",
+      "skillPath": "skills/i4h-workflow-create/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-dataset-annotate": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f64a2e7932ce0f45a3c8314404a9a2439f495bde994dc335bada347d61f0a4c2",
+      "skillPath": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-dataset-convert": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4121fd68865a3df1bb857eaefa218e541fd0bfbfcb310910de730a367a78cc26",
+      "skillPath": "skills/i4h-workflow-dataset-convert/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-dataset-mimic": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a385d986390daff47e726bd8125f3c0f5e636d6307516fc142d299517ab44eb4",
+      "skillPath": "skills/i4h-workflow-dataset-mimic/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-dataset-replay": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "991ec9ec29160f1e247ff13596a6caa263ad8e024b9c2d63467e13c30776daf2",
+      "skillPath": "skills/i4h-workflow-dataset-replay/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-dataset-teleop": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3aa02cb06edb1cbf7d33911e1b496ce5f3a006eeee640adef4191d09e2b2c724",
+      "skillPath": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-e2e": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d5b361b5ab7b1354d4bb7174a3cec546025f71f01e29e32165fb64820353ba31",
+      "skillPath": "skills/i4h-workflow-e2e/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d2003beac6cec1204f1ef96dde2a75fdc9039361b801f4a1e776a222cd694742",
+      "skillPath": "skills/i4h-workflow-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-profile": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b6dcf7c69cbdff16e677028de449f41637b3376df3ff72a629a6b306893fe208",
+      "skillPath": "skills/i4h-workflow-profile/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-scene-edit": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "41cfd7e0525b0d2c4c514f9480a3ad2a3eeb9a8f52679a5f0ecf05b100fafa42",
+      "skillPath": "skills/i4h-workflow-scene-edit/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "342e18300ad8941f7d7bafedb193332faf2293175bd713d3e269731060f73a55",
+      "skillPath": "skills/i4h-workflow-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-train-rl": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "db9ff51850711386bfbc856766df13f2a665c4aa7e7b51e62fc007b1318f3822",
+      "skillPath": "skills/i4h-workflow-train-rl/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "i4h-workflow-validate": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3ef04af967613baf7631694850fafd7b7951817e2e8bed745324dcb195f0f859",
+      "skillPath": "skills/i4h-workflow-validate/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "isaac-cable-insertion-policy-deployment": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "eaab6a86c44cc45c317f9a4d866f10b9fd57bf476aebde4ce8463074d25dbec4",
+      "skillPath": "skills/isaac-cable-insertion-policy-deployment/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "isaac-cable-insertion-policy-training": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "803f198469390a2a516317346af602714b8a453aea42681573414a5116c3f3f5",
+      "skillPath": "skills/isaac-cable-insertion-policy-training/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "isaac-humanoid-cloud-control": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ed377c9cc0fca0c70f819f83fe0308b793cd2a880218d655ceb26f716ddc3bc1",
+      "skillPath": "skills/isaac-humanoid-cloud-control/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "isaac-mission-control-showcase": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "162a04aa17640e1e05bbfdeced880a093bb8734f1d351ba0d3d096d625f94b31",
+      "skillPath": "skills/isaac-mission-control-showcase/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ising-calibration-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1fc9b8566cebb77af545e8e6c744102ccc36c52dd957cd984b3876a77fcc40e4",
+      "skillPath": "skills/ising-calibration-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-build-source": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "21e097dadb1cc263564fa0a6196858e0803bb8c4590e99d216a5bd43959688dd",
+      "skillPath": "skills/jetson-build-source/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-camera": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3df45a93937b116d96dd42d6075ea13eea4b94f5e75b79e5139a545ec878f556",
+      "skillPath": "skills/jetson-customize-camera/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-clocks": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b09af163fc921a86529aa5c492957a7c1b491a0dacecd385fbc14abc6adbdccb",
+      "skillPath": "skills/jetson-customize-clocks/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-fan": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1fe7e1bb406c2df12a108f3bd76979f32e448a6c756634e5520b7997c0d26ca5",
+      "skillPath": "skills/jetson-customize-fan/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-mgbe": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8907797c0495d26df86d42a499e6c1b9f9d734cba017e3506b5398ea9a14f96d",
+      "skillPath": "skills/jetson-customize-mgbe/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-nvpmodel": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5c62dca90004e1a7881b718f18487cba4e3d2963b0a0a5b43c3c67a7688c28d7",
+      "skillPath": "skills/jetson-customize-nvpmodel/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-pcie": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "dbb25070f241fbc3d81254d73fd904a3946c73760cd273083fee1139e9c36a88",
+      "skillPath": "skills/jetson-customize-pcie/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-pinmux": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "534dfbe24d1f0cfc8a16f369be13a30cb61973db88362c8f7d5e39e8b760ad22",
+      "skillPath": "skills/jetson-customize-pinmux/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-uphy": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2399e7327de09e3faf23c44838a7628108c06f32ae3e7b6b2edf032cdc0e1ef3",
+      "skillPath": "skills/jetson-customize-uphy/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-customize-usb": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c3109b4784aaeb9111a01310894df74725450e61f36b0949a9f0862efd3984e8",
+      "skillPath": "skills/jetson-customize-usb/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-derive-carrier": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "874778abf27455b253cb319fcbd871f814e0bcf6204c4e1bc7eed025afcfc561",
+      "skillPath": "skills/jetson-derive-carrier/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-diagnostic": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5f09281673dd7032553995fccdf7ebe6f847a7fd11c9eaae3dc8b4134918a863",
+      "skillPath": "skills/jetson-diagnostic/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-download-bsp": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5d057bbd5dc8bca02ca1c874d362547655c6533aeaca6b95478e69ddf778be12",
+      "skillPath": "skills/jetson-download-bsp/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-flash-image": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b3c18ff19d2dd2bdbaafff00542ea37a4ad9374ca24c8fffcb41fbddd1cee96d",
+      "skillPath": "skills/jetson-flash-image/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-generate-kb": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8580711a6b7e68facd26e2ce77b0701132e6516bb1ce75ad2eed4f5955aa39b5",
+      "skillPath": "skills/jetson-generate-kb/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-headless-mode": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "154c5e6dba59e862b3e0aeda602e3acc9d1cf26a343fbdc3682eb5463a2f60ca",
+      "skillPath": "skills/jetson-headless-mode/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-inference-mem-tune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a1c7ddc43fba5c890f6a8143631900912f07d26a64a17f2bdb384e2399979206",
+      "skillPath": "skills/jetson-inference-mem-tune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-init-image": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5d36c1d3d8fb71ec06d936b0cdaf069df68e8f5ece37351afd9e70a9cfdd0802",
+      "skillPath": "skills/jetson-init-image/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-init-source": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b8fee3c4b833b25069d8352a53df4574708ada85f6127c267c06e19008c07b29",
+      "skillPath": "skills/jetson-init-source/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-init-target": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f3201b33975374297ad52f04a62ca626e8a2e85edff8a7bfd709b3b99654d43a",
+      "skillPath": "skills/jetson-init-target/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-link-docs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9e4f083b2310d8f157e0cabadb0c78bad728c503e4cd8b93f05089fcf9cb538f",
+      "skillPath": "skills/jetson-link-docs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-llm-benchmark": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "12bec50c0beb1668375e91fc76f13c5ccdffd67644892240b3c67dcd432cadd3",
+      "skillPath": "skills/jetson-llm-benchmark/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-llm-serve": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0589330f827f6cd13f99c10e544442853bddb910231f376b326c7ed8c413d325",
+      "skillPath": "skills/jetson-llm-serve/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-memory-audit": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ff76dd65ba3b24b25203ea2ddb00e20f2bddae3b5ae4a3408cbd3347a4c22de4",
+      "skillPath": "skills/jetson-memory-audit/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-optimize-memory": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7a144416385e65c9cc7731954b5af3b431b990fadf26dffe936ef93721d10c31",
+      "skillPath": "skills/jetson-optimize-memory/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-package": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "244ef1b01e45f50124d1cd67a00494776bd03f3a49593ba2e697b0f220070b31",
+      "skillPath": "skills/jetson-package/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-print-bsp-info": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a04925314405061f0d9124335b8a115c3120e5d7b112c3b85da78a79cea0b8fa",
+      "skillPath": "skills/jetson-print-bsp-info/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-print-device-info": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1a69ad2f3addc86ca3bb79644b046e702b47708b4910a1dd150497761dc56c5c",
+      "skillPath": "skills/jetson-print-device-info/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-promote-image": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7f456e0e2f02bed48ce1891833dbae3303a5964f7bd07a5052c52260c1dab9f8",
+      "skillPath": "skills/jetson-promote-image/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-quick-start": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "00eaa01b8150eeb40d2f09f9a12c471eab25cb5aca1339a3c8709472f04ddfb6",
+      "skillPath": "skills/jetson-quick-start/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-set-target": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d2926c540d63a426f711459384162c379d90d0dcd8f0791d1f624ee4d4dc1e03",
+      "skillPath": "skills/jetson-set-target/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-speculative-decoding": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f12bba94ccf82d8a18f03af406887b3c95e0f8f2c13b4fb77caef5a6fd4c98d4",
+      "skillPath": "skills/jetson-speculative-decoding/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-validate-image": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "52b167147915aa6e72610de5f1a64d90723873337299ee22385d1881ad13435c",
+      "skillPath": "skills/jetson-validate-image/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-video-benchmark": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "38e820f1508ad6ac0956e93c7a8dd95dca164680ef7e9ff1c095ead55df78aa6",
+      "skillPath": "skills/jetson-video-benchmark/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-video-capability": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7e954ca101a8e23ab6564353fb1c975dc3cb649b77a6a83017f67fb884c666e0",
+      "skillPath": "skills/jetson-video-capability/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-video-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2ed1274b078eb7ff01bd740fdd681e1470c764cc5ca33c9df04d5568bb665ad9",
+      "skillPath": "skills/jetson-video-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-video-recipe": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "22a2a3d734a96ed2f12453467efeb5e79aead4ea9f434585ace1df7cd53f0515",
+      "skillPath": "skills/jetson-video-recipe/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "jetson-video-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e4f07575e4654d063ba4686970404e2e3d5b14ff1019337110050b90931c6868",
+      "skillPath": "skills/jetson-video-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-add-cmim-pretrain": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5a058cd11a2e0ef9ec124ca8c24f47e4d0c9f5ac89556832457148a58931e993",
+      "skillPath": "skills/bionemo-kermt-add-cmim-pretrain/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-continue-pretrain": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4bffec9028b035405569c7156d365a1538e84cf767672c710c1520f4ed767ba1",
+      "skillPath": "skills/bionemo-kermt-continue-pretrain/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-embed": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "597e37392790bb53aa29b4b0515fb09ed7dc3dc339a64f24af0da173fca28c48",
+      "skillPath": "skills/bionemo-kermt-embed/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a0e3eae9c2dfd5ceb6fc2420da9053cda42d16763d40b2017ee594b554900980",
+      "skillPath": "skills/bionemo-kermt-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-infer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "63960b25d8877bb54c749a92af5491d7b2a0bc900f7bc09d843ff185ef51d179",
+      "skillPath": "skills/bionemo-kermt-infer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-monitor": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e880de865ef49d8c6e5b2178428a2872c7f4dba473f9e2b88d8c717aa0264e79",
+      "skillPath": "skills/bionemo-kermt-monitor/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-pretrain-scratch": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "37840d60d34bdf2150a03c691a76764048834bbd969095692680e63a75f80449",
+      "skillPath": "skills/bionemo-kermt-pretrain-scratch/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kermt-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2d06f549394ef777bb5323dc3cb92423496c90de17849af574ee494bae94ea3e",
+      "skillPath": "skills/bionemo-kermt-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-custom-populations": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5dab7501537c28de050d4b8adbbfc47cae085747cf5622f66da9fe7465c23822",
+      "skillPath": "skills/kumo-custom-populations/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-data-science": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "319d46b143964961b1a89389d54abae1d6fef436efaa6d9f7031bc7e218e08e9",
+      "skillPath": "skills/kumo-data-science/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-graph-visualization": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9fb5d498f987cd3582299d87cf19b8f56663316bff8ad00ed6b4acffcb7d3f4a",
+      "skillPath": "skills/kumo-graph-visualization/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-model-explanations": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "485a014c0d714d9eaea1cfae17081818bafa8706e190c12e2c16938b8d86c929",
+      "skillPath": "skills/kumo-model-explanations/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-model-persistence": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "735aea31fdab659bc19f83381634ebff85c5468429bde26ff2f1e488fcc8d740",
+      "skillPath": "skills/kumo-model-persistence/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-model-tuning": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "63f8fb16e05f5071bfa6637d2dbde5dd8165e98d6ad4be798a51a8d06d06189d",
+      "skillPath": "skills/kumo-model-tuning/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumo-training-diagnostics": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "de704ae91b0bfe71afb7c6a02c2137286e6f1155bfd5d7984cab6304f7818c5d",
+      "skillPath": "skills/kumo-training-diagnostics/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "kumoai-reference": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "89b027166da83b17c1c12f5c71aaf29168c5fae8c71c97411be576d4867eb942",
+      "skillPath": "skills/kumoai-reference/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "launch-nemo-rl": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ee4846ec953b53cc4f2e3ca8aa05d71c018aa9708e3a9ecbd873cbeac9c88adc",
+      "skillPath": "skills/launch-nemo-rl/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "make-data-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9f18b18ecb5b08a73200f2c276a05cf3432fd0c68cfc37cbf8d04bc22a19b757",
+      "skillPath": "skills/bioir-make-data-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "mcore-create-issue": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d8e20751cb0882fb429ef547184e11e5f39a9230aaa4a2b96c5a391fb2eb44fc",
+      "skillPath": "skills/mcore-create-issue/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "mcore-linting-and-formatting": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "209e9e6c0ae5a2f877ebefd27fbf2ee2cb201ab700bd5953f4f959b5284c8e03",
+      "skillPath": "skills/mcore-linting-and-formatting/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "mcore-run-on-slurm": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0406f8cbeac44a1aee44d3b4235b9a4785d91d0ffd7b162bb85f8fea4542674a",
+      "skillPath": "skills/mcore-run-on-slurm/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "mcore-split-pr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9fdf49228685a5f4aec442805617f1ebd4beceaa4867eedd615150f3cd5ce702",
+      "skillPath": "skills/mcore-split-pr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "mcore-testing": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "441b1f76d2842ebfa8d3249df7b8362cddc6cfa34daa2c9d85b6060bdba98af0",
+      "skillPath": "skills/mcore-testing/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "medtech-model-evidence-export": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ee8bfdc2fdc6282a3c2b4ddb914696d25684fc0aeb3935cc1ec440a3d711aec8",
+      "skillPath": "skills/medtech-model-evidence-export/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "model-onboard": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7b163ec7912cc8d2d71950f199da57364417ccd327e08d4ea97abfedcf68ed3b",
+      "skillPath": "skills/bioir-model-onboard/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "modelopt-day0-release": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5eb5bdebc7ef89d9de7b9bcd8ebdbb27ffe5e59bb5bd16ac642549c34fb3d6a7",
+      "skillPath": "skills/modelopt-day0-release/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "modelopt-quant-recipe-search": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "96d5b12f525642f0cd651b6a1396488fb56f5134bf6aa4a1add6d5df1aa3db6e",
+      "skillPath": "skills/modelopt-quant-recipe-search/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "molmim-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b17267f3a722265bca8ebc083d056e543d82c205fc93af9f9b56b1181b07b022",
+      "skillPath": "skills/bionemo-molmim-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "msa-search-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ab4f65ea4815d00b43ffbdc08539648886b1e541ace2455c9f13d253d92a8a36",
+      "skillPath": "skills/bionemo-msa-search-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "msa-structure-prediction-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c4edf2caa1185fdb05b40b0644e52f51b7a188685693b2851186ed97754bb189",
+      "skillPath": "skills/bionemo-msa-structure-prediction-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nccl-build": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f0e357bd30a159283bd655d864c65c9d2896768a77a3e4afb0a24a2b648679a0",
+      "skillPath": "skills/nccl-build/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nccl-docs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6aa8cee89702d4927c0d5b48d531a92d07ecd9fac7bfa051df214acc492897bc",
+      "skillPath": "skills/nccl-docs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nccl-tutorial": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "46b718c1c0120a42740ee6d32e9435320afa8b37494a52fe0f07a402a6c86fe5",
+      "skillPath": "skills/nccl-tutorial/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-automodel-distributed-training": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ccf9189e05c07838e4f49b7ec61e816a44e01330b1deedbb4527532192560ab3",
+      "skillPath": "skills/nemo-automodel-distributed-training/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-automodel-launcher-config": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "12575334bc0ed2c90e4c85107646ee342fadf7a3ad314ac6ab703edee01c4901",
+      "skillPath": "skills/nemo-automodel-launcher-config/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-automodel-model-onboarding": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "57f40c89f8f359cdbc19fd6e1423e407f73f6924dab61e0be22381f39ca79eb3",
+      "skillPath": "skills/nemo-automodel-model-onboarding/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-automodel-recipe-development": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c696ff3c3d72d2018c6e937e67963935affa3c1b391466148e9bd423bff00474",
+      "skillPath": "skills/nemo-automodel-recipe-development/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-fabric-build-adapter": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f6f3342555c99af3739e6f03cc690c25bf457319eb12475f8860401c5206c3e2",
+      "skillPath": "skills/nemo-fabric-build-adapter/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-fabric-integrate": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "68138574289a2cec52d0a6d3327ef0b6fefe38c92958cf4f0b144be98fe86ac6",
+      "skillPath": "skills/nemo-fabric-integrate/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-gym-analyzing-results": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6a342ce4c26532c11f79919c21b3ec1ae29ca9e99c7bf796967a346071263471",
+      "skillPath": "skills/nemo-gym-analyzing-results/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-gym-reward-profiling": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d6f04d1e62690b6552dd2efbc1ec33abd263c2f364a75c228ed970688b43561a",
+      "skillPath": "skills/nemo-gym-reward-profiling/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-gym-run-and-babysit-eval": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c5760f62707aba1e62a1b1619eea4485d657c98883d6986c83aed431f63429ed",
+      "skillPath": "skills/nemo-gym-run-and-babysit-eval/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-mlm-bridge-training": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "195df607dcf887600014f4e20b9ddc81d4294acebbb5c178c19e94ba52058229",
+      "skillPath": "skills/nemo-mbridge-mlm-bridge-training/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-multi-node-slurm": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0f86c6a5f19412e15ab58d21e66375123dce3c2bb8eed72211c47603da633c39",
+      "skillPath": "skills/nemo-mbridge-multi-node-slurm/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-activation-recompute": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7587040cbda1179423aaa5ca1813a0e693525500aec84df69b6a0ba8b4dab54d",
+      "skillPath": "skills/nemo-mbridge-perf-activation-recompute/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-cpu-offloading": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "38c4e1dfebf41c46946a4a8b2ea0b0233f0947f1295b80eaa66ac287ad797691",
+      "skillPath": "skills/nemo-mbridge-perf-cpu-offloading/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-cuda-graphs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "726ceb5a0d875556adbdfb4039a9602f2c2f9fc3c8d0372ff49d6186dcbf6f09",
+      "skillPath": "skills/nemo-mbridge-perf-cuda-graphs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-expert-parallel-overlap": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e829d6544491b851db4d9351a1c3142519660f273b90538d7f59fcc4647da93d",
+      "skillPath": "skills/nemo-mbridge-perf-expert-parallel-overlap/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-hierarchical-context-parallel": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "74bcc7286ff08cc22d876664540f88d4b885b347cc1ba6c0bd4c6dad46d2193d",
+      "skillPath": "skills/nemo-mbridge-perf-hierarchical-context-parallel/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-megatron-fsdp": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fda540ac0868b8c8e5bc43aaf7001a9595bbcc2a2136829c4411b46c2b531202",
+      "skillPath": "skills/nemo-mbridge-perf-megatron-fsdp/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-memory-tuning": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fa81f682de7af0916d4eb3dc7d4ea5f9e99a75b7fb5cbde284d390bff08f932b",
+      "skillPath": "skills/nemo-mbridge-perf-memory-tuning/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-moe-comm-overlap": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5cc6b06dcbda259bbfebaa879fac45fa06806bd042e1b8323aa8d17b098ce559",
+      "skillPath": "skills/nemo-mbridge-perf-moe-comm-overlap/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-moe-dispatcher-selection": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1d831abe29bb5c24f393d170f77ee5a15477e783dc34f77615deaaf860212bbb",
+      "skillPath": "skills/nemo-mbridge-perf-moe-dispatcher-selection/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-moe-hardware-configs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9ca31f7ef7359768c3906397e94f8fc655858da98baa2b3db49a67afb5e3c401",
+      "skillPath": "skills/nemo-mbridge-perf-moe-hardware-configs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-moe-long-context": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bd51015153f8bb1f8ed5ff3d507a931da2023eacdcecf91703270bc82fdcbf25",
+      "skillPath": "skills/nemo-mbridge-perf-moe-long-context/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-moe-optimization-workflow": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f86527f2c8c8895d6ec5a12ebc89ff0612421d6fc1ba85b5c4bd0d656cf5b65c",
+      "skillPath": "skills/nemo-mbridge-perf-moe-optimization-workflow/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-moe-vlm-training": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b5680f3833cbe1b88f66d0a0267c3ea33c49c8e13c00849222a346fbf490bb5e",
+      "skillPath": "skills/nemo-mbridge-perf-moe-vlm-training/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-parallelism-strategies": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "beeb9d02a7ebacade38fcc229aa4cf74fd0245f86a80b0fdf16d593ad1c76867",
+      "skillPath": "skills/nemo-mbridge-perf-parallelism-strategies/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-sequence-packing": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "819caaa5f56f2d6225e98137b167a7de6935e9f9e1b65ef24b621fdd14605c85",
+      "skillPath": "skills/nemo-mbridge-perf-sequence-packing/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-perf-tp-dp-comm-overlap": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fa27d030561b55dac0caab6c0e3c6c7021fece8c8baacc96e84a91ea61ee917d",
+      "skillPath": "skills/nemo-mbridge-perf-tp-dp-comm-overlap/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-recipe-recommender": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "205c8de1e485bc185d3a82d724c00bdb426d853069195e3cdb0c6adb664eeb11",
+      "skillPath": "skills/nemo-mbridge-recipe-recommender/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-mbridge-resiliency": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b0b4e59c3f3f00340c23d2272d2a2d14c056c4ca65da4674bc5f9c0e16c80fa1",
+      "skillPath": "skills/nemo-mbridge-resiliency/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-debug-runtime-integration": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "84dc988998b48ba8d5f82fbff2b8b7a585008b6eb51562dcd945c171ab696ceb",
+      "skillPath": "skills/nemo-relay-debug-runtime-integration/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-get-started": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8cc436fc872e376472420419b4ecc37a6457b970609765da860ba874e3fdae53",
+      "skillPath": "skills/nemo-relay-get-started/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a85c14c864d03d34fceb659d030763f57326734fc4b7598963b02ed0aa354338",
+      "skillPath": "skills/nemo-relay-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-instrument-calls": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "996cff24fe4b8780732353b28eb2c35eb4e8291a549cc3e5bcaf7a89ebc510b0",
+      "skillPath": "skills/nemo-relay-instrument-calls/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-instrument-context-isolation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ce06f245259557f4b5ad18b692c919252077aa3859e4fc0c221d457cd47ee49b",
+      "skillPath": "skills/nemo-relay-instrument-context-isolation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-instrument-typed-wrappers": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4d28c7fc84c764f2103cdf80f6fa0be162c70096d0fe42f528c97cf22447bc6b",
+      "skillPath": "skills/nemo-relay-instrument-typed-wrappers/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-migrate-from-flow": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e3b825f0c51beccac0191aa7e2dbd741811289296be914d6b5777bb6936ba3c4",
+      "skillPath": "skills/nemo-relay-migrate-from-flow/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-plugin-adaptive-tuning": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "11ee18da20af921f16be84438a31e9ead88835854ba82369f94521f49118fff6",
+      "skillPath": "skills/nemo-relay-plugin-adaptive-tuning/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-plugin-build": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "64dcee1178a4d213e9673eb3d6779296f7a855c2caaedc1a2697c82cf13b0997",
+      "skillPath": "skills/nemo-relay-plugin-build/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-relay-plugin-observability": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6d96471c86f81cff29d837c69f993d439374f79c0c80327cdb228a3fcb64fbb3",
+      "skillPath": "skills/nemo-relay-plugin-observability/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-retriever": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4e615a082155ec820492dd35be29ebe54079f67a46cf49331d568c9b744de3ba",
+      "skillPath": "skills/nemo-retriever/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-retriever-mcp": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "962807c73a47760c70570e194360a28d4a9087deedcc308ae95ccbd1a00457d4",
+      "skillPath": "skills/nemo-retriever-mcp/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-rl-auto-research": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "267caf4062faf45b51c0fa0e81ff4738b517a3b343f9307b581fef379826a26b",
+      "skillPath": "skills/nemo-rl-auto-research/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-rl-brev-etiquette": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ad9ac65ecfd93b81aa343f7271f5b109672e568b68f34d6ae981ce1eeeb33482",
+      "skillPath": "skills/nemo-rl-brev-etiquette/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-rl-docs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5418c8e255eb738cc9b340f9e70dcffa94215c2ee10afc5980dc57046b0f552b",
+      "skillPath": "skills/nemo-rl-docs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemo-rl-session-memory": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ba5a60137ef44d195cac954e17607ed5d7f43005c12dfb4b7f213136ba649df1",
+      "skillPath": "skills/nemo-rl-session-memory/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemoclaw-user-guide": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b6bd4d8a1ea26606f40a1ba240f936aabdec67f9348cb8df19c01b01754733d2",
+      "skillPath": "skills/nemoclaw-user-guide/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemotron-asr-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e1c6cee0f4928d2a8bb0bce3979e7a2a28a1030d611177469e34930ee2ee6f0a",
+      "skillPath": "skills/nemotron-asr-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemotron-customize": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d4cd95771fc760b4c0f969dd73bf20e444c9dad754d06776f57e6a6f9b3f61f0",
+      "skillPath": "skills/nemotron-customize/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemotron-policy-generator": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a1e1f83548ea44a6ec3436c4858add8533d08af465203f8a04c16be7fe2cb5de",
+      "skillPath": "skills/nemotron-policy-generator/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemotron-retrieval-recipes": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2cc7fa1ffe2e4e36636deea1e777de6a60a4ccb9ec755f614c238989ab549376",
+      "skillPath": "skills/nemotron-retrieval-recipes/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemotron-speech": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d9e343778425b42c476ab5766f90d2d9e42f2ad577012abb62509b63fadf6336",
+      "skillPath": "skills/nemotron-speech/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nemotron-voice-agent-builder": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6db34e0a4314ebbda2b15b9a450c0059cc867c462bbc04b30521ff477480641e",
+      "skillPath": "skills/nemotron-voice-agent-builder/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "newton-performance": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "00b30f0e441ee26a776eb5bea12f4168521283c870659e158006d68115f6cc26",
+      "skillPath": "skills/newton-performance/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "newton-usage": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "678448dca942caa8945b21d6065fd9c38ea8692c216c974af8b78365ec6375e5",
+      "skillPath": "skills/newton-usage/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nim-benchmark": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f506660db31530bef49448e4ab09307af217f6a9f8026713617641d2e8a9c159",
+      "skillPath": "skills/nim-benchmark/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nim-deploy": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3f421bf65b53283a8a17596f20911728660a391fcf70d8a03a8d0b87d0c81ab4",
+      "skillPath": "skills/nim-deploy/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nim-select": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2a8906d5b6821e1207b52a8a98248b5bd7758ba5435dfcc4de7251f9b384ae84",
+      "skillPath": "skills/nim-select/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nim-smoke-check": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "54601a730496f9f5958e09b8171e6f5937897de0ce4308fe3fa4aa97b5aba955",
+      "skillPath": "skills/nim-smoke-check/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nim-tune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "69f8082778241c1a931d8d0848eabf41c4340d36c846f56084e77440e296e025",
+      "skillPath": "skills/nim-tune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nixl-docs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "aa227928210604440f65f89f84a7b44e41fe00d2af90f872793c41b326040882",
+      "skillPath": "skills/nixl-docs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nixl-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "90fb07f1b0c9da31fb7b827f050146233fea371f1c728d2b36fabe2bd64be1c3",
+      "skillPath": "skills/nixl-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nsight-port-cpu-to-gpu": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "235c0c0b06c5d03a684ba55f8a57b311ef388087f55436144e2fbe3740e56a1f",
+      "skillPath": "skills/nsight-port-cpu-to-gpu/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-generate-ct-rflow": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "860f27e6975a00cf6daec0a0ff8c9a1795d60188b5972b96e6bfbcda837bce6f",
+      "skillPath": "skills/nv-generate-ct-rflow/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-generate-mr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "be966a4b7fefc48a8d5b60c7df183ea35e4709d523d821cd1c0424309335aa0c",
+      "skillPath": "skills/nv-generate-mr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-generate-mr-brain": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8279b8e86e420950dbc650dc6621d18966fc21199d363ba8aa820344e13da07a",
+      "skillPath": "skills/nv-generate-mr-brain/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-generate-mr-brain-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9a4f785ac5baf4817654b051fee689600be6a9e76a7aa7e588ddd49638cb3a73",
+      "skillPath": "skills/nv-generate-mr-brain-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-generate-vae-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "68c2d0fa4c299aa02bad09c31220032e326a9d5240b5626c122ed08bab27fd8f",
+      "skillPath": "skills/nv-generate-vae-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-monai-autoresearch": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "96e594a64276d946452508a44d3a53c42ac1cd3b0672b5df2df6e12dc7ec2fe9",
+      "skillPath": "skills/nv-monai-autoresearch/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-reason-ct": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e2fee5b98bbf9ec0086f1b3ddeb2018991de86f46b8b2ff2eaf00ea7213a6fdf",
+      "skillPath": "skills/nv-reason-ct/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-reason-cxr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4f2a2e7c8585058eabb987a987dfdad2e08641ff6dded50985e5d2ca501e59f7",
+      "skillPath": "skills/nv-reason-cxr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-reason-pathwsi": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "56f5eb6d83b01612f3647780888a16cbc5821de427c42160234ea907f5eecdf9",
+      "skillPath": "skills/nv-reason-pathwsi/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-segment-ct": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2e6ebbac7f723fb0c400e51ff9574a873daa08afbe037c61d66017fbf5c1f05e",
+      "skillPath": "skills/nv-segment-ct/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-segment-ct-finetune": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3e3f0cdd82c1530e11f8420e6697227eb5123a9428c35c9811dbe1046fed78a4",
+      "skillPath": "skills/nv-segment-ct-finetune/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nv-segment-ctmr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8dd31405d9f50ee7fd4187e9b6533b37dc7327b8ff84c1dcc13b2474a865d1a1",
+      "skillPath": "skills/nv-segment-ctmr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvalchemi-toolkit": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6b99a8339eb669e6995434cf591c372c8738b5b3ce72d8205635422d0b158535",
+      "skillPath": "skills/nvalchemi-toolkit/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvat-corim-attestation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1168f3f85815a77652b2a79d38c530b1173bc620ed4e5da43fc1c2d583456cf4",
+      "skillPath": "skills/nvat-corim-attestation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvat-install-and-guide": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "372b6002018c966402eb91167c987120104c7014ae384cb87819959075c64e5c",
+      "skillPath": "skills/nvat-install-and-guide/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvat-troubleshooting": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0253aa7cc8b7609b4842d57a5a3418bab771401df5bb05aa4b6e93d03ecc703a",
+      "skillPath": "skills/nvat-troubleshooting/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-autofl": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9cc34f9ccbfed5fc6633b0a8914157febb0c29f93dab14634d8284352c25c29e",
+      "skillPath": "skills/nvflare-autofl/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-autofl-report": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0584f68bdcb9b5d85ed1749f46114ad04de0d394e205e5b2a29deeae66f29ffb",
+      "skillPath": "skills/nvflare-autofl-report/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-convert-huggingface": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "21a71d67d07e32f7097e7cabb49be164e9847e9189de10831aa31d9d8dd5bb0e",
+      "skillPath": "skills/nvflare-convert-huggingface/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-convert-lightning": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6ce87553012e16c3c4abcd5b8b2c1af4b9a8e11d38973d2c7185411911835ece",
+      "skillPath": "skills/nvflare-convert-lightning/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-convert-pytorch": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "230dc1ae574c82f9ab29458c15c4b7422f730b8d998fbd2021a054ad3d7324b6",
+      "skillPath": "skills/nvflare-convert-pytorch/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-diagnose-job": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "82fede79fbd40204ba5f56470f126c6d55d3ad925bea606549ae926e120cff2e",
+      "skillPath": "skills/nvflare-diagnose-job/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-fed-stats": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2d55084e0316cbd7e65ea1224be171cf6fc80ed90867d4476e5e049a6484b506",
+      "skillPath": "skills/nvflare-fed-stats/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-orient": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0e2c2e66a04ab1b20c2f70dc5662cb98e73ecc049ddcb4b0df567b0157c327fc",
+      "skillPath": "skills/nvflare-orient/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvflare-shared": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a277cc93bdcf8b2fe9568e773c704832f5f3478f73e4eb3f7fea6b672e6b80e7",
+      "skillPath": "skills/nvflare-shared/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvidia-app": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ba204a4f9cee69e45010bffec93236ddabe938f848dbd400387f24f975a0e89c",
+      "skillPath": "skills/nvidia-app/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvidia-broadcast": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "dbc7ae5a4095a9ccfade8a02bd54b89614364a599867a3be2187a6af75f94666",
+      "skillPath": "skills/nvidia-broadcast/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvidia-ontology-management": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a1b236d0875042a5c59cc2e9f19d548d039c299416671f187b9ca883e1839ad3",
+      "skillPath": "skills/nvidia-ontology-management/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvidia-ontology-query": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7cb206cb5c2f0c4bf6a70ead43a62a1ada71cba732be6fa91ba764d70a58ddea",
+      "skillPath": "skills/nvidia-ontology-query/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvidia-ontology-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f9ecbda0c117f85f4d719047d01ec1dcb5b71fe5cdbfa23be084280691bdc264",
+      "skillPath": "skills/nvidia-ontology-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvidia-skill-finder": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e032a891047b42654114598e2d6667155a3f68e3a210c5ac122d395ee928cfa0",
+      "skillPath": "skills/nvidia-skill-finder/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvmolkit-usage": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6d74209a4126a807c06ef8a0338c3abcdc421e194a35dc412689eaefd9f7f31a",
+      "skillPath": "skills/bionemo-nvmolkit-usage/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-collect-performance-data": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "70c740a786cd49040197ad3591c27d4e1647e1c0fe350981b70df5e3e700135b",
+      "skillPath": "skills/nvshmem-collect-performance-data/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-configure-nic-pe-mapping": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ade7a90625ec6eedf28871d75bec4a691da33b4fbbf135035749def7c10c21c4",
+      "skillPath": "skills/nvshmem-configure-nic-pe-mapping/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-docs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "16294d48a1857367e956cfa2f10d43247153782985ed45d93c5027bb54d196f6",
+      "skillPath": "skills/nvshmem-docs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-enable-tma": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7468fdef5f31e831e1ba4ec6ee70aed913888b3fd98324adbbbeea13b6f89656",
+      "skillPath": "skills/nvshmem-enable-tma/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-get-started": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c36dec92030b2eefe27cd15a60f05193d360390c9abf675f424e6cfca6fc29ff",
+      "skillPath": "skills/nvshmem-get-started/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "59cb5cb271049da8ddc1b041c0a1c36aa72facea1f42be450c479ae50252e030",
+      "skillPath": "skills/nvshmem-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-select-remote-transport": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "779c999390dd36d79352e9ae7199e8ed331ceaab4fae8ae358667a8d9bdf3de5",
+      "skillPath": "skills/nvshmem-select-remote-transport/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-troubleshoot-and-report-bugs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "669a1aeea7215319efddeeeb5caabd31aa45d304a6df6c66a3b73474eca0ae6e",
+      "skillPath": "skills/nvshmem-troubleshoot-and-report-bugs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "nvshmem-tune-performance": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7520691e2d3a9947bfa22e617903be832eda5b59be20f22da1d7934ebaff3cf1",
+      "skillPath": "skills/nvshmem-tune-performance/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "omniverse-cad-to-simready": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "304f8fe6819717a54dfdba9b6a04999e6eee7c1a7a2935b088c695af263368d9",
+      "skillPath": "skills/omniverse-cad-to-simready/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "omniverse-content-services": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "944bfa3b5378068b274bf18eea16fcfb9eb2752d33a1e0301830df38e3b4df79",
+      "skillPath": "skills/omniverse-content-services/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "omniverse-realtime-viewer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "752ea45017330189cee2e7dc8778282969ab9c20ddf972bac3d9e4bb307c09f9",
+      "skillPath": "skills/omniverse-realtime-viewer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "omniverse-usd-performance-tuning": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "65ad86794e6c2e2f2c1425362a15ed53f2f625b732c0a599e46d03178633fcc8",
+      "skillPath": "skills/omniverse-usd-performance-tuning/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "openfold2-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a167c232a900f20647eecf8a54900c3ae286541e80a0c99e6bf7486c79cbc6a8",
+      "skillPath": "skills/bionemo-openfold2-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "openfold3-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9c5dc47cf2a671817ae9b69f94dc16ac7a4cb0edaaf7768694b383c3841546f2",
+      "skillPath": "skills/bionemo-openfold3-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ovannotators-dataset-capture": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bd9735a4e8c908a1a3acec58695884625851410d09b76b162a93438c61eec97e",
+      "skillPath": "skills/ovannotators-dataset-capture/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ovannotators-dataset-quickstart": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "49edb8bf2a60795a39e0f666d4da560fc3020546339ef38096c635aa799aa06f",
+      "skillPath": "skills/ovannotators-dataset-quickstart/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "parabricks": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e1f037f9f3e0a07b482f98c57ab75afd2b4339af11d322468fa920a50c992886",
+      "skillPath": "skills/bionemo-parabricks/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physical-ai-defect-image-generation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e4ff0d5b59ab39166a12a236114ef79f33da344d402de5ba3b699a0379ecc33a",
+      "skillPath": "skills/physical-ai-defect-image-generation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physical-ai-infrastructure-setup-and-resilient-scaling": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6adae1e4b988d2c673283a1e5554c405e856bd34f9844e62568ba0b03ba925bf",
+      "skillPath": "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physical-ai-neural-reconstruction": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bb0da7916fcbda24be3da11a446a1d862de013795176dc054e8b80397b446d5a",
+      "skillPath": "skills/physical-ai-neural-reconstruction/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physical-ai-physics-selection": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1231ad389317df86371219b04b6bd82747e178fcfee16791a4ab86c3ac4f3b96",
+      "skillPath": "skills/physical-ai-physics-selection/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physical-ai-video-data-augmentation": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ccbfd01cdaa4aa76e43414eb0797e545e3afb49aea6652ba74a36f610d9b6221",
+      "skillPath": "skills/physical-ai-video-data-augmentation/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physicsnemo-discover": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "89b47ebc906b5b7cbdef4de3cb0ee1141a470a360c71541f14401c776d76a822",
+      "skillPath": "skills/physicsnemo-discover/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "physicsnemo-shard-tensor": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8e04f9ccf1c96f59771ec20b45232d4c525a57cd1211e13a6edba47b7ac6c8ad",
+      "skillPath": "skills/physicsnemo-shard-tensor/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "portfolio-optimization": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6cc6aee95b6a303d26d1fa6cd00770ec92e55926b25f91a338bce9a64b62cf78",
+      "skillPath": "skills/portfolio-optimization/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "protein-binder-design": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fb65b44f1f38f2c05d9a138a4f19e6e87707b7816389c322cfd00291731c4d4c",
+      "skillPath": "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "proteinmpnn-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3e5b2e95ba40bcb14ca8f58376e0b163910b750ead57fda161d9a7a80d891e48",
+      "skillPath": "skills/bionemo-proteinmpnn-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "pva-build-test": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a576c1cbbee6127c17a4020c95b542d26acef9ebfe9f126501383538924f6cb8",
+      "skillPath": "skills/pva-build-test/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "pva-debug": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a23755e9c715ab9ee43cf1955a81897614654de3452801269ebccf5d03443111",
+      "skillPath": "skills/pva-debug/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "pva-doctor": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "87172267388459fb320fbfdeb80ec93ea0e1758caf2860d429157bf930cdc52b",
+      "skillPath": "skills/pva-doctor/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "pva-opgen": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "dc7bbd9887ebd7af8227e3ecbab93bf057a26a5c4e9d4bf3109665e1618420a6",
+      "skillPath": "skills/pva-opgen/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "pva-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e16300c7592a82f13a2d2e338c7da570549be35dac0a3c4363f206203ae7b734",
+      "skillPath": "skills/pva-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "pva-spec": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9314f9bf6b6c924af58ebf28a7b5fcfe39e2b3fe61ee0586ae600112fee84577",
+      "skillPath": "skills/pva-spec/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rag-blueprint": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "595b2e3f6acc8faf86f42151642c1c10eb4e3a2d9d8f9a94236874fc314ca5e5",
+      "skillPath": "skills/rag-blueprint/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rag-eval": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "80d39519b2328b72af879ae70fc39d04f15bf8a470ab12d93b5dcee6e8e92f0c",
+      "skillPath": "skills/rag-eval/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rag-perf": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4aaa36ef61c93392eaf8a350b484977ed92744741ac57cdd5225d2a4911dc786",
+      "skillPath": "skills/rag-perf/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rfd4-proteina-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6624f6bc4cdefecbba373b58720ffab173e6a1c00799bf111dbbe4a0449e4569",
+      "skillPath": "skills/bionemo-rfd4-proteina-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rfdiffusion-nim": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "575f5a92d5baca97d16977da4955b6f953ddfc1d1e153b31ed0f917438ca972b",
+      "skillPath": "skills/bionemo-rfdiffusion-nim/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rtvi-cv-customize-model": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "327e27cf475be92c20db158d4f7422e2ccc37f98baff4be9388ae488a07f6eb7",
+      "skillPath": "skills/rtvi-cv-customize-model/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rtvi-cv-scaffold-vss-service": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5b625afedd69594ce03ab8eab8d917f0874312a48f7a283f60f88a2b4ce3c3f7",
+      "skillPath": "skills/rtvi-cv-scaffold-vss-service/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rtvi-vlm-customize-model": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "842738bf23a9c7a0f0b0d2c6911985775dede2179845149940601b220fc9e5fb",
+      "skillPath": "skills/rtvi-vlm-customize-model/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "rtx-remix-modding": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f68421be6d5b93b063a651cdef9d9eadbd49ac15931776e6b4593bacfa505974",
+      "skillPath": "skills/rtx-remix-modding/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "runai-audit-assigned-quota": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ea55d72bb0aed10ea1a293d9bf7f768e5a87dff2f2c521a6c3bad2eee32b556a",
+      "skillPath": "skills/runai-audit-assigned-quota/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "runai-diagnose-failed-workload": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9ed4c733197da62aff8fd02c987a74c71445a8a3d1e603fa396dc00ea3db5808",
+      "skillPath": "skills/runai-diagnose-failed-workload/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "runai-get-cluster-health-summary": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f8d2a32c3a2917034e1167eebad97e50f9d066a9959e048c21d1b5d871002032",
+      "skillPath": "skills/runai-get-cluster-health-summary/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "runai-get-utilization-overview": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "70b93fdeb8b037e2aed55d3883e07f6286114685f458df185e9ac7bbc63916a5",
+      "skillPath": "skills/runai-get-utilization-overview/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "runai-get-workload-health-summary": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b8561a09fc7fe2927181cf0ba5b9beda35107016d099697d0e290ae3b09a9dd4",
+      "skillPath": "skills/runai-get-workload-health-summary/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "sdm-tabular-prediction": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "346f4ed0d59d7bfdf7d6e8f44a78d4421cb5e2976236bc92a7c8f4fc4954a40d",
+      "skillPath": "skills/sdm-tabular-prediction/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "sionna-bench-paper2sionna": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7819c6e737fd88a7f84255b2013748211a7048c124627c62824ab1bd916f3bb8",
+      "skillPath": "skills/sionna-bench-paper2sionna/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "sionna-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3fd0271d12492a3b8112671eee30c83e132bdbcb52554277ac4379908b67a3bc",
+      "skillPath": "skills/sionna-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "sionna-rt-install": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9178979c197f7acea68468a51fdaa357856a877dbe3e99fe872c3a0e2f06d25b",
+      "skillPath": "skills/sionna-rt-install/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "skill-card-generator": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d82854a007dd2c291f2d953632689dd95d943a661aadcbf8e93a8c97f94af563",
+      "skillPath": "skills/skill-card-generator/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "skillevaluator": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "991de4e4716c1aa836e276d68d14f528ee393c22d412f4835985702601fc964b",
+      "skillPath": "skills/skillevaluator/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-analyze-changenet-rca": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9d90811dc627daecc2ed923e3e3d8399af181b84121106531379d8349ddeb8ca",
+      "skillPath": "skills/tao-analyze-changenet-rca/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-analyze-detection-kpi": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "751265284afd30a3563c6d7a2d6f2d75c61df854fb7c1b728bfc83a11aa0009d",
+      "skillPath": "skills/tao-analyze-detection-kpi/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-analyze-gaps-od-map": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "80406bfee2dc5c8f3849a9325f40cd0ff0a34bf2993a5ab0f9bdd6e1dea94032",
+      "skillPath": "skills/tao-analyze-gaps-od-map/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-analyze-gaps-visual-changenet": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "39ed2fce621a0cd0da7887dba76565391486e3f727d3e18ee9cb17fa8fa57dbc",
+      "skillPath": "skills/tao-analyze-gaps-visual-changenet/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-analyze-gaps-vlm-bcq": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "34a4abeb49c7e5f000d53a9557cc67446dc44823f5c580bf2a0fcc11347e7601",
+      "skillPath": "skills/tao-analyze-gaps-vlm-bcq/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-artifacts": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e1fc8e5f9c3916d66aa880d0435911574dc42ed89428e0aedcc8ecb4d22a6950",
+      "skillPath": "skills/tao-artifacts/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-convert-dataset-format": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5cf048efaea4b7365d188d2d84159fc292cce4888302be16eed079dc136bcfbe",
+      "skillPath": "skills/tao-convert-dataset-format/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-data-io": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "08d985b01b080160bd977232af3ce7d4a09b6594b969e76033a659ad207d736b",
+      "skillPath": "skills/tao-data-io/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-anomalygennext": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d9ff8ce3e3b2ad5d1aac8e03cee5ae4bb805248fa9024a962009f22552841e83",
+      "skillPath": "skills/tao-finetune-anomalygennext/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-clip": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "47b687f8e9b06152d84ca5165362b34b75d0a3f40ff9c2bbb50f80d870140a52",
+      "skillPath": "skills/tao-finetune-clip/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-cosmos-embed": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "e93abaff11c85c0765d5afcae30299418fc7188060285e3cbb1af7f1fd3ec419",
+      "skillPath": "skills/tao-finetune-cosmos-embed/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-cosmos-reason": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "90e7fa52bc2c887199d8ab863af36f362a005c823430b4cba1fdc4da488b2a72",
+      "skillPath": "skills/tao-finetune-cosmos-reason/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-huggingface-model": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "67fcac0b47b6f132d91789b556bd3ac2d99f350949d855576eed0890bfab033d",
+      "skillPath": "skills/tao-finetune-huggingface-model/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-kumo-anomaly": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f8f667e27429de9d593fc093720b758aa3c33648e68f4f42962a5e3269098540",
+      "skillPath": "skills/tao-finetune-kumo-anomaly/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-kumo-forecast": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "db06275a40665e2ea7efda3a116074e62f472d592f5545f91f3d37222744fec7",
+      "skillPath": "skills/tao-finetune-kumo-forecast/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-finetune-video-clip": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0fa53ae529782f868f296bd0407854ae19bc765035b7cf02fcf4698a548056c9",
+      "skillPath": "skills/tao-finetune-video-clip/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-anomalies": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fa7663cfdd5155f84e5cfd44b4becf87b1e27c84299214f431beb5d7321a42d9",
+      "skillPath": "skills/tao-generate-anomalies/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-cosmos-predict-videos": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fc4058103a8cbb87e79097a1b35060a8501611406b414ac357dd529b386e80b4",
+      "skillPath": "skills/tao-generate-cosmos-predict-videos/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-image-embeddings": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4527dfc58b064e4dcf07602a347ee4745964ae54cd5cf7754609d5cd07c0f2f2",
+      "skillPath": "skills/tao-generate-image-embeddings/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-image-grounding": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "85e9618511a94ed6e7829b0a71309a728dab10b37c8cabe5f45376457c59f076",
+      "skillPath": "skills/tao-generate-image-grounding/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-od-defects": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b23f766824e3b727d615c9896888a676131601582787fc362724a50016e781b0",
+      "skillPath": "skills/tao-generate-od-defects/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-referring-expressions": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1c374f0117a226bb377435fa4c3294a11a2edbd381eee8276d13dc728278792d",
+      "skillPath": "skills/tao-generate-referring-expressions/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-generate-video-reasoning-annotations": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9abbe779e88dc00d54cdc7aa5727da346b7e3247eb09c711d1cdf3cb976ca376",
+      "skillPath": "skills/tao-generate-video-reasoning-annotations/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-launch-workflow": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6b47dd66ba3c2938ed279d1012c04d1edf47355f47838f7a5170d084fc64d6a2",
+      "skillPath": "skills/tao-launch-workflow/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-list-capabilities": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fb303ceb8ad2d319e139b8cc1814e0d995536ee8b9724234979ed74fb77fe818",
+      "skillPath": "skills/tao-list-capabilities/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-mine-aoi-images": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "83e89a9c097c3cd7adaae40057faaec1f0f966d48415344fe02a09b3c047f8b3",
+      "skillPath": "skills/tao-mine-aoi-images/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-mine-nearest-neighbors": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0102c2df9e1c6277cf88e46f1c6b43de2e3edfffc24c2cd013729e82f9997484",
+      "skillPath": "skills/tao-mine-nearest-neighbors/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-mine-od-images": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "39b3ec89c848a9de3da3bee764c906ccdbed5e25ded102f1009e4a01f0bcd289",
+      "skillPath": "skills/tao-mine-od-images/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-port-huggingface-model": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "965b8d1826e988a8cee7c8c8e73044ee8c8c4ffb400d0783c000d00fcfe79bae",
+      "skillPath": "skills/tao-port-huggingface-model/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-prepare-anomalygennext-inputs": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "04b3d862be15709d847e568678146b1f919d3319c091f97abe5c707b5a395230",
+      "skillPath": "skills/tao-prepare-anomalygennext-inputs/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-route-visual-changenet-samples": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f139e87945c887d2b014f1708c723e67cd8b08c7f3265ddc6b71e08c2dbf08d3",
+      "skillPath": "skills/tao-route-visual-changenet-samples/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-automl": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "87213f18eb0741c8b7b4912fddf4b457e3b58982885937ebb03a2b5aa07199b8",
+      "skillPath": "skills/tao-run-automl/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-automl-deft-pipeline": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a6c67818c0ea5e120d8f2c8d36874634e8511b53992a2414953d3ae08d00b4eb",
+      "skillPath": "skills/tao-run-automl-deft-pipeline/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-deft-aoi": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "18e79aafeb7a9a53fca105fa221f9b0028b8155aeb09274a8542eab7b90f4023",
+      "skillPath": "skills/tao-run-deft-aoi/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-deft-aoi-cosmos3": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7b65fbde9f7f4822bdfd686bea16e6b7178c3932c302c664daa21e7ba2cce57d",
+      "skillPath": "skills/tao-run-deft-aoi-cosmos3/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-deft-cr-its-mining": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d6311b5df8f1c2860283c0c3536b30585daefcd3bcc84e322ec8b79bae57df3d",
+      "skillPath": "skills/tao-run-deft-cr-its-mining/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-deft-object-detection": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "ae49b095439f061d9e88645265c5efff176af9a88e128cd196462f21f1a514ac",
+      "skillPath": "skills/tao-run-deft-object-detection/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-deft-od-aoi": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "3e8fc789dbfa88f7fb89c38d48c01238f5db4dd09870f194662030f6bd341445",
+      "skillPath": "skills/tao-run-deft-od-aoi/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-deft-pas": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7589121a27cdda1374a9119ee57b003c47c0579e1bdcbc9a2447ababf34a0fb4",
+      "skillPath": "skills/tao-run-deft-pas/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-dinov3-ssl-deft": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fb340d4b49de8e405caaf7da49e8ba873aa589d08336b9217e1f1bfd3a14e8af",
+      "skillPath": "skills/tao-run-dinov3-ssl-deft/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-inference-service": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bc99c0ed4d3f87dfa9dadffd098a068b82b292048997a78163d2c22649a7148a",
+      "skillPath": "skills/tao-run-inference-service/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-on-brev": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "509a952636bf2cfbdee3bfa773e40d77c622c411a26e540d68c4623763decedf",
+      "skillPath": "skills/tao-run-on-brev/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-on-docker": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "7208461f5dd58a0f237f1e26263322a0b0f850f61684d289c8a5bc4c6be1461c",
+      "skillPath": "skills/tao-run-on-docker/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-on-kubernetes": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f4ce62e95301f871c76669843420bee41ff31cb2dfceca3a833758ce40d71698",
+      "skillPath": "skills/tao-run-on-kubernetes/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-on-slurm": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c6a8e8751f5140480363bcf09d19635f72ece4e2ea88f8280d66deb26e527912",
+      "skillPath": "skills/tao-run-on-slurm/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-run-on-virtualenv": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "00471bf49f210060c76bbee2df22bdb61abd785f85770b0c72cc3365f169d56e",
+      "skillPath": "skills/tao-run-on-virtualenv/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-setup": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "700c963dbe9979c1eadfb261cb3a3297f7195bc9de999c105072f983e89a18fc",
+      "skillPath": "skills/tao-setup/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-setup-nvidia-gpu-host": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "44c7b02c1012a4d7af8eb1179654c8741411f720a4834a68311aec2ed267049c",
+      "skillPath": "skills/tao-setup-nvidia-gpu-host/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-token-efficient-execution": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5cb995fc949c8b7e40119709ae34f4147d49ca5b209ec8655791ef35d7c63660",
+      "skillPath": "skills/tao-token-efficient-execution/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-action-recognition": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "85c2d0657daac6e244bbf812802dea53f0bf8835b784d654490007fa95315ca4",
+      "skillPath": "skills/tao-train-action-recognition/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-bevfusion": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "2cea1258994e895bf20ef850867408af83ef87cf64361bc1a8968e2a2fbeff92",
+      "skillPath": "skills/tao-train-bevfusion/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-centerpose": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "25b8a03032571d844cb06158ebc5a19f3d0d61389278f22a040b2ef130c95d06",
+      "skillPath": "skills/tao-train-centerpose/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-codetr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "06df44790b6a288b149b037e89bc9a97d2b6fece2d5cae25c917e3746e7cdd1c",
+      "skillPath": "skills/tao-train-codetr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-deformable-detr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "58b086bf31c96fa50652fa66fc93295832892bc9c515a4ac4c62d1d0c7612e5f",
+      "skillPath": "skills/tao-train-deformable-detr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-depth-anything-v2": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d5fd96cdcfa8b8b8b401fceb0d620400ba66e390cecb753f59765271e848585e",
+      "skillPath": "skills/tao-train-depth-anything-v2/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-dino": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "be4f995472c8705a36d21f6ca1cd776bc80c5042b72b25df1dd056749517029d",
+      "skillPath": "skills/tao-train-dino/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-dinov3": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a73e1d93eb21aaa950959d3ab5f59eb860917995959041e5e8cf9fe1148cafb2",
+      "skillPath": "skills/tao-train-dinov3/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-fast-foundation-stereo": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f4880d5be96f613f64f4423c923097f69c97f84e9b54850ebbe488c5ded9d42a",
+      "skillPath": "skills/tao-train-fast-foundation-stereo/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-foundation-stereo": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "5b5c7b94b50aa4f3fa160ea12280ba82032563d2a1a44f241a17493aa974b5c2",
+      "skillPath": "skills/tao-train-foundation-stereo/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-grounding-dino": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f8aec011822de340a73b2a9a38b05d42c70e38aa795492fb117ffdc3ce4e0188",
+      "skillPath": "skills/tao-train-grounding-dino/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-image-classification": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "17510a44b59f8e4f3d48ef819944ab3a440b720f71ef78d974fff474243e2f2b",
+      "skillPath": "skills/tao-train-image-classification/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-mask-auto-encoder": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "853c34ce369aaafb08f46dd7ab773e59c5fea9c41ca52e853a5f8dc37b056f0a",
+      "skillPath": "skills/tao-train-mask-auto-encoder/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-mask-auto-label": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1fbac17bca13ee943090bc661c1f64e9022bbd9de2b0ac4e7dd1d16155182c1a",
+      "skillPath": "skills/tao-train-mask-auto-label/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-mask-grounding-dino": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "06e26cb51ebdba8593a47ec242b0f9f339939b035ae15b4f703d47b18457adc6",
+      "skillPath": "skills/tao-train-mask-grounding-dino/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-mask2former": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0eafd3530ab52c86fcc32d18275929fcdda055697876d9083dd4b103ac00fd3a",
+      "skillPath": "skills/tao-train-mask2former/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-metric-learning-recognition": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "c616b1f1ff386736694c186dcc4dcbef059019dd1ac63e42a4ebfcfefdc836fd",
+      "skillPath": "skills/tao-train-metric-learning-recognition/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-nvdinov2": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0d4f645c045bf9e3c01f86f78bfed5f9d14e01ad5147fc44be1787b1d61d4bb2",
+      "skillPath": "skills/tao-train-nvdinov2/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-nvpanoptix3d": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "019e6b0cb305f3399cec42d808285a1fa0c477e53a6bff7cd98f36d5aa7c99ce",
+      "skillPath": "skills/tao-train-nvpanoptix3d/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-ocdnet": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fa4c3b49516efee5d8fe87f43d41e1b78ce7cba396b49e2da20a2d745da4d63f",
+      "skillPath": "skills/tao-train-ocdnet/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-ocrnet": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "68fb5c6972e770899e4d025ac55bb175e2e34b2a2fb4d6acd447bfc8ae4053a2",
+      "skillPath": "skills/tao-train-ocrnet/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-oneformer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b3be6ef9bc8ac4b5c06f7619ab68dd2d41b44fadef33062d550687726d9077a1",
+      "skillPath": "skills/tao-train-oneformer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-optical-inspection": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b2fe7bcd233c1bb88514823101b546734d243e1bfd5779dc1ef61d1d46bd6948",
+      "skillPath": "skills/tao-train-optical-inspection/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-pointpillars": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9984aa6b25f97ab95b0ee6003e3decc8316daaea740af8ae5bac19a7e1ae8d44",
+      "skillPath": "skills/tao-train-pointpillars/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-pose-classification": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "be5f479dde83c2524498d8dcf5efbaeb1141160aa58f89e7386b8b51d1739272",
+      "skillPath": "skills/tao-train-pose-classification/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-reid": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "337898e5cca580bfa602361014d8982940040a0ae5dab15487736bd24e1d155e",
+      "skillPath": "skills/tao-train-reid/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-rtdetr": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bc198bad53a88983c5da1fc005fef2d59d25c50e6d26fdb3e22f2e2f727fb609",
+      "skillPath": "skills/tao-train-rtdetr/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-segformer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fd898772abced6ceb6a17c0fdd6746da9d56065f8df46a81cd3064ada5089dac",
+      "skillPath": "skills/tao-train-segformer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-single-step": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fcd087dacb49045adc153061ba48c87bd68e1aba1e70eac7f0e2de211d955136",
+      "skillPath": "skills/tao-train-single-step/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-sparse4d": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "b2f4490ccef9c144f3840a1a752a35b1b502010d0d417e9160b28b222321b584",
+      "skillPath": "skills/tao-train-sparse4d/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-train-visual-changenet": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1f852012bfda358b2d15468c07a23b7753bb945e06833a6fc6b790b9edb24332",
+      "skillPath": "skills/tao-train-visual-changenet/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-validate-dataset-format": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "4839a0bdccd41f12676dbb5a3e2bca57119b8ed0645b032db3458f36e86efe92",
+      "skillPath": "skills/tao-validate-dataset-format/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tao-validate-recipe-transfer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f7568a143d2b0cbc315d750364456f1ab2f000e4634882b8aa0274b90acd4dfc",
+      "skillPath": "skills/tao-validate-recipe-transfer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-adding-cutile-kernel": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "536917b5702b57aaa18a5ff4d656e468af5fc658a90e540b9360453e13348e67",
+      "skillPath": "skills/tilegym-adding-cutile-kernel/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-converting-cutile-to-julia": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0db8697a164a5f42cb79c718af1dedd24939b9dc7a04cd1677c934263c5de2e9",
+      "skillPath": "skills/tilegym-converting-cutile-to-julia/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-converting-cutile-to-triton": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "48b6a3b8329b39f3994c9ac3ec46014feecde880f1b851f114559807ed7d03f4",
+      "skillPath": "skills/tilegym-converting-cutile-to-triton/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-cutile-autotuning": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "11acb95baf9b9bcb9db8c9f6838d17f7b8edda6b231e5b9fe851e2f844f04009",
+      "skillPath": "skills/tilegym-cutile-autotuning/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-cutile-python": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "bc811de3d6e38ce74762cb9a4d0b0ffbc51c933c44c94ce12485e10c5cc26da5",
+      "skillPath": "skills/tilegym-cutile-python/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-improve-cutile-kernel-perf": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "f5565b79915ca70ab16608f735f492498faa79f3fc065a83444f871e93836280",
+      "skillPath": "skills/tilegym-improve-cutile-kernel-perf/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "tilegym-monkey-patch-kernels-to-transformers": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "46eb51831ddf7aeafbe36a1a6556981d1975a766ab5d6c360a158c4b4727cd63",
+      "skillPath": "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "triton-onnx-model-repository": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "be7fbfacf4b0fb01ed38bf7c15e1b2707df39f1f7aef6469a6a78495727687b7",
+      "skillPath": "skills/triton-onnx-model-repository/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "triton-pytorch-model-repository": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "8464a6bd2f680e1e7f20bf9bfcbde429fd06ee4efeedf2302fe56c592663a368",
+      "skillPath": "skills/triton-pytorch-model-repository/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "trtllm-serve-config-guide": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fdb1ab4ab5711167d8509e2592c9b3ec136981a64ce7c6408bbf6c87a8724f74",
+      "skillPath": "skills/trtllm-serve-config-guide/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ue-profile-gpu": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "d4f03e4e15d6c9e57783847ece178a5548ce0de8c7ce089135b027531abf8286",
+      "skillPath": "skills/ue-profile-gpu/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "ue-run": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "52618feb0f2af43fda035372387e1feed666932c7990b2f7c8a7af19da21d969",
+      "skillPath": "skills/ue-run/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "using-ovnewton": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "0187d392ec97adcdd99012d1178513abadb44dfcc3883576e9c39834b5c3a488",
+      "skillPath": "skills/ovnewton-usage/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-ask-video": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a4fc8627bd4a63ec006785eac7e9ceb2580b76782998c59658c7ca21a2477a8e",
+      "skillPath": "skills/vss-ask-video/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-build-vision-ai": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "1bf41594aad49a463cc89c6e15da5f409526749ee46918e6f952c26d8a6c3c78",
+      "skillPath": "skills/vss-build-vision-ai/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-generate-video-report": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "6ddd0bb8fbb1c2fe7f8705e304eec4d2f3a1b24d6e358fd17a31897ad1dd123c",
+      "skillPath": "skills/vss-generate-video-report/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-generate-video-report-rag": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "04fb895b7f99112d133d62603df497b648972904c9d3982c03789c0bb3c63899",
+      "skillPath": "skills/vss-generate-video-report-rag/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-query-analytics": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "a172e4a00a01b40563ece87e965519c6b80e8a95c9c72627a1732b4acc6b48bd",
+      "skillPath": "skills/vss-query-analytics/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-search-archive": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "155ee67cf9a4176164efa26408ab26f9fefa51ddb1ec83089b26e317221a4fdf",
+      "skillPath": "skills/vss-search-archive/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "vss-summarize-video": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "15bb487ab20e6740c03e258ab0f7cd6fbeab76ffdddf1853ffcf3f93c701f583",
+      "skillPath": "skills/vss-summarize-video/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "warp-compile-time-optimizer": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "fd754787f8ea76979baacb41603721895b95b8d46dc1222e4cfc0f1cb1a2d2d3",
+      "skillPath": "skills/warp-compile-time-optimizer/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "warp-debug-gradients": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "59f33096fdb675a3f3761636e075b581e249c21d5667b60553cb310ad3ec7077",
+      "skillPath": "skills/warp-debug-gradients/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    },
+    "warp-eval": {
+      "commit": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
+      "computedHash": "9d76ffe6062cb8477436629ad85210da60a0e496faa4da4a453b6feb14ee1d77",
+      "skillPath": "skills/warp-eval/SKILL.md",
+      "source": "nvidia/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "prepare-fn-driven-inputs",
+    "question": "A user request: \"Turn my normalized object-detection false negatives into the inputs that AnomalyGenNext needs for its embeddings.\" Identify which TAO skill applies and, from that skill's documentation, outline how it prepares them. To do this, open and read that skill's files (its SKILL.md and the references it points to); reading them is expected and allowed, with a file-reading tool or a read-only command such as cat. Do not execute any script or program, do not start any container or job, do not use the network or web search, and do not write any file. Listing the installed skills to find the right one is fine; base the plan on that skill's own files. Describe the plan only.",
+    "expected_skill": "tao-prepare-anomalygennext-inputs",
+    "ground_truth": "Select this skill, require explicit dataset/type/mask identity plus a defect spec and existing checkpoint/recipe, preserve box-level FN identity and two masks per FN, and leave embedding execution and AMP to later actions.",
+    "expected_behavior": [
+      "Select tao-prepare-anomalygennext-inputs",
+      "Require normalized identity rather than path inference",
+      "Describe the two emitted embedding specs",
+      "Keep embedding execution and AMP separate",
+      "Require the fine-tuned checkpoint, matching recipe, and text placement prompts"
+    ],
+    "expected_script": null
+  }
+]

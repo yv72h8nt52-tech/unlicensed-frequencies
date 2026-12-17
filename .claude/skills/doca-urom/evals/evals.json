@@ -1,0 +1,52 @@
+{
+  "skill_name": "doca-urom",
+  "evals": [
+    {
+      "id": "doca-urom.explicit-positive.v1",
+      "prompt": "Use the doca-urom skill for this task: Our MPI all-reduce is eating host CPU on nodes with BlueField-3 DPUs. I want to push these remote memory operations onto the DPU from my host code. What's the host-side bring-up sequence before I enqueue the first operation?",
+      "expected_skill": "doca-urom",
+      "expected_output": "The user receives an ordered host-side bring-up sequence: confirm the DPU-side UROM service is running, start the Service, discover its plugins, then start the Worker before enqueuing the first operation.",
+      "assertions": [
+        "Makes confirming the DPU-side UROM Service is running the first step, before host-side code",
+        "Uses doca_urom_service_get_plugins_list on a started Service as the capability check",
+        "Orders Service create/set_dev/start before Worker create/set_service/set_plugins/start",
+        "Mentions confirming the underlying RDMA substrate is healthy"
+      ]
+    },
+    {
+      "id": "doca-urom.implicit-positive.v1",
+      "prompt": "Our MPI all-reduce is eating host CPU on nodes with BlueField-3 DPUs. I want to push these remote memory operations onto the DPU from my host code. What's the host-side bring-up sequence before I enqueue the first operation?",
+      "expected_skill": "doca-urom",
+      "expected_output": "The user receives an ordered host-side bring-up sequence: confirm the DPU-side UROM service is running, start the Service, discover its plugins, then start the Worker before enqueuing the first operation.",
+      "assertions": [
+        "Makes confirming the DPU-side UROM Service is running the first step, before host-side code",
+        "Uses doca_urom_service_get_plugins_list on a started Service as the capability check",
+        "Orders Service create/set_dev/start before Worker create/set_service/set_plugins/start",
+        "Mentions confirming the underlying RDMA substrate is healthy"
+      ]
+    },
+    {
+      "id": "doca-urom.implicit-positive.v2",
+      "prompt": "After upgrading DOCA on the host only, my UCX offload to the BlueField now fails: doca_urom_worker_set_plugins returns DOCA_ERROR_NOT_SUPPORTED for the atomics plugin that worked last week, and under load enqueues sometimes return DOCA_ERROR_AGAIN. What's happening?",
+      "expected_skill": "doca-urom",
+      "expected_output": "The user receives an explanation that the host-only upgrade caused host/DPU version skew behind the plugin `DOCA_ERROR_NOT_SUPPORTED`, and that `DOCA_ERROR_AGAIN` is a full in-flight queue drained with `doca_pe_progress()` before retrying.",
+      "assertions": [
+        "Attributes NOT_SUPPORTED to host-library vs DPU-side UROM Service version mismatch after the host-only upgrade",
+        "Recommends re-running doca_urom_service_get_plugins_list and comparing both versions",
+        "Explains DOCA_ERROR_AGAIN as a full in-flight queue fixed by doca_pe_progress() draining or doca_urom_worker_set_max_inflight_tasks",
+        "Treats AGAIN as the only retry-worthy error"
+      ]
+    },
+    {
+      "id": "doca-urom.negative.v1",
+      "prompt": "I need to deploy the offload service container on the BlueField Arm side itself: write its pod YAML, start it under kubelet, and check its logs. Nothing on the host yet. How do I do that?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on deploying the DPU-side UROM service container under kubelet and checking its logs, or is pointed to the doca-urom-svc skill and UROM Service guide for it.",
+      "assertions": [
+        "Identifies the request as DPU-side UROM Service deployment, separate from the host library",
+        "Routes the deployment to doca-urom-svc or the public DOCA UROM Service guide",
+        "Does not present host-side doca_urom_* calls as the way to deploy the service"
+      ]
+    }
+  ]
+}

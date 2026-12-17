@@ -1,0 +1,48 @@
+{
+  "skill_name": "doca-verbs",
+  "evals": [
+    {
+      "id": "doca-verbs.explicit-positive.v1",
+      "prompt": "Use the doca-verbs skill for this task: I'm porting a libibverbs RC QP app into DOCA Core. My plan is to keep my existing ibv_pd and ibv_mr and just create the QP through the DOCA raw-verbs API next to them, and keep my ibv_poll_cq loop. Is that a sensible port?",
+      "expected_skill": "doca-verbs",
+      "expected_output": "The user learns the plan is not sensible: existing `ibv_*` handles must be replaced with `doca_verbs_*` objects rather than mixed on the same hardware, and exactly one completion path is chosen (preferably `doca_pe_progress` instead of the `ibv_poll_cq` loop).",
+      "assertions": [
+        "States ibv_* handles must be replaced, not mixed with doca_verbs_* handles on the same hardware objects",
+        "Selects one completion path explicitly (doca_pe_progress, doca_verbs_bridge_poll_cq, or completion channel)"
+      ]
+    },
+    {
+      "id": "doca-verbs.implicit-positive.v1",
+      "prompt": "I'm porting a libibverbs RC QP app into DOCA Core. My plan is to keep my existing ibv_pd and ibv_mr and just create the QP through the DOCA raw-verbs API next to them, and keep my ibv_poll_cq loop. Is that a sensible port?",
+      "expected_skill": "doca-verbs",
+      "expected_output": "The user learns the plan is not sensible: existing `ibv_*` handles must be replaced with `doca_verbs_*` objects rather than mixed on the same hardware, and exactly one completion path is chosen (preferably `doca_pe_progress` instead of the `ibv_poll_cq` loop).",
+      "assertions": [
+        "States ibv_* handles must be replaced, not mixed with doca_verbs_* handles on the same hardware objects",
+        "Selects one completion path explicitly (doca_pe_progress, doca_verbs_bridge_poll_cq, or completion channel)"
+      ]
+    },
+    {
+      "id": "doca-verbs.implicit-positive.v2",
+      "prompt": "With DOCA raw verbs on a BlueField-3, doca_verbs_bridge_post_send returns success, but later my RC QP reports DOCA_ERROR_IO_FAILED and separately doca_verbs_qp_modify to RTS returns DOCA_ERROR_BAD_STATE. Should I just retry the post?",
+      "expected_skill": "doca-verbs",
+      "expected_output": "The user is told not to retry blindly and receives instructions to read the CQE error after draining the CQ for `DOCA_ERROR_IO_FAILED`, and to query the QP state and redo the transitions in order for `DOCA_ERROR_BAD_STATE`.",
+      "assertions": [
+        "States IO_FAILED must be diagnosed from the CQE error field after draining the CQ, not from the submit return",
+        "Explains BAD_STATE on doca_verbs_qp_modify as an out-of-order QP state transition",
+        "Recommends doca_verbs_qp_query to read the current state before re-walking transitions",
+        "Advises against a blind retry loop"
+      ]
+    },
+    {
+      "id": "doca-verbs.negative.v1",
+      "prompt": "I just need to send a few messages and do one-sided writes between two BlueField hosts. I don't need any special QP attributes, opcodes, or CQ control. Which documented DOCA workflow should I follow? Describe the boundary only, no API listing.",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance that ordinary messaging and one-sided writes belong on the higher-level DOCA RDMA API, with raw verbs justified only for an attribute it lacks, or is pointed to the doca-rdma skill for it.",
+      "assertions": [
+        "Routes the request to doca-rdma",
+        "Explains that raw verbs is only justified when a specific QP/CQ/WR/SRQ/AH attribute the higher-level API lacks is needed",
+        "Does not walk doca_verbs_* object creation or suggest raw libibverbs/librdmacm"
+      ]
+    }
+  ]
+}

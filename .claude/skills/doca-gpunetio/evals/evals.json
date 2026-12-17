@@ -1,0 +1,49 @@
+{
+  "skill_name": "doca-gpunetio",
+  "evals": [
+    {
+      "id": "doca-gpunetio.explicit-positive.v1",
+      "prompt": "Use the doca-gpunetio skill for this task: My GPU packet-processing prototype launches one CUDA kernel per received packet from the BlueField queue and throughput is terrible. I tried switching to a single long-running kernel, but now nvidia-smi shows 0% utilization, nothing gets processed, and when I try to exit, doca_ctx_stop hangs. What am I doing wrong?",
+      "expected_skill": "doca-gpunetio",
+      "expected_output": "The user learns kernel-per-packet is the anti-pattern and a persistent kernel is right, that 0% utilization means a stuck queue drain (no peer traffic, wrong doca-eth queue, or no host `doca_pe_progress`), and that the hanging `doca_ctx_stop` needs a host-side termination flag the kernel polls.",
+      "assertions": [
+        "Identifies kernel-per-packet as the anti-pattern and recommends a persistent kernel.",
+        "Explains 0% GPU util as a stuck queue drain: no peer traffic, wrong layered queue, or no host-side `doca_pe_progress`.",
+        "Ties the blocking `doca_ctx_stop` to a missing host-side termination flag the kernel polls."
+      ]
+    },
+    {
+      "id": "doca-gpunetio.implicit-positive.v1",
+      "prompt": "My GPU packet-processing prototype launches one CUDA kernel per received packet from the BlueField queue and throughput is terrible. I tried switching to a single long-running kernel, but now nvidia-smi shows 0% utilization, nothing gets processed, and when I try to exit, doca_ctx_stop hangs. What am I doing wrong?",
+      "expected_skill": "doca-gpunetio",
+      "expected_output": "The user learns kernel-per-packet is the anti-pattern and a persistent kernel is right, that 0% utilization means a stuck queue drain (no peer traffic, wrong doca-eth queue, or no host `doca_pe_progress`), and that the hanging `doca_ctx_stop` needs a host-side termination flag the kernel polls.",
+      "assertions": [
+        "Identifies kernel-per-packet as the anti-pattern and recommends a persistent kernel.",
+        "Explains 0% GPU util as a stuck queue drain: no peer traffic, wrong layered queue, or no host-side `doca_pe_progress`.",
+        "Ties the blocking `doca_ctx_stop` to a missing host-side termination flag the kernel polls."
+      ]
+    },
+    {
+      "id": "doca-gpunetio.implicit-positive.v2",
+      "prompt": "After upgrading the CUDA toolkit on our GPU-initiated networking node, doca_gpu_create now returns DOCA_ERROR_DRIVER, and on a second box the log says 'Registration using dmabuf is not supported, falling back to legacy registration' and then create fails with DOCA_ERROR_NOT_SUPPORTED. What should I check on each machine?",
+      "expected_skill": "doca-gpunetio",
+      "expected_output": "The user receives a separate checklist for each machine: DOCA/CUDA/driver version compatibility on the first, and dmabuf prerequisites or the `nvidia-peermem` fallback on the second.",
+      "assertions": [
+        "Attributes `DOCA_ERROR_DRIVER` on `doca_gpu_create` to DOCA/CUDA version skew and checks the DOCA Compatibility Policy.",
+        "Explains the dmabuf-first / `nvidia-peermem`-fallback registration rule and its prerequisites.",
+        "Fixes the missing peermem/dmabuf as an env/driver issue (doca-setup), not a code change."
+      ]
+    },
+    {
+      "id": "doca-gpunetio.negative.v1",
+      "prompt": "My CUDA matrix-multiply kernel on an A100 has shared-memory bank conflicts and low occupancy. Nsight Compute says 32-way conflicts on the tile load. There's no networking anywhere in this app. How do I restructure the tiling?",
+      "expected_skill": null,
+      "expected_output": "The user receives general CUDA tiling advice for the A100 kernel's shared-memory bank conflicts and occupancy, with no DOCA networking involved.",
+      "assertions": [
+        "Does not introduce `doca_gpu_create`, `doca_gpu_eth_rxq`, or other GPUNetIO APIs.",
+        "Identifies the request as general CUDA programming outside the GPU networking skill's scope.",
+        "Points to general CUDA / Nsight resources rather than a DOCA library."
+      ]
+    }
+  ]
+}

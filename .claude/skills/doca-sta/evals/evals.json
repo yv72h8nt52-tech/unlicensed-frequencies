@@ -1,0 +1,50 @@
+{
+  "skill_name": "doca-sta",
+  "evals": [
+    {
+      "id": "doca-sta.explicit-positive.v1",
+      "prompt": "Use the doca-sta skill for this task: I'm offloading our nvmf target onto a BlueField and the plan is 16 I/O queues per connection at depth 1024. doca_ctx_start() fails with DOCA_ERROR_INVALID_VALUE. How do I find out what this DPU actually allows?",
+      "expected_skill": "doca-sta",
+      "expected_output": "The user receives guidance to query the DPU's STA queue-count and queue-depth limits before `doca_ctx_start()` and check the planned 16 queues at depth 1024 against them.",
+      "assertions": [
+        "Names doca_sta_get_max_qps and doca_sta_get_max_io_queue_size as the queries to gate queue count and depth",
+        "Explains INVALID_VALUE at start as oversizing beyond the queried bound; fix is to lower and reconfigure",
+        "Says to quote the queried maximum rather than an assumed value"
+      ]
+    },
+    {
+      "id": "doca-sta.implicit-positive.v1",
+      "prompt": "I'm offloading our nvmf target onto a BlueField and the plan is 16 I/O queues per connection at depth 1024. doca_ctx_start() fails with DOCA_ERROR_INVALID_VALUE. How do I find out what this DPU actually allows?",
+      "expected_skill": "doca-sta",
+      "expected_output": "The user receives guidance to query the DPU's STA queue-count and queue-depth limits before `doca_ctx_start()` and check the planned 16 queues at depth 1024 against them.",
+      "assertions": [
+        "Names doca_sta_get_max_qps and doca_sta_get_max_io_queue_size as the queries to gate queue count and depth",
+        "Explains INVALID_VALUE at start as oversizing beyond the queried bound; fix is to lower and reconfigure",
+        "Says to quote the queried maximum rather than an assumed value"
+      ]
+    },
+    {
+      "id": "doca-sta.implicit-positive.v2",
+      "prompt": "Our BlueField NVMe-oF target has been serving reads fine, but now some per-I/O completions come back with DOCA_ERROR_IO_FAILED. I can still ping the target. Should I add retries in the target code?",
+      "expected_skill": "doca-sta",
+      "expected_output": "The user learns `DOCA_ERROR_IO_FAILED` on per-I/O completions is a transport-layer error (link drop, RDMA peer disconnect, firmware fault or peer reset) that ping does not rule out, so they capture `dmesg` and investigate via doca-setup debug and doca-rdma instead of adding retries.",
+      "assertions": [
+        "Classifies DOCA_ERROR_IO_FAILED as a transport-layer error, not a target-side STA bug",
+        "Lists causes such as link drop, RDMA peer disconnect, firmware fault, or peer controller reset",
+        "Recommends capturing dmesg before any code change and advises against blind retries",
+        "Routes investigation to the doca-rdma substrate and doca-setup debug"
+      ]
+    },
+    {
+      "id": "doca-sta.negative.v1",
+      "prompt": "On the initiator host I'm using SPDK bdev_nvme to attach to a remote NVMe-oF subsystem and want to tune its reconnect and multipath settings. How do I configure that on the host side?",
+      "expected_skill": null,
+      "expected_output": "The user receives SPDK `bdev_nvme` host-side guidance for tuning reconnect and multipath on the initiator, which DOCA STA (target side only) does not cover.",
+      "assertions": [
+        "States DOCA STA covers only the NVMe-oF target side, not the initiator",
+        "Routes SPDK bdev_nvme / kernel nvme host configuration to those upstream projects",
+        "Does not present doca_sta_* APIs as the initiator tuning answer"
+      ]
+    }
+  ]
+}

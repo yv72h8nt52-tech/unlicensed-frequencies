@@ -1,0 +1,51 @@
+{
+  "skill_name": "doca-comm-channel-admin",
+  "evals": [
+    {
+      "id": "doca-comm-channel-admin.explicit-positive.v1",
+      "prompt": "Use the doca-comm-channel-admin skill for this task: On our x86 host the DOCA tool that dumps host-to-DPU comch servers and connections exits with a non-zero code and prints nothing in its tables; stderr mentions resourcedump. Does that mean no channels exist?",
+      "expected_skill": "doca-comm-channel-admin",
+      "expected_output": "The user learns the non-zero exit with `resourcedump` stderr is a setup failure, not proof that no channels exist, checks MFT, `resourcedump` on `PATH` and privilege via `doca-setup ## debug`, and reads the tables only after a clean exit-0 scan.",
+      "assertions": [
+        "States the failure is a setup problem, not evidence that no channels exist",
+        "Checks MFT installation, `resourcedump` on `PATH`, and privilege",
+        "Routes the remediation to `doca-setup ## debug`",
+        "Requires a clean exit 0 scan with both tables before interpreting rows"
+      ]
+    },
+    {
+      "id": "doca-comm-channel-admin.implicit-positive.v1",
+      "prompt": "On our x86 host the DOCA tool that dumps host-to-DPU comch servers and connections exits with a non-zero code and prints nothing in its tables; stderr mentions resourcedump. Does that mean no channels exist?",
+      "expected_skill": "doca-comm-channel-admin",
+      "expected_output": "The user learns the non-zero exit with `resourcedump` stderr is a setup failure, not proof that no channels exist, checks MFT, `resourcedump` on `PATH` and privilege via `doca-setup ## debug`, and reads the tables only after a clean exit-0 scan.",
+      "assertions": [
+        "States the failure is a setup problem, not evidence that no channels exist",
+        "Checks MFT installation, `resourcedump` on `PATH`, and privilege",
+        "Routes the remediation to `doca-setup ## debug`",
+        "Requires a clean exit 0 scan with both tables before interpreting rows"
+      ]
+    },
+    {
+      "id": "doca-comm-channel-admin.implicit-positive.v2",
+      "prompt": "My host-side comch client says it is connected, but when I scan comch connections on the host the server my DPU app registered doesn't appear in the table. The scan exited 0 and printed both tables. Should I pass the BlueField's PCIe address to narrow it down, or reset the channel?",
+      "expected_skill": "doca-comm-channel-admin",
+      "expected_output": "The user is told the scan takes no PCIe filter and cannot reset channels, and receives instructions to run the same scan on the BlueField Arm side and compare both tables against the connection callback.",
+      "assertions": [
+        "Refuses to add a PCIe/device-scope argument because the scan takes no arguments",
+        "Runs the same zero-argument scan on the other (BlueField Arm) side and compares tables",
+        "Cross-checks against the program-side connection callback (CONNECTED) via doca-comch",
+        "States the tool cannot reset or drain a channel and routes that to doca-comch or doca-setup / doca-hardware-safety"
+      ]
+    },
+    {
+      "id": "doca-comm-channel-admin.negative.v1",
+      "prompt": "I'm writing the C code for a host-to-BlueField control-plane channel: create the comch server on the DPU, accept the client, and send fixed-size messages with completion callbacks. How should I structure the producer/consumer side and size the queues?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on structuring the DOCA Comch server/client code, completion callbacks and producer/consumer queue sizing, or is pointed to the doca-comch skill for it.",
+      "assertions": [
+        "Routes the programming question to the doca-comch library skill",
+        "Does not offer the read-only channel scan tool as the way to create or send on channels"
+      ]
+    }
+  ]
+}

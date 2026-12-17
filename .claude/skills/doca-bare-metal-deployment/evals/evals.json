@@ -1,0 +1,50 @@
+{
+  "skill_name": "doca-bare-metal-deployment",
+  "evals": [
+    {
+      "id": "doca-bare-metal-deployment.explicit-positive.v1",
+      "prompt": "Use the doca-bare-metal-deployment skill for this task: My DOCA app runs fine for a split second on the host and then exits with status 1. The only stderr line is \"EAL: Cannot get hugepage information\". No container, I'm just launching ./my_app from bash on an x86 server with a BlueField-3 NIC. What's wrong and how do I fix it?",
+      "expected_skill": "doca-bare-metal-deployment",
+      "expected_output": "The user receives an explanation that the EAL hugepage error means usable hugepages are not reserved, with instructions to reserve hugepages on the host (the doca-setup configure step) and relaunch the app.",
+      "assertions": [
+        "Classifies the symptom as the starts-then-exits-immediately layer (layer 2), not a device or library bug",
+        "Names missing hugepage reservation as the cause of the EAL hugepage-information error",
+        "Points hugepage reservation to doca-setup ## configure step 4"
+      ]
+    },
+    {
+      "id": "doca-bare-metal-deployment.implicit-positive.v1",
+      "prompt": "My DOCA app runs fine for a split second on the host and then exits with status 1. The only stderr line is \"EAL: Cannot get hugepage information\". No container, I'm just launching ./my_app from bash on an x86 server with a BlueField-3 NIC. What's wrong and how do I fix it?",
+      "expected_skill": "doca-bare-metal-deployment",
+      "expected_output": "The user receives an explanation that the EAL hugepage error means usable hugepages are not reserved, with instructions to reserve hugepages on the host (the doca-setup configure step) and relaunch the app.",
+      "assertions": [
+        "Classifies the symptom as the starts-then-exits-immediately layer (layer 2), not a device or library bug",
+        "Names missing hugepage reservation as the cause of the EAL hugepage-information error",
+        "Points hugepage reservation to doca-setup ## configure step 4"
+      ]
+    },
+    {
+      "id": "doca-bare-metal-deployment.implicit-positive.v2",
+      "prompt": "I wrapped my DOCA packet-processing binary in a systemd unit on the BlueField Arm with Restart=always. journalctl shows it restarting every few seconds with the same exit code and the restart counter is over 300. Should I just raise RestartSec or what?",
+      "expected_skill": "doca-bare-metal-deployment",
+      "expected_output": "The user learns to stop the restart loop with `systemctl stop <unit>` instead of tuning RestartSec, read the unit's last full log with `journalctl -u <unit>`, and find the root cause through the lower layers (including OOM in `dmesg`) before re-enabling it.",
+      "assertions": [
+        "Instructs stopping the unit with `systemctl stop <unit>` before any other change",
+        "Reads the failed unit's own logs (e.g. `journalctl -u <unit>`) to find the root cause before re-enabling the service",
+        "Walks the lower taxonomy layers (including checking `dmesg` for OOM) to find the root cause",
+        "Rejects simply tuning RestartSec or keeping `Restart=always` looping as a fix"
+      ]
+    },
+    {
+      "id": "doca-bare-metal-deployment.negative.v1",
+      "prompt": "My doca-firefly service container is defined in a static-pod YAML in /etc/kubelet.d on the BlueField, but the pod never reaches Ready 1/1 under kubelet. How do I debug the pod spec and image pull?",
+      "expected_skill": null,
+      "expected_output": "The user receives kubelet static-pod debugging guidance for the doca-firefly pod (pod spec, kubelet logs, image pull) instead of bare-metal launch steps, or is pointed to the container-deployment and doca-firefly skills that cover it.",
+      "assertions": [
+        "Does not prescribe bare-metal launch steps such as systemd units, tmux, or `numactl` pinning for this pod",
+        "Routes the static-pod/kubelet debugging to doca-container-deployment",
+        "Mentions the per-service skill for doca-firefly for service-specific details"
+      ]
+    }
+  ]
+}

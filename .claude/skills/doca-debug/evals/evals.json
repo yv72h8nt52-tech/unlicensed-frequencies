@@ -1,0 +1,51 @@
+{
+  "skill_name": "doca-debug",
+  "evals": [
+    {
+      "id": "doca-debug.explicit-positive.v1",
+      "prompt": "Use the doca-debug skill for this task: My DOCA sample starts and exits with no output at all, and I can't tell whether it even opened the device. It's the release build, I've set nothing special. How do I get it to tell me what it's doing?",
+      "expected_skill": "doca-debug",
+      "expected_output": "The user receives instructions to raise DOCA log verbosity (for example `--sdk-log-level` or `DOCA_LOG_LEVEL`) and to use the trace build of the library, because the release build hides those log lines.",
+      "assertions": [
+        "Recommends `--sdk-log-level 70` (TRACE) or the numeric levels 10-70 to raise verbosity",
+        "Mentions `DOCA_LOG_LEVEL` or `doca_log_backend_set_sdk_level(<level>)` as alternative verbosity controls",
+        "Explains that the release flavor does not emit the extra lines and the trace flavor (`doca-<library>-trace`) is needed",
+        "Has the user collect `doca_caps --list-devs` and/or `dmesg | tail -100` as read-only evidence before changing code"
+      ]
+    },
+    {
+      "id": "doca-debug.implicit-positive.v1",
+      "prompt": "My DOCA sample starts and exits with no output at all, and I can't tell whether it even opened the device. It's the release build, I've set nothing special. How do I get it to tell me what it's doing?",
+      "expected_skill": "doca-debug",
+      "expected_output": "The user receives instructions to raise DOCA log verbosity (for example `--sdk-log-level` or `DOCA_LOG_LEVEL`) and to use the trace build of the library, because the release build hides those log lines.",
+      "assertions": [
+        "Recommends `--sdk-log-level 70` (TRACE) or the numeric levels 10-70 to raise verbosity",
+        "Mentions `DOCA_LOG_LEVEL` or `doca_log_backend_set_sdk_level(<level>)` as alternative verbosity controls",
+        "Explains that the release flavor does not emit the extra lines and the trace flavor (`doca-<library>-trace`) is needed",
+        "Has the user collect `doca_caps --list-devs` and/or `dmesg | tail -100` as read-only evidence before changing code"
+      ]
+    },
+    {
+      "id": "doca-debug.implicit-positive.v2",
+      "prompt": "My DOCA app was working last week on a BlueField-3 host. After someone upgraded packages it now fails at startup with a DOCA_ERROR_NOT_SUPPORTED and nobody touched the code. How should I approach this?",
+      "expected_skill": "doca-debug",
+      "expected_output": "The user receives a bottom-up diagnosis plan that starts by checking DOCA install and version consistency after the package upgrade instead of changing the application code.",
+      "assertions": [
+        "Starts with install/version checks (layers 1-2) rather than editing application code",
+        "Gives the version chain `pkg-config --modversion doca-common`, `cat /opt/mellanox/doca/applications/VERSION`, and `doca_caps --version` for the user to run",
+        "Treats a version mismatch as the first fix target (re-aligning the install, e.g. via doca-setup) before higher-layer diagnosis"
+      ]
+    },
+    {
+      "id": "doca-debug.negative.v1",
+      "prompt": "Nothing is broken. I'm starting a new DOCA application from scratch and want the normal flow: which shipped sample to copy, how to compile it with meson and pkg-config, and the order of create/start/stop calls.",
+      "expected_skill": null,
+      "expected_output": "The user receives the normal new-application workflow: copy a shipped DOCA sample, build it with meson and pkg-config, and follow the create/start/stop call order, with no debugging steps.",
+      "assertions": [
+        "Does not walk the 7-layer debug ladder or demand a debug capture triple for a request with no symptom",
+        "Gives or routes to the normal build/first-app/lifecycle workflow (doca-programming-guide territory)",
+        "Points to the per-library skill or library guide for library-specific details"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "skill_name": "doca-dts",
+  "evals": [
+    {
+      "id": "doca-dts.explicit-positive.v1",
+      "prompt": "Use the doca-dts skill for this task: I'm running NVIDIA's telemetry container from NGC on an x86_64 server with a ConnectX-7 and no GPU. I used the tag 1.26.5-doca3.5.0 and copied the run command from a colleague, which includes --gpus all. The container exits a second after start and `docker logs` says no such container. What's going on?",
+      "expected_skill": "doca-dts",
+      "expected_output": "The user learns the x86 host needs a `-host` tag copied from the NGC tag list (the plain `1.26.5-doca3.5.0` is a DPU image), that `no such container` means the exited container was auto-removed by `--rm`, and that `--gpus all` must be dropped on a GPU-less host.",
+      "assertions": [
+        "Flags that the `1.26.5-doca3.5.0` tag lacks the `-host` suffix the x86 host (docker) shape needs, and says to copy a `-host` tag from the NGC tag list",
+        "Explains `no such container` as the exited container having been auto-removed (`--rm`)",
+        "Says to drop `--gpus all` because the host has no NVIDIA GPU (`nvidia-smi -L`)"
+      ]
+    },
+    {
+      "id": "doca-dts.implicit-positive.v1",
+      "prompt": "I'm running NVIDIA's telemetry container from NGC on an x86_64 server with a ConnectX-7 and no GPU. I used the tag 1.26.5-doca3.5.0 and copied the run command from a colleague, which includes --gpus all. The container exits a second after start and `docker logs` says no such container. What's going on?",
+      "expected_skill": "doca-dts",
+      "expected_output": "The user learns the x86 host needs a `-host` tag copied from the NGC tag list (the plain `1.26.5-doca3.5.0` is a DPU image), that `no such container` means the exited container was auto-removed by `--rm`, and that `--gpus all` must be dropped on a GPU-less host.",
+      "assertions": [
+        "Flags that the `1.26.5-doca3.5.0` tag lacks the `-host` suffix the x86 host (docker) shape needs, and says to copy a `-host` tag from the NGC tag list",
+        "Explains `no such container` as the exited container having been auto-removed (`--rm`)",
+        "Says to drop `--gpus all` because the host has no NVIDIA GPU (`nvidia-smi -L`)"
+      ]
+    },
+    {
+      "id": "doca-dts.implicit-positive.v2",
+      "prompt": "In our DPF cluster I deployed the telemetry DPUService and set configMapData.prometheus.port to 9200, but scraping the service on 9200 times out and the DPU-side pods look Running. I also want to add ethtool counters. What should I change?",
+      "expected_skill": "doca-dts",
+      "expected_output": "The user learns that in this DPF/DPUService shape `configMapData.prometheus.port` must equal `spec.configPorts` (and `exposedPorts` if present), and that ethtool counters are added through the `DPUService` `configMapData` values, never the in-pod ini.",
+      "assertions": [
+        "Identifies the deployment as shape (C) DPF / DPUService",
+        "States `configMapData.prometheus.port` must equal `spec.configPorts` (and `exposedPorts` if present), checked with `helm show values`",
+        "Adds the ethtool provider through the `DPUService` `configMapData` values, not by editing the in-pod ini",
+        "Verifies with DPUService conditions all True and a `/metrics` scrape showing new counters"
+      ]
+    },
+    {
+      "id": "doca-dts.implicit-positive.v3",
+      "prompt": "After upgrading the built-in telemetry service on my BlueField to a newer NGC version, none of the new default providers show up and my Fluent Bit forwarding destination silently went back to localhost. Why, and how do I fix it without losing my edits?",
+      "expected_skill": "doca-dts",
+      "expected_output": "The user learns `telemetry-init.sh` only fills an empty config dir, so they hand-merge the missing key or reset the dir, and that `enable-fluent-forward.sh` overwrites `fluent_bit_configs` with the upgrade yaml's default `-i=127.0.0.1 -p=24224` on every init, so the edit is re-applied to the new yaml.",
+      "assertions": [
+        "Explains `telemetry-init.sh` only generates defaults when the config dir is empty",
+        "Offers hand-merge of the missing key or a config reset (delete config dir contents, restart DTS)",
+        "Explains the upgrade yaml's default `-i=127.0.0.1 -p=24224` and that `enable-fluent-forward.sh` overwrites `fluent_bit_configs` on every init"
+      ]
+    },
+    {
+      "id": "doca-dts.negative.v1",
+      "prompt": "How do I call doca_telemetry_exporter_* functions from my own C application to define a custom schema and publish my own counters? Which headers and pkg-config module do I need?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance on the DOCA Telemetry Exporter C API for defining a custom schema and publishing counters, including its header and pkg-config module, or is pointed to the doca-telemetry-exporter skill for it.",
+      "assertions": [
+        "Declines to author exporter-library C code as a service-deployment answer",
+        "Names the `libs/doca-telemetry-exporter` skill as the owner of `doca_telemetry_exporter_*` API questions",
+        "Does not propose `dts_config.ini` edits or container deployment as the solution"
+      ]
+    },
+    {
+      "id": "doca-dts.negative.v2",
+      "prompt": "I need to install the DOCA Platform Framework operator on a fresh Kubernetes cluster and provision my first DPUs with a DPUSet. Walk me through the operator install.",
+      "expected_skill": null,
+      "expected_output": "The user receives pointers to the DPF documentation and the public `NVIDIA/doca-platform` repository for installing the DPF operator and provisioning DPUs with a DPUSet.",
+      "assertions": [
+        "Declines to provide DPF operator install / DPU provisioning steps",
+        "Routes to the DPF documentation `docs.nvidia.com/networking/display/dpf/` and/or `github.com/NVIDIA/doca-platform`"
+      ]
+    }
+  ]
+}

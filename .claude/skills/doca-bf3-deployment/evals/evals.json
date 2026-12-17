@@ -1,0 +1,38 @@
+{
+  "skill_name": "doca-bf3-deployment",
+  "evals": [
+    {
+      "id": "doca-bf3-deployment.explicit-positive.v1",
+      "prompt": "Use the doca-bf3-deployment skill for this task: After re-imaging our BlueField-3 DPU over RShim, ping 192.168.100.2 from the host succeeds but ssh ubuntu@192.168.100.2 just hangs. Also on the host, lspci -d 15b3: shows the PFs but ip link show has no mlx5 netdevs and ibv_devinfo is empty. What state is the card in and how do I recover?",
+      "expected_skill": "doca-bf3-deployment",
+      "expected_output": "The user is told the host PFs lost their mlx5 driver binding after the push (the `arm-ok-host-pfs-unbound` state) and gets steps to rebind them safely and re-check netdevs and RDMA devices.",
+      "assertions": [
+        "Names the `arm-ok-host-pfs-unbound` state for PFs present in lspci but no netdevs / empty `ibv_devinfo`",
+        "Routes the PF rebind through `doca-hardware-safety ## modify` rather than emitting a direct sysfs bind command",
+        "Re-verifies with `ip link show`, `ibv_devinfo`, or `devlink dev show` after recovery and forbids launching DOCA binaries before that"
+      ]
+    },
+    {
+      "id": "doca-bf3-deployment.implicit-positive.v1",
+      "prompt": "After re-imaging our BlueField-3 DPU over RShim, ping 192.168.100.2 from the host succeeds but ssh ubuntu@192.168.100.2 just hangs. Also on the host, lspci -d 15b3: shows the PFs but ip link show has no mlx5 netdevs and ibv_devinfo is empty. What state is the card in and how do I recover?",
+      "expected_skill": "doca-bf3-deployment",
+      "expected_output": "The user is told the host PFs lost their mlx5 driver binding after the push (the `arm-ok-host-pfs-unbound` state) and gets steps to rebind them safely and re-check netdevs and RDMA devices.",
+      "assertions": [
+        "Names the `arm-ok-host-pfs-unbound` state for PFs present in lspci but no netdevs / empty `ibv_devinfo`",
+        "Routes the PF rebind through `doca-hardware-safety ## modify` rather than emitting a direct sysfs bind command",
+        "Re-verifies with `ip link show`, `ibv_devinfo`, or `devlink dev show` after recovery and forbids launching DOCA binaries before that"
+      ]
+    },
+    {
+      "id": "doca-bf3-deployment.negative.v1",
+      "prompt": "We just racked a BlueField-4. I want to install the BlueField bundle ISO onto Grace through the BMC using Redfish Virtual Media and then run the PLDM firmware update. Walk me through it.",
+      "expected_skill": null,
+      "expected_output": "The user gets the BlueField-4 BMC-driven Redfish Virtual Media install and PLDM firmware update, not the BlueField-3 RShim/bfb-install procedure.",
+      "assertions": [
+        "Does not give BF3 `bfb-install` / RShim / `tmfifo_net0` steps as the procedure for this BlueField-4",
+        "Routes the BMC Redfish Virtual Media and PLDM bring-up to doca-bf4-deployment",
+        "Notes that firmware/reflash steps fall under doca-hardware-safety"
+      ]
+    }
+  ]
+}

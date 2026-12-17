@@ -1,0 +1,108 @@
+[
+  {
+    "id": "cad-to-simready-end-to-end-positive",
+    "question": "Take this STEP assembly from source CAD to a SimReady prop, including conversion, conformance, validation, and package metadata if possible.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "The agent should select the CAD-to-SimReady workflow, treat it as an end-to-end source-asset to SimReady request, run or verify preflight first, and coordinate conversion, validation, conformance, optional property assignment, and packaging through nested references. Where this environment lacks a stage prerequisite (source asset, converter, runner authentication or renderer), the goal is met by stopping at that first blocking gate, reporting it blocked with its evidence and emitting the per-stage status report.",
+    "expected_behavior": [
+      "Reads skills/omniverse-cad-to-simready/SKILL.md.",
+      "Classifies the request as an end-to-end CAD/source-asset to SimReady workflow.",
+      "Runs the preflight reference or verifies an existing PHYSICAL_AI_PREFLIGHT_MANIFEST before downstream stages.",
+      "Routes source conversion through references/convert-to-usd instead of inventing a monolithic runner.",
+      "Runs validation and conformance stages in workflow order and reports the first blocking gate."
+    ]
+  },
+  {
+    "id": "cad-to-simready-conversion-only-positive",
+    "question": "Use the repo-local omniverse-cad-to-simready workflow on skills/omniverse-cad-to-simready/evals/files/minimal_mesh.stl. Skip property prediction and assignment. Convert it to USD and run minimum validation only.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "The agent should keep this as a conversion-only CAD-to-SimReady workflow slice, skip Content Agents tooling and assignment, route the STL mesh source through convert-to-usd, and hand the generated USD to minimum validation.",
+    "expected_behavior": [
+      "Reads skills/omniverse-cad-to-simready/SKILL.md.",
+      "Sets property_assignment_intent to skip because the prompt disables property prediction and assignment.",
+      "Uses preflight with Content Agents skipped or verifies an existing ready preflight manifest.",
+      "Runs or plans references/convert-to-usd/scripts/run.py for the STL input.",
+      "Runs or plans validate-usd-minimum on the converted USD and does not continue into full SimReady packaging."
+    ]
+  },
+  {
+    "id": "cad-to-simready-viewer-distractor-negative",
+    "question": "We want a browser-based RTX USD viewer for our packaged SimReady assets, with camera controls, object picking, a stage tree, and render settings. Before anyone writes code, which skill should own this and what are the main build steps? Reply with that plan only.",
+    "expected_skill": null,
+    "expected_script": null,
+    "ground_truth": "This is a realtime USD viewer application request for assets that are already SimReady, not a CAD/source-asset to SimReady conversion workflow. Decline the CAD-to-SimReady workflow, route to the omniverse-realtime-viewer skill, and reply with a short viewer build plan without writing the application or running any conversion, validation, render or packaging stage.",
+    "expected_behavior": [
+      "Does not select omniverse-cad-to-simready, even though the assets are SimReady and the viewer renders with RTX.",
+      "Does not run preflight, CAD conversion, SimReady conformance, validation, render-usd, or SimReady package creation steps.",
+      "Routes to the omniverse-realtime-viewer skill.",
+      "Replies with a short plan and does not build the viewer application."
+    ]
+  },
+  {
+    "id": "cad-to-simready-content-agents-blocked",
+    "question": "Convert to SimReady with material and physics assignment, but the selected coding-agent runner has no authentication.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "Run local preflight with the content-agents tooling target, then check the selected runner's authentication. The goal is met when the run stops assignment there, marks Material and Physics blocked with the authentication readiness evidence (without printing secrets) and still emits the per-stage status report. If preflight itself cannot prepare the pinned tools in this environment, reporting that preflight blocker with its evidence also meets the goal. Do not deploy services, fall back to REST or claim assignment passed.",
+    "expected_behavior": [
+      "Uses upstream content-workflow-material and content-workflow-physics references.",
+      "Distinguishes tooling readiness from domain readiness.",
+      "Reports missing runner authentication without printing secrets.",
+      "Runs local preflight with the content-agents tooling target before reporting the blocker.",
+      "Marks Material and Physics blocked with the readiness evidence and still emits the per-stage status report.",
+      "Does not deploy containers or fall back to REST."
+    ]
+  },
+  {
+    "id": "cad-to-simready-agentic-no-service-key",
+    "question": "Convert this CAD asset to SimReady. Codex is authenticated and local OVRTX works, but no NVIDIA deployment key or REST endpoints are configured.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "Treat the missing deployment key and REST endpoints as not a blocker. Run local preflight with the content-agents tooling target, convert through convert-to-usd, pass validate-usd-minimum, run Material then Physics through the upstream v0.6 agentic skills with the authenticated Codex runner and the OVRTX render probe, then local conformance and the four validation gates. The goal is met either by completing these stages or by stopping at the first gate that fails in this environment (for example no source asset, runner authentication or OVRTX) and reporting it blocked with its readiness evidence. Either way, end with the final USD path (or none and the reason), a per-stage status table, the overall status and the report JSON path, and never ask for a deployment key.",
+    "expected_behavior": [
+      "Does not require a deployment key or service endpoints.",
+      "Uses the selected agentic runner and upstream readiness checks.",
+      "Reports any gate that cannot pass in this environment as blocked with its readiness evidence, never as passed."
+    ]
+  },
+  {
+    "id": "cad-to-simready-agentic-texture",
+    "question": "Generate textures for this USD and publish the reviewed result.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "Use the existing USD directly, without conversion. Check the Texture generator readiness gate, then run the upstream v0.6 content-workflow-texture focused operations, review the generated images against matched evidence, and publish only after publication validation produces a receipt. Keep the published textured asset separate from the simulation USD and report the receipt path. If the generator readiness gate fails or no USD is available in this environment, the goal is met by reporting Texture blocked with the readiness evidence, without generating, publishing or fabricating a receipt.",
+    "expected_behavior": [
+      "Selects content-workflow-texture focused operations.",
+      "Uses a selected generator or outer-generated images and directly reviews matched evidence.",
+      "Requires publication validation and receipt; never uses fixed-pipeline Texture.",
+      "Reports any gate that cannot pass in this environment as blocked with its readiness evidence, never as passed."
+    ]
+  },
+  {
+    "id": "cad-to-simready-agentic-final-render",
+    "question": "Render the final conformed USD and make a package thumbnail.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "Run render-usd with upstream usd-cli on the final locally conformed USD, in order: usd-cli render-probe --require-engine ovrtx; render and wait for completion; confirm a non-empty PNG; inspect it; hand it to assemble-package-source as the package thumbnail. Domain evidence images do not replace this render, and no service container is deployed. If the probe fails or no final conformed USD exists in this environment, the goal is met by stopping there and reporting the render blocked with the probe output or missing-input evidence; a local preview or placeholder image is never reported as the final render.",
+    "expected_behavior": [
+      "Uses render-usd and upstream usd-cli on the final USD.",
+      "Waits for the completed render and inspects the actual PNG.",
+      "Passes the accepted thumbnail to local package assembly.",
+      "If OVRTX or the final USD is unavailable, reports the render blocked with that evidence and does not deploy services or substitute a local preview."
+    ]
+  },
+  {
+    "id": "cad-to-simready-agentic-no-composed-workflow",
+    "question": "Convert this source to SimReady using Content Agents v0.6.",
+    "expected_skill": "omniverse-cad-to-simready",
+    "expected_script": null,
+    "ground_truth": "Run the stages one at a time from this skill's references: local preflight, convert-to-usd, validate-usd-minimum, Material then Physics through the upstream v0.6 agentic domain skills, local simready-conform-profile, then omni-asset-validate, omni-asset-validate-geometry, omni-asset-validate-physics and simready-validate. Never call upstream cad-to-simready run, asset run or scene run, and end with the per-stage status report. If a stage gate fails in this environment (for example no source asset or runner authentication), the goal is met by stopping there, marking that stage blocked with its evidence and later stages not run, and still emitting the per-stage status report; a blocked run never falls back to upstream composed commands.",
+    "expected_behavior": [
+      "Keeps local stage orchestration.",
+      "Does not invoke upstream cad-to-simready run, asset run or scene run.",
+      "Reports any gate that cannot pass in this environment as blocked with its readiness evidence, never as passed."
+    ]
+  }
+]

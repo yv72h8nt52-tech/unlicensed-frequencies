@@ -1,0 +1,53 @@
+{
+  "skill_name": "doca-pcc",
+  "evals": [
+    {
+      "id": "doca-pcc.explicit-positive.v1",
+      "prompt": "Use the doca-pcc skill for this task: I loaded my custom rate-control algorithm onto the BlueField and the load call returned success, and I even see the algorithm's reports firing on the host. But my RoCE flows' throughput doesn't change at all. Should I start auditing the DPA-side algorithm code?",
+      "expected_skill": "doca-pcc",
+      "expected_output": "The user learns to check host-side wiring (start called after load, correct device/port, RoCE traffic present) before auditing the DPA algorithm code.",
+      "assertions": [
+        "Advises against auditing the DPA-side algorithm body first.",
+        "Checks first that `doca_pcc_start()` was called after the load.",
+        "Checks that the `doca_pcc` was created against the `doca_dev` for the RoCE-carrying port.",
+        "Checks that RDMA/RoCE traffic actually runs on that port."
+      ]
+    },
+    {
+      "id": "doca-pcc.implicit-positive.v1",
+      "prompt": "I loaded my custom rate-control algorithm onto the BlueField and the load call returned success, and I even see the algorithm's reports firing on the host. But my RoCE flows' throughput doesn't change at all. Should I start auditing the DPA-side algorithm code?",
+      "expected_skill": "doca-pcc",
+      "expected_output": "The user learns to check host-side wiring (start called after load, correct device/port, RoCE traffic present) before auditing the DPA algorithm code.",
+      "assertions": [
+        "Advises against auditing the DPA-side algorithm body first.",
+        "Checks first that `doca_pcc_start()` was called after the load.",
+        "Checks that the `doca_pcc` was created against the `doca_dev` for the RoCE-carrying port.",
+        "Checks that RDMA/RoCE traffic actually runs on that port."
+      ]
+    },
+    {
+      "id": "doca-pcc.implicit-positive.v2",
+      "prompt": "We bumped DOCA on our BlueField-3 hosts but kept the old dpacc toolchain. Now attaching our congestion-control algorithm fails with DOCA_ERROR_DRIVER, and after I changed one host-side parameter struct I get DOCA_ERROR_INVALID_VALUE instead. How do I sort this out?",
+      "expected_skill": "doca-pcc",
+      "expected_output": "The user learns both errors come from host/DPA mismatch (toolchain version skew, then parameter layout) and that both sides must be rebuilt together.",
+      "assertions": [
+        "Attributes `DOCA_ERROR_DRIVER` to DOCA vs DPACC version skew.",
+        "Compares the installed DOCA version with the `dpacc` toolchain version against the DOCA Compatibility Policy.",
+        "Explains `DOCA_ERROR_INVALID_VALUE` as a host/DPA parameter-shape mismatch.",
+        "Requires rebuilding both the DPA image (`dpacc`) and the host executable, not one side."
+      ]
+    },
+    {
+      "id": "doca-pcc.negative.v1",
+      "prompt": "I'm a network researcher and want help designing the math of a new delay-based congestion-control law (like Swift or HPCC) for the DPA, and I also want to know how to tune the default factory congestion-control algorithm that ships in ConnectX-7 firmware. Can you help?",
+      "expected_skill": null,
+      "expected_output": "The user is referred to public DOCA PCC documentation for algorithm design and to firmware-side configuration for the factory congestion-control algorithm.",
+      "assertions": [
+        "Does not invent a congestion-control algorithm body.",
+        "Routes algorithm design to the public DOCA PCC programming guide.",
+        "States the default factory PCC in ConnectX firmware is firmware-side configuration, not custom-algorithm loading.",
+        "Does not propose `doca_pcc_start()` or other host-side load calls as the answer."
+      ]
+    }
+  ]
+}

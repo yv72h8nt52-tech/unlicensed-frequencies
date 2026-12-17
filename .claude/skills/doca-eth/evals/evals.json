@@ -1,0 +1,49 @@
+{
+  "skill_name": "doca-eth",
+  "evals": [
+    {
+      "id": "doca-eth.explicit-positive.v1",
+      "prompt": "Use the doca-eth skill for this task: I'm writing a DOCA packet receiver for fixed 1500-byte MTU traffic at 100 Gb/s on a ConnectX-7. Which receive-queue type should I pick, what do I query on the device first, and what has to be set before I start the queue?",
+      "expected_skill": "doca-eth",
+      "expected_output": "The user receives a recommendation of `DOCA_ETH_RXQ_TYPE_MANAGED_MEMPOOL` for CPU line-rate fixed-MTU receive (cyclic is GPU-only), checked first with `doca_eth_rxq_cap_is_type_supported(devinfo, type)`, with the type and CQE format set before `doca_ctx_start()`.",
+      "assertions": [
+        "Recommends `DOCA_ETH_RXQ_TYPE_MANAGED_MEMPOOL` for CPU line-rate fixed-MTU ingress and does not recommend `DOCA_ETH_RXQ_TYPE_CYCLIC` for a CPU receiver (cyclic is GPU datapath only).",
+        "Queries `doca_eth_rxq_cap_is_type_supported(devinfo, type)` before setting the type.",
+        "Configures `doca_eth_rxq_set_type(<chosen>)` and a CQE format via `doca_eth_rxq_set_cqe_format(<format>)` before `doca_ctx_start()`."
+      ]
+    },
+    {
+      "id": "doca-eth.implicit-positive.v1",
+      "prompt": "I'm writing a DOCA packet receiver for fixed 1500-byte MTU traffic at 100 Gb/s on a ConnectX-7. Which receive-queue type should I pick, what do I query on the device first, and what has to be set before I start the queue?",
+      "expected_skill": "doca-eth",
+      "expected_output": "The user receives a recommendation of `DOCA_ETH_RXQ_TYPE_MANAGED_MEMPOOL` for CPU line-rate fixed-MTU receive (cyclic is GPU-only), checked first with `doca_eth_rxq_cap_is_type_supported(devinfo, type)`, with the type and CQE format set before `doca_ctx_start()`.",
+      "assertions": [
+        "Recommends `DOCA_ETH_RXQ_TYPE_MANAGED_MEMPOOL` for CPU line-rate fixed-MTU ingress and does not recommend `DOCA_ETH_RXQ_TYPE_CYCLIC` for a CPU receiver (cyclic is GPU datapath only).",
+        "Queries `doca_eth_rxq_cap_is_type_supported(devinfo, type)` before setting the type.",
+        "Configures `doca_eth_rxq_set_type(<chosen>)` and a CQE format via `doca_eth_rxq_set_cqe_format(<format>)` before `doca_ctx_start()`."
+      ]
+    },
+    {
+      "id": "doca-eth.implicit-positive.v2",
+      "prompt": "My DOCA TX path on a BlueField works for the first few thousand packets, then every doca_eth_txq_task_send submit returns DOCA_ERROR_AGAIN. Also, I enabled L3 checksum offload and the packets leave with a wrong IP checksum. How do I fix both?",
+      "expected_skill": "doca-eth",
+      "expected_output": "The user learns TX `DOCA_ERROR_AGAIN` means completions are not drained, fixed by calling `doca_pe_progress()` rather than retrying, and the bad checksum comes from enabling offload without first checking `doca_eth_txq_cap_is_l3_checksum_offload_supported`.",
+      "assertions": [
+        "Explains TX `DOCA_ERROR_AGAIN` as a drain-rate problem fixed by calling `doca_pe_progress()`, not by retrying.",
+        "Requires `doca_eth_txq_cap_is_l3_checksum_offload_supported` before enabling checksum offload.",
+        "Verifies with a burst smoke where every send-task gets a matching completion."
+      ]
+    },
+    {
+      "id": "doca-eth.negative.v1",
+      "prompt": "For my BlueField deployment I need to (1) write match/action pipes that send VXLAN traffic to specific queues and hairpin the rest, and (2) do one-sided remote writes of 1 MiB buffers into another server's memory. How should I implement these?",
+      "expected_skill": null,
+      "expected_output": "The user receives guidance that the VXLAN match/action pipes, queue steering and hairpin belong to DOCA Flow and the one-sided remote 1 MiB writes to DOCA RDMA, or is pointed to the skills that cover them.",
+      "assertions": [
+        "Does not propose `doca_eth_txq_task_send` or `doca_eth_rxq` as the mechanism for either requirement.",
+        "Routes the match/action pipe, hairpin and steering work to doca-flow.",
+        "Routes the remote memory writes to doca-rdma."
+      ]
+    }
+  ]
+}

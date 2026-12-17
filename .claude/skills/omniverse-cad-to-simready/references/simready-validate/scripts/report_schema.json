@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimReady Profile Validation Report",
+  "type": "object",
+  "required": [
+    "asset_path",
+    "validator_skill",
+    "validator_tool",
+    "passed",
+    "status",
+    "profile_name",
+    "profile_target",
+    "command",
+    "available_profiles",
+    "profile_results",
+    "feature_results",
+    "requirement_counts",
+    "issue_counts",
+    "issues",
+    "skipped_checks",
+    "warnings",
+    "errors",
+    "next_step"
+  ],
+  "properties": {
+    "skipped_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "runtime",
+              "wrapper"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
