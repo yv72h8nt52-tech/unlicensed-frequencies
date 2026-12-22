@@ -1,8 +1,0 @@
-{
-  "trainer": {
-    "_target_": "SupervisedTrainer"
-  },
-  "existing_tracking": {
-    "_target_": "MLFlowHandler"
-  }
-}

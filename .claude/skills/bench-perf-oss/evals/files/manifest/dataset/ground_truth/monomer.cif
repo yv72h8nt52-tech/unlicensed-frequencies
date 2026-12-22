@@ -1,3 +1,0 @@
-data_synthetic_monomer
-# Preparation fixture only; not a folding-quality reference.
-_entry.id monomer

@@ -1,5 +1,0 @@
-{
-  "trainer": {
-    "_target_": "CustomTrainer"
-  }
-}

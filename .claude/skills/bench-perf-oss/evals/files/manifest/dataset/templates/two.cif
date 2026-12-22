@@ -1,3 +1,0 @@
-data_synthetic_two
-# Preparation fixture only; not a folding-quality reference.
-_entry.id two
